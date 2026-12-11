@@ -13,7 +13,7 @@
     "alternateColor": "#0B0B0D",
     "logo": null
   },
-  "lastUpdated": "2026-12-11T18:17:09Z",
+  "lastUpdated": "2026-12-11T22:35:31Z",
   "sources": [
     "https://goyotes.com/sports/womens-soccer/stats/2026",
     "https://goyotes.com/sports/womens-soccer/roster/2026",
@@ -24308,13 +24308,19 @@
           "lineScores": {
             "periods": [
               "1H",
-              "2H"
+              "2H",
+              "OT1",
+              "OT2"
             ],
             "usd": [
+              0,
+              0,
               0,
               0
             ],
             "opp": [
+              0,
+              0,
               0,
               0
             ]
