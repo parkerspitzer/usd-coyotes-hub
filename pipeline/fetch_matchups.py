@@ -329,7 +329,7 @@ def _fetch_espn_opponent_base(
         "name": "",
         "shortName": "",
         "abbreviation": "",
-        "logo": f"https://a.espncdn.com/i/teamlogos/ncaa/500/{opp_id}.png" if opp_id else None,
+        "logo": None,
         "color": "#334155",
         "rank": None,
         "conference": "",
@@ -360,9 +360,7 @@ def _fetch_espn_opponent_base(
         team_info["name"] = t.get("displayName") or ""
         team_info["shortName"] = t.get("shortDisplayName") or t.get("location") or team_info["name"]
         team_info["abbreviation"] = t.get("abbreviation") or ""
-        logos = t.get("logos") or []
-        if logos and logos[0].get("href"):
-            team_info["logo"] = logos[0]["href"]
+        team_info["logo"] = None
         raw_col = (t.get("color") or "").strip().lstrip("#")
         if raw_col and len(raw_col) == 6 and raw_col.lower() != "000000":
             team_info["color"] = f"#{raw_col}"

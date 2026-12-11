@@ -4,7 +4,7 @@ Combines:
 1. GoYotes.com Sidearm Sports cumulative stats (Match-by-Match Team & Opponent stats,
    Individual Overall Offensive & Defensive stats) and Roster (position, class/year, height, hometown).
 2. GoYotes.com Box Score pages (exact set-by-set line scores S1..S5 + per-match player stats).
-3. ESPN Public API (opponent IDs, logos, venues, exact home/away/neutral flags, standings).
+3. ESPN Public API (opponent IDs, venues, exact home/away/neutral flags, standings).
 """
 
 from __future__ import annotations
@@ -317,10 +317,7 @@ def _fetch_espn_wvb_schedule(season: str, use_cache: bool = False) -> tuple[list
             if not usd_c or not opp_c:
                 continue
             ot = opp_c.get("team") or {}
-            logos = ot.get("logos") or []
-            logo = logos[0].get("href") if logos else (
-                f"https://a.espncdn.com/i/teamlogos/ncaa/500/{ot.get('id')}.png" if ot.get("id") else None
-            )
+            logo = None
             neutral = bool(comp.get("neutralSite"))
             loc = "neutral" if neutral else ("home" if usd_c.get("homeAway") == "home" else "away")
 

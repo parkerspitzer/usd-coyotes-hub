@@ -29,7 +29,8 @@ CACHE_DIR = DATA_DIR / "cache"
 PUBLIC_DATA_DIR = ROOT_DIR / "public" / "data"
 
 ESPN_TEAM_ID = "233"
-USD_LOGO = "https://a.espncdn.com/i/teamlogos/ncaa/500/233.png"
+# Official school / league marks are not stored or served by this fan project.
+USD_LOGO = None
 
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "

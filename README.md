@@ -1,6 +1,8 @@
 # USD Coyotes Hub
 
-University of South Dakota Coyotes Division I athletics stats hub and analytics platform.
+Fan-made Division I athletics stats hub and analytics platform covering South Dakota Coyotes sports.
+
+**Disclaimer:** This site is made by fans and has no affiliation with the University of South Dakota as an institution. It does not use official USD, Summit League, or MVFC logos or marks.
 
 A Vite + React front end reads season JSON under `public/data/` and runs a pure JavaScript analytics engine in the browser. A Python 3 standard-library pipeline scrapes ESPN and GoYotes (Sidearm) feeds, writes those JSON files, and optionally exposes a local sync/import API. Production data is refreshed by a scheduled GitHub Action that commits updated `public/data/*.json`.
 
@@ -42,7 +44,7 @@ usd-coyotes-hub/
 ├── .github/workflows/
 │   └── sync-data.yml          # Daily (and manual) Python stats sync
 ├── public/
-│   ├── brand/                 # Logos / wordmarks (SVG, PNG)
+│   ├── favicon.svg            # Neutral text favicon (no official marks)
 │   └── data/                  # Canonical season JSON (served statically)
 │       ├── meta.json          # Hub index: records, seasons, next games
 │       ├── football.json

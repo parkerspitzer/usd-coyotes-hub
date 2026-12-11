@@ -7,7 +7,7 @@ Combines:
 2. GoYotes.com Box Score pages (period-by-period line scores 1H/2H/OT1/OT2, scoring plays timeline,
    cautions/ejections yellow & red cards, period-split team stats, and per-match USD + Opponent
    outfield & goalkeeper player box scores).
-3. ESPN NCAA Women's Soccer Public API (exact kickoff timestamps, event IDs, opponent IDs/logos/abbrs,
+3. ESPN NCAA Women's Soccer Public API (exact kickoff timestamps, event IDs, opponent IDs/abbrs,
    venues, and home/away/neutral site flags).
 """
 
@@ -168,8 +168,7 @@ def _fetch_espn_wsoc_schedule(season: str, use_cache: bool = False) -> tuple[lis
             if not usd_c or not opp_c:
                 continue
             ot = opp_c.get("team") or {}
-            logos = ot.get("logos") or []
-            logo = logos[0].get("href") if logos else None
+            logo = None
             neutral = bool(comp.get("neutralSite"))
             loc = "neutral" if neutral else ("home" if usd_c.get("homeAway") == "home" else "away")
 

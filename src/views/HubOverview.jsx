@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   BookOpen,
@@ -358,26 +358,10 @@ function formatDateShort(dateStr) {
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-function SmallOppLogo({ src, abbr }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
+function SmallOppLogo({ abbr }) {
   return (
     <span className="hub-next-card__logo" aria-hidden="true">
-      {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          onLoad={(e) => {
-            if (!e.currentTarget.naturalWidth) setFailed(true);
-          }}
-        />
-      ) : (
-        <span className="hub-next-card__logo-fb">{(abbr || 'OPP').slice(0, 4)}</span>
-      )}
+      <span className="hub-next-card__logo-fb">{(abbr || 'OPP').slice(0, 4)}</span>
     </span>
   );
 }
@@ -677,7 +661,7 @@ export default function HubOverview({
                   </div>
 
                   <div className="hub-next-card__opp">
-                    <SmallOppLogo src={opp.logo} abbr={opp.abbr} />
+                    <SmallOppLogo abbr={opp.abbr} />
                     <div className="hub-next-card__opp-info">
                       <h3 className="hub-next-card__opp-name" title={opp.name}>
                         {game.location === 'away' ? '@ ' : 'vs '}

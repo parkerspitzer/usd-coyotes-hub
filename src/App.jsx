@@ -652,10 +652,10 @@ export default function App() {
               <span className="app-footer__divider" aria-hidden="true" />
               <div className="app-footer__meta">
                 <span className="app-footer__title">
-                  USD Coyotes Athletics · Season Statistics &amp; Matchup Analytics
+                  Coyotes Analytics · Season Statistics &amp; Matchup Insights
                 </span>
                 <span className="app-footer__sub">
-                  Vermillion, S.D. · DakotaDome · Sanford Coyote Sports Center · First Bank &amp; Trust Soccer Complex
+                  Fan-built stats for Football · Basketball · Volleyball · Soccer
                 </span>
               </div>
             </div>
@@ -671,10 +671,14 @@ export default function App() {
                 variant="summit"
                 height={24}
                 className="app-footer__league-mark"
-                alt="The Summit League"
+                alt="Summit League"
               />
             </div>
           </div>
+          <p className="app-footer__disclaimer" role="note">
+            This site is made by fans and has no affiliation with the University of South Dakota as an
+            institution.
+          </p>
         </footer>
 
         <GameDetailDrawer

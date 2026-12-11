@@ -2383,17 +2383,11 @@ export default function WomensSoccerView({
                         onClick={() => onSelectGame?.(game)}
                       >
                         <div className="wsoc-upcoming-card__main">
-                          {opp.logo && (
-                            <img
-                              src={opp.logo}
-                              alt=""
-                              className="wsoc-upcoming-card__logo"
-                              loading="lazy"
-                              onError={(e) => {
-                                e.currentTarget.style.display = 'none';
-                              }}
-                            />
-                          )}
+                          <span className="wsoc-upcoming-card__logo" aria-hidden="true">
+                            {(opp.abbreviation || opp.shortName || opp.name || 'OPP')
+                              .slice(0, 4)
+                              .toUpperCase()}
+                          </span>
                           <div className="wsoc-upcoming-card__body">
                             <div className="wsoc-upcoming-card__badges">
                               <span className="wsoc-upcoming-date">

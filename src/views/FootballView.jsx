@@ -1180,17 +1180,6 @@ export default function FootballView({
             <span className={`fb-opp-loc ${g.location === 'home' ? 'fb-opp-loc--home' : ''}`}>
               {g.location === 'home' ? 'VS' : g.location === 'away' ? '@' : 'N'}
             </span>
-            {g.opponentLogo && (
-              <img
-                src={g.opponentLogo}
-                alt=""
-                className="fb-opp-logo"
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            )}
             <div>
               <div className="fb-opp-name">
                 {g.opponentRank && <span className="fb-rank-badge">#{g.opponentRank}</span>}
@@ -2520,17 +2509,11 @@ export default function FootballView({
                         onClick={() => onSelectGame?.(game)}
                       >
                         <div className="fb-upcoming-card__main">
-                          {opp.logo && (
-                            <img
-                              src={opp.logo}
-                              alt=""
-                              className="fb-upcoming-card__logo"
-                              loading="lazy"
-                              onError={(e) => {
-                                e.currentTarget.style.display = 'none';
-                              }}
-                            />
-                          )}
+                          <span className="fb-upcoming-card__logo" aria-hidden="true">
+                            {(opp.abbreviation || opp.shortName || opp.name || 'OPP')
+                              .slice(0, 4)
+                              .toUpperCase()}
+                          </span>
                           <div className="fb-upcoming-card__body">
                             <div className="fb-upcoming-card__badges">
                               <span className="fb-upcoming-date">
