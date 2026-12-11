@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Local scrape cache (175MB+ raw HTML/JSON fetched during pipeline runs)
+data/cache/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment & local tooling
+.env
+.env.*
+!.env.example
+.vercel
+.DS_Store
+*.log

@@ -1,0 +1,757 @@
+/* ==========================================================================
+   USD Coyotes Analytics — Player Scouting Dossier Slide-Over Drawer
+   Native USD Broadcast Aesthetic | Max-Width 680px | Zero Clutter
+   ========================================================================== */
+
+.ppd-drawer {
+  width: min(740px, 100vw);
+  height: 100vh;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-drawer);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 3px solid var(--coyote-red);
+}
+
+/* Obsidian Hero Bio Header */
+.ppd-header {
+  background: linear-gradient(125deg, #0b0b0d 0%, #12141a 68%, #1e090c 100%);
+  color: #ffffff;
+  padding: 14px 24px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.ppd-header__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ppd-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ppd-hero__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ppd-hero__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ppd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.11);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ppd-pill--archetype {
+  background: var(--coyote-red);
+  color: #ffffff;
+}
+
+.ppd-pill--rising {
+  background: rgba(20, 108, 67, 0.28);
+  color: #7ee2b0;
+  border: 1px solid rgba(126, 226, 176, 0.3);
+}
+
+.ppd-pill--steady {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.ppd-pill--cooling {
+  background: rgba(154, 99, 0, 0.3);
+  color: #f9d17b;
+  border: 1px solid rgba(249, 209, 123, 0.3);
+}
+
+.ppd-hero__name-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ppd-hero__jersey {
+  font-family: var(--font-monument);
+  font-size: 2.15rem;
+  line-height: 0.94;
+  color: #ff6b6b;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-hero__name {
+  font-family: var(--font-monument);
+  font-size: 2.35rem;
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ppd-hero__bio-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.ppd-hero__sep {
+  color: rgba(255, 255, 255, 0.26);
+}
+
+.ppd-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Drawer Body */
+.ppd-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--bg-canvas);
+}
+
+.ppd-body > * {
+  flex-shrink: 0;
+}
+
+/* Headline Advanced Metrics Strip */
+.ppd-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.ppd-metric-tile {
+  background: var(--bg-surface);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ppd-metric-tile--primary {
+  border-top: 2px solid var(--coyote-red);
+}
+
+.ppd-metric-tile__label {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ppd-metric-tile__val {
+  font-family: var(--font-monument);
+  font-size: 1.9rem;
+  line-height: 0.98;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-metric-tile--primary .ppd-metric-tile__val {
+  color: var(--coyote-red);
+}
+
+.ppd-metric-tile__sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+}
+
+/* Complete Multi-Dimensional Player Footprint */
+.ppd-composite-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ppd-composite-score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-obsidian);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-composite-score strong {
+  font-family: var(--font-monument);
+  font-size: 1.3rem;
+  line-height: 0.95;
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.ppd-composite-score span {
+  font-size: 0.63rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ppd-tier-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--bg-recessed);
+  color: var(--ink-secondary);
+}
+
+.ppd-tier-badge--elite {
+  background: var(--coyote-red);
+  color: #ffffff;
+}
+
+.ppd-tier-badge--high {
+  background: var(--coyote-red-tint);
+  color: var(--coyote-red);
+  border: 1px solid rgba(173, 0, 0, 0.25);
+}
+
+.ppd-tier-badge--solid {
+  background: var(--tone-steel-bg);
+  color: var(--pewter-dark);
+}
+
+.ppd-footprint-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px 18px;
+  align-items: center;
+}
+
+.ppd-footprint-radar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.ppd-footprint-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-width: 0;
+}
+
+.ppd-pillar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ppd-pillar-row__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ppd-pillar-row__label {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ppd-pillar-row__score {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-pillar-row__score--strong {
+  color: var(--coyote-red);
+}
+
+.ppd-pillar-row__track {
+  position: relative;
+  width: 100%;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  overflow: visible;
+}
+
+.ppd-pillar-row__fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--pewter-dark);
+  transition: width 260ms var(--ease-out);
+}
+
+.ppd-pillar-row__fill--strong {
+  background: var(--coyote-red);
+}
+
+.ppd-pillar-row__bench {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 2px;
+  background: var(--bg-obsidian);
+  border-radius: 1px;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.ppd-pillar-row__raw {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Evaluation Breakdown: Strengths / Secondary Impacts / Growth Areas */
+.ppd-eval-facets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ppd-facet-col {
+  background: var(--bg-surface-subtle);
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ppd-facet-col__title {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ppd-facet-col__title--strength {
+  color: var(--coyote-red);
+}
+
+.ppd-facet-col__title--secondary {
+  color: var(--ink-primary);
+}
+
+.ppd-facet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ppd-facet-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ppd-facet-item__label {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.ppd-facet-item__val {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-secondary);
+  line-height: 1.35;
+}
+
+.ppd-facet-empty {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+}
+
+/* Splits + Performance Trend Card */
+.ppd-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.ppd-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ppd-card__title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.ppd-splits-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+}
+
+.ppd-split-box {
+  background: var(--bg-surface);
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ppd-split-box__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ppd-split-box__line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-split-box__val {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.ppd-split-box__val--accent {
+  color: var(--coyote-red);
+}
+
+.ppd-trend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--bg-surface-subtle);
+}
+
+.ppd-best-game {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--border-hairline);
+  background: #fdf6f6;
+}
+
+.ppd-best-game__btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.ppd-best-game__btn:hover .ppd-best-game__title {
+  color: var(--coyote-red);
+}
+
+.ppd-best-game__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 2px;
+}
+
+.ppd-best-game__line {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--coyote-red);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scouting Notes */
+.ppd-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ppd-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.ppd-note:last-child {
+  border-bottom: 0;
+}
+
+.ppd-note__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--coyote-red);
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.ppd-note__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ppd-note__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ppd-note__cat {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--coyote-red);
+}
+
+.ppd-note__title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.ppd-note__metric-wrap {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.ppd-note__metric {
+  display: block;
+  font-family: var(--font-monument);
+  font-size: 1.32rem;
+  line-height: 0.95;
+  color: var(--coyote-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-note__metric-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.ppd-note__summary {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+/* Game-by-Game Log Table */
+.ppd-log-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ppd-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.ppd-log-table thead th {
+  background: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ppd-log-table thead th.is-num,
+.ppd-log-table tbody td.is-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ppd-log-table tbody tr {
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.ppd-log-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.ppd-log-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
+.ppd-log-table tbody tr.is-clickable:hover {
+  background: #fdf6f6;
+}
+
+.ppd-log-table tbody td {
+  padding: 8px 10px;
+  white-space: nowrap;
+  color: var(--ink-primary);
+}
+
+.ppd-log-opp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.ppd-log-table tbody tr.is-clickable:hover .ppd-log-opp {
+  color: var(--coyote-red);
+}
+
+@media (max-width: 640px) {
+  .ppd-header {
+    padding: 16px;
+  }
+
+  .ppd-hero {
+    gap: 12px;
+  }
+
+  .ppd-hero__name {
+    font-size: 1.8rem;
+  }
+
+  .ppd-hero__jersey {
+    font-size: 1.7rem;
+  }
+
+  .ppd-body {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .ppd-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ppd-splits-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ppd-footprint-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+
+  .ppd-eval-facets {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

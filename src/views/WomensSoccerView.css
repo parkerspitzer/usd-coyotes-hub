@@ -1,0 +1,1224 @@
+/* ==========================================================================
+   USD Coyotes Women's Soccer — First Bank & Trust Pitch & xG Tactical Room
+   Native USD Athletics Brand: Coyote Red (#AD0000) · Obsidian · White · Pewter
+   ========================================================================== */
+
+.wsoc-room {
+  --wsoc-red: var(--coyote-red, #ad0000);
+  --wsoc-crimson: var(--coyote-crimson, #c8102e);
+  --wsoc-red-deep: var(--coyote-red-deep, #82000b);
+  --wsoc-red-tint: var(--coyote-red-tint, #fdf4f5);
+  --wsoc-obsidian: var(--bg-obsidian, #0b0b0d);
+  --wsoc-carbon: var(--bg-carbon, #14161a);
+  --wsoc-pitch-dark: #111317;
+  --wsoc-pewter: #4d4d4f;
+  --wsoc-pewter-mid: #6e737b;
+  --wsoc-silver: #b4b4b4;
+}
+
+/* --------------------------------------------------------------------------
+   1. Obsidian Pitch-Line Hero Banner
+   -------------------------------------------------------------------------- */
+.wsoc-hero {
+  position: relative;
+  background: linear-gradient(125deg, #0b0b0d 0%, #111317 66%, #18090b 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  border-top: 3px solid var(--wsoc-red);
+  overflow: hidden;
+  padding: var(--space-7) var(--space-8);
+}
+
+.wsoc-hero__pitch-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.14;
+  z-index: 1;
+}
+
+.wsoc-hero__watermark {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.11;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 14%, transparent 92%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 14%, transparent 92%);
+  z-index: 1;
+}
+
+.wsoc-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.wsoc-hero__topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-inverse);
+}
+
+.wsoc-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  min-width: 0;
+}
+
+.wsoc-hero__league-mark {
+  opacity: 0.92;
+}
+
+.wsoc-hero__eyebrow-rule {
+  display: inline-block;
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.wsoc-hero__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* Dark Split Filter — Engineered to stay strictly 1-row on 390px mobile */
+.wsoc-hero__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+.wsoc-split-filter {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-width: 100%;
+}
+
+.wsoc-split-filter .segmented__btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wsoc-hero__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.12fr);
+  gap: var(--space-7);
+  align-items: end;
+}
+
+.wsoc-hero__title {
+  font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 0.94;
+  color: #ffffff;
+}
+
+.wsoc-hero__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.wsoc-hero__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.84);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-hero__chip--brand {
+  border-color: rgba(200, 16, 46, 0.52);
+  background: rgba(173, 0, 0, 0.28);
+  color: #ffffff;
+}
+
+.wsoc-hero__form-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.wsoc-form-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.wsoc-form-dot--W {
+  background: var(--tone-positive);
+  color: #ffffff;
+}
+
+.wsoc-form-dot--D {
+  background: var(--wsoc-pewter-mid);
+  color: #ffffff;
+}
+
+.wsoc-form-dot--L {
+  background: var(--wsoc-red);
+  color: #ffffff;
+}
+
+.wsoc-hero__lead {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 58ch;
+  line-height: 1.55;
+}
+
+/* 3-Part Pitchside Scoreboard */
+.wsoc-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.wsoc-scoreboard__cell {
+  background: rgba(20, 22, 26, 0.92);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wsoc-scoreboard__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.wsoc-scoreboard__val {
+  font-size: 2.55rem;
+  font-weight: 400;
+  line-height: 0.96;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-scoreboard__val--positive {
+  color: #ffffff;
+}
+
+.wsoc-scoreboard__val--negative {
+  color: #ff8e9e;
+}
+
+.wsoc-scoreboard__sub {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: rgba(255, 255, 255, 0.66);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   2. Restrained 6-KPI Architectural Strip (ONLY Net xG/M featured!)
+   -------------------------------------------------------------------------- */
+.wsoc-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.wsoc-kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.wsoc-kpi-card.kpi-tile--featured {
+  border-top: 2px solid var(--coyote-red);
+}
+
+.wsoc-kpi-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wsoc-kpi-card__top .tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wsoc-kpi-card__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wsoc-kpi-card__val {
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 0.98;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-kpi-card.kpi-tile--featured .wsoc-kpi-card__val {
+  color: var(--coyote-red);
+}
+
+.wsoc-kpi-card__sub {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   3. Bespoke Full-Pitch Attack, Field Tilt & Goal-Mouth Wall Panel
+   -------------------------------------------------------------------------- */
+.wsoc-pitch-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.wsoc-pitch-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.wsoc-pitch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wsoc-pitch-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.wsoc-pitch-legend__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.wsoc-pitch-canvas-wrap {
+  background: var(--wsoc-pitch-dark);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  position: relative;
+}
+
+.wsoc-pitch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.wsoc-pitch-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.wsoc-pitch-rail__cell {
+  background: var(--bg-surface-subtle);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wsoc-pitch-rail__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wsoc-pitch-rail__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wsoc-pitch-rail__val {
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-pitch-rail__detail {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   4. Match Dominance Scatter + Rolling 5-Match xG Trajectory (2-Col)
+   -------------------------------------------------------------------------- */
+.wsoc-chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wsoc-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.wsoc-scatter-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 6px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+}
+
+.wsoc-scatter-legend__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wsoc-scatter-dot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.wsoc-scatter-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   5. Half-by-Half Goal Cadence, Situational Impact & Discipline
+   -------------------------------------------------------------------------- */
+.wsoc-cadence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.wsoc-halves-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.wsoc-half-row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-subtle);
+}
+
+.wsoc-half-row__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wsoc-half-row__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-primary);
+}
+
+.wsoc-half-row__clock {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.wsoc-half-row__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-half-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.wsoc-half-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wsoc-half-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+}
+
+.wsoc-half-bar-track {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.wsoc-half-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 260ms var(--ease-out);
+}
+
+.wsoc-half-bar-fill--usd {
+  background: var(--coyote-red);
+}
+
+.wsoc-half-bar-fill--opp {
+  background: var(--wsoc-pewter);
+}
+
+.wsoc-share-strip {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.wsoc-share-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--bg-recessed);
+}
+
+.wsoc-share-bar__h1 {
+  background: var(--bg-obsidian);
+}
+
+.wsoc-share-bar__h2 {
+  background: var(--coyote-red);
+}
+
+/* Situational W-L-D Pills Grid */
+.wsoc-situational-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.wsoc-sit-pill {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wsoc-sit-pill--highlight {
+  border-left: 3px solid var(--coyote-red);
+  background: var(--bg-surface);
+}
+
+.wsoc-sit-pill__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wsoc-sit-pill__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.wsoc-sit-pill__pts {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-sit-pill__body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wsoc-sit-pill__rec {
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-sit-pill__pct {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-sit-pill__track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  overflow: hidden;
+}
+
+.wsoc-sit-pill__fill {
+  height: 100%;
+  background: var(--coyote-red);
+  border-radius: 2px;
+}
+
+/* Discipline & Physicality Strip */
+.wsoc-discipline-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border-hairline);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.wsoc-disc-cell {
+  background: var(--bg-surface);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wsoc-disc-cell__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wsoc-disc-cell__val-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wsoc-disc-cell__val {
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-disc-cell__sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-card-icon {
+  display: inline-block;
+  width: 10px;
+  height: 14px;
+  border-radius: 1.5px;
+  flex-shrink: 0;
+}
+
+.wsoc-card-icon--yellow {
+  background: #d97706;
+  border: 1px solid #b45309;
+}
+
+.wsoc-card-icon--red {
+  background: var(--coyote-red);
+  border: 1px solid var(--coyote-red-deep);
+}
+
+/* --------------------------------------------------------------------------
+   6. Multi-Lens Role-Aware Player Explorer
+   -------------------------------------------------------------------------- */
+.wsoc-lens-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.wsoc-lens-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+}
+
+.wsoc-lens-tab {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.wsoc-lens-tab:hover {
+  color: var(--ink-primary);
+}
+
+.wsoc-lens-tab--active,
+.wsoc-lens-tab--active:hover {
+  background: var(--bg-obsidian);
+  border-color: var(--bg-obsidian);
+  color: #ffffff;
+}
+
+.wsoc-player-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 165px;
+}
+
+.wsoc-player-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.wsoc-player-name {
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.wsoc-player-sub {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.wsoc-index-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-index-bar {
+  width: 38px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  overflow: hidden;
+  display: inline-block;
+}
+
+.wsoc-index-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--coyote-red);
+}
+
+.wsoc-strength-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.wsoc-strength-chip__lbl {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.wsoc-strength-chip__val {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. Match-by-Match Results Ledger Custom Cells
+   -------------------------------------------------------------------------- */
+.wsoc-match-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wsoc-match-loc {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  min-width: 18px;
+}
+
+.wsoc-match-opp {
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.wsoc-result-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.wsoc-score-str {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.wsoc-halves-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.wsoc-half-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.wsoc-half-pill em {
+  font-style: normal;
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.wsoc-card-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   8. Upcoming Schedule Strip & Empty State Banner
+   -------------------------------------------------------------------------- */
+.wsoc-upcoming-section {
+  margin-top: var(--space-6);
+}
+
+.wsoc-upcoming-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.wsoc-upcoming-hint {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-faint);
+}
+
+.wsoc-upcoming-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-3);
+}
+
+.wsoc-upcoming-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--bg-obsidian);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--shadow-subtle);
+  min-width: 0;
+  transition: border-color var(--dur-fast) ease, border-left-color var(--dur-fast) ease,
+    box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+}
+
+.wsoc-upcoming-card:hover {
+  border-color: var(--border-strong);
+  border-left-color: var(--coyote-red);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-1px);
+}
+
+.wsoc-upcoming-card__main {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.wsoc-upcoming-card__logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wsoc-upcoming-card__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wsoc-upcoming-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.wsoc-upcoming-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-right: 2px;
+}
+
+.wsoc-upcoming-card__title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wsoc-upcoming-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wsoc-upcoming-card__arrow {
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  transition: color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.wsoc-upcoming-card:hover .wsoc-upcoming-card__arrow {
+  color: var(--coyote-red);
+  transform: translateX(2px);
+}
+
+.wsoc-empty-banner {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.wsoc-empty-banner h3 {
+  color: var(--ink-primary);
+  margin-bottom: 6px;
+}
+
+.wsoc-empty-banner p {
+  max-width: 52ch;
+  margin: 0 auto;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.wsoc-empty-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints (Zero Overflow on Desktop & 390px Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1220px) {
+  .wsoc-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .wsoc-pitch-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .wsoc-hero__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .wsoc-cadence-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsoc-discipline-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .wsoc-hero {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .wsoc-hero__watermark {
+    display: none;
+  }
+
+  .wsoc-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wsoc-scoreboard__cell {
+    padding: var(--space-3) var(--space-3);
+  }
+
+  .wsoc-scoreboard__val {
+    font-size: 2.05rem;
+  }
+
+  .wsoc-pitch-panel__head {
+    padding: var(--space-4);
+  }
+
+  .wsoc-pitch-canvas-wrap {
+    padding: var(--space-3);
+  }
+
+  .wsoc-situational-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsoc-discipline-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .wsoc-hero__topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .wsoc-hero__controls {
+    width: 100%;
+  }
+
+  /* Guarantee 1-row fit on 390px mobile without wrapping or horizontal overflow */
+  .wsoc-split-filter {
+    width: 100%;
+    justify-content: space-between;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .wsoc-split-filter .segmented__btn {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.3rem 0.32rem;
+    font-size: 0.67rem;
+    letter-spacing: -0.01em;
+  }
+
+  .wsoc-hero__kicker {
+    font-size: 0.61rem;
+    letter-spacing: 0.08em;
+  }
+
+  .wsoc-pitch-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wsoc-lens-tabs {
+    width: 100%;
+  }
+
+  .wsoc-lens-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 0.72rem;
+  }
+}

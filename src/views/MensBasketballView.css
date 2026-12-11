@@ -1,0 +1,1588 @@
+/* ==========================================================================
+   USD Coyotes Men's Basketball — KenPom & Four Factors Efficiency Studio
+   Sanford Coyote Sports Center · Vermillion, S.D.
+   Palette: Coyote Red (#AD0000) · Obsidian (#0B0B0D) · Pure White · Pewter
+   ========================================================================== */
+
+.mbb-view {
+  --mbb-red: var(--coyote-red, #ad0000);
+  --mbb-red-deep: var(--coyote-red-deep, #82000b);
+  --mbb-obsidian: var(--bg-obsidian, #0b0b0d);
+  --mbb-carbon: var(--bg-carbon, #14161a);
+  --mbb-pewter: var(--pewter-mid, #6e737b);
+  --mbb-silver: var(--pewter-silver, #b4b4b4);
+}
+
+/* --------------------------------------------------------------------------
+   1. Sanford Coyote Sports Center Obsidian Hero + Fused KenPom Ledger
+   -------------------------------------------------------------------------- */
+.mbb-masthead {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.mbb-hero {
+  background: linear-gradient(128deg, #0b0b0d 0%, #111318 68%, #17090b 100%);
+  color: #ffffff;
+  border-top: 3px solid var(--mbb-red);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle architectural half-court arc wireframe */
+.mbb-hero__court-mark {
+  position: absolute;
+  right: 110px;
+  top: -12px;
+  width: 340px;
+  height: 245px;
+  pointer-events: none;
+  opacity: 0.065;
+  z-index: 1;
+}
+
+/* Masked right-edge official Coyote Head watermark (~11% opacity) */
+.mbb-hero__watermark {
+  position: absolute;
+  right: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 320px;
+  opacity: 0.11;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 15%, transparent 92%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 15%, transparent 92%);
+  z-index: 1;
+}
+
+.mbb-hero__top {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: end;
+  padding: 30px 36px 26px;
+}
+
+.mbb-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.mbb-hero__summit-mark {
+  opacity: 0.92;
+}
+
+.mbb-hero__eyebrow-rule {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mbb-hero__eyebrow-loc {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.mbb-hero__title {
+  font-family: var(--font-monument);
+  font-size: clamp(2.45rem, 4.2vw, 3.7rem);
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mbb-hero__lead {
+  margin-top: 10px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 58ch;
+  line-height: 1.52;
+}
+
+.mbb-hero__records {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  padding-left: var(--space-6);
+}
+
+.mbb-hero-stat__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.54);
+}
+
+.mbb-hero-stat__value {
+  font-family: var(--font-monument);
+  font-size: 2.55rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #ffffff;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-hero-stat__meta {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: rgba(255, 255, 255, 0.64);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Integrated Dark Split Bar inside Masthead */
+.mbb-hero__controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 11px 36px;
+  background: rgba(255, 255, 255, 0.035);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mbb-control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.mbb-control-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+.mbb-segmented-dark {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mbb-segmented-dark__btn {
+  border: 0;
+  background: transparent;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.68);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.mbb-segmented-dark__btn:hover {
+  color: #ffffff;
+}
+
+.mbb-segmented-dark__btn--active {
+  background: var(--mbb-red);
+  color: #ffffff;
+}
+
+.mbb-hero__ledger-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.54);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-hero__meta-sep {
+  color: rgba(255, 255, 255, 0.26);
+}
+
+/* Fused 6-Column KenPom Efficiency Ledger */
+.mbb-ribbon {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-strong);
+}
+
+.mbb-ribbon__cell {
+  padding: 16px 18px 15px;
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  position: relative;
+  background: var(--bg-surface);
+}
+
+.mbb-ribbon__cell:last-child {
+  border-right: 0;
+}
+
+.mbb-ribbon__cell--featured {
+  background: #fdf8f8;
+}
+
+.mbb-ribbon__cell--featured::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--mbb-red);
+}
+
+.mbb-ribbon__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mbb-ribbon__label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.mbb-ribbon__label--featured {
+  color: var(--mbb-red);
+}
+
+.mbb-ribbon__tag {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.mbb-ribbon__tag--featured {
+  color: var(--mbb-red);
+}
+
+.mbb-ribbon__value {
+  font-family: var(--font-display);
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-ribbon__value--featured {
+  color: var(--mbb-red);
+}
+
+.mbb-ribbon__sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  line-height: 1.38;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Empty Split Banner (Clean USD Architectural Alabaster + Red Accent) */
+.mbb-empty-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--mbb-red);
+  border-radius: var(--radius-sm);
+}
+
+.mbb-empty-split__text {
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+}
+
+.mbb-empty-split__sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Four Factors + Half-Court Shot Diet Studio Grid
+   -------------------------------------------------------------------------- */
+.mbb-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.mbb-panel-stretch {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Monochrome Hairline Weight Chips */
+.mbb-weight-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-4);
+}
+
+.mbb-weight-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.mbb-weight-chip strong {
+  color: var(--ink-primary);
+  font-weight: 700;
+}
+
+/* Four Factors Tabular Ledger */
+.mbb-ff-ledger {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.mbb-ff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.mbb-ff-table th {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 6px 6px;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: right;
+}
+
+.mbb-ff-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.mbb-ff-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.mbb-ff-table td:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.mbb-ff-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.mbb-ff-wl-strip {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mbb-mini-split {
+  padding: 8px 11px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mbb-mini-split__label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.mbb-mini-split__val {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   3. SCSC Architectural Platinum Blueprint Half-Court Shot Diet
+   -------------------------------------------------------------------------- */
+.mbb-court-wrap {
+  background: #f6f7f9;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  position: relative;
+}
+
+.mbb-court-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+
+.mbb-court-zone {
+  cursor: pointer;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.mbb-court-callout {
+  cursor: pointer;
+}
+
+.mbb-zone-detail {
+  margin-top: var(--space-3);
+  padding: 9px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--mbb-red);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.mbb-zone-detail__title {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+}
+
+.mbb-zone-detail__stats {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scoring Mix Horizontal Stacked Bar (#AD0000 / #14161A / #9CA3AF) */
+.mbb-mix-block {
+  margin-top: var(--space-4);
+}
+
+.mbb-mix-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.mbb-mix-title {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.mbb-mix-bar {
+  display: flex;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-hairline);
+}
+
+.mbb-mix-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width 260ms var(--ease-out);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-mix-seg--2pt {
+  background: #ad0000;
+}
+
+.mbb-mix-seg--3pt {
+  background: #14161a;
+}
+
+.mbb-mix-seg--ft {
+  background: #9ca3af;
+  color: #0f1115;
+}
+
+.mbb-mix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-secondary);
+}
+
+.mbb-mix-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-mix-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* 4-Tile Shot Diet Micro Metrics */
+.mbb-shot-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.mbb-shot-tile {
+  padding: 9px 10px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.mbb-shot-tile__label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.mbb-shot-tile__val {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--ink-primary);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-shot-tile__sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Usage vs. Efficiency Quadrant Layout (USD 4-Tier Tonal Palette)
+   -------------------------------------------------------------------------- */
+.mbb-quad-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.95fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.mbb-quad-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mbb-quad-card {
+  padding: 11px 13px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--mbb-silver);
+  border-radius: var(--radius-xs);
+}
+
+.mbb-quad-card--engine {
+  border-left-color: #ad0000;
+  background: #fdf9f9;
+}
+
+.mbb-quad-card--finisher {
+  border-left-color: #14161a;
+}
+
+.mbb-quad-card--volume {
+  border-left-color: #6e737b;
+}
+
+.mbb-quad-card--role {
+  border-left-color: #b4b4b4;
+}
+
+.mbb-quad-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mbb-quad-card__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-primary);
+}
+
+.mbb-quad-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mbb-quad-card__count {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-quad-card__desc {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  line-height: 1.38;
+}
+
+.mbb-quad-card__players {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.mbb-quad-sep {
+  color: var(--ink-faint);
+}
+
+.mbb-quad-player-btn {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+
+.mbb-quad-player-btn:hover,
+.mbb-quad-player-btn:focus-visible {
+  color: var(--mbb-red);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mbb-tooltip-cue {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* USD Native Quadrant Pill Badges (Zero Rainbow Clutter) */
+.mbb-qpill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mbb-qpill--engine {
+  background: var(--tone-negative-bg);
+  color: #ad0000;
+}
+
+.mbb-qpill--finisher {
+  background: #eceef2;
+  color: #14161a;
+}
+
+.mbb-qpill--volume {
+  background: #f3f4f6;
+  color: #4d4d4f;
+}
+
+.mbb-qpill--role {
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  color: #6e737b;
+}
+
+.mbb-qpill--limited {
+  background: var(--bg-surface-subtle);
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------------
+   5. Trajectory, 1st vs 2nd Half Differential & Empty Next-Game State
+   -------------------------------------------------------------------------- */
+.mbb-trend-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.mbb-halves-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.mbb-empty-nextgame {
+  border-left: 3px solid var(--mbb-red);
+}
+
+.mbb-momentum-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-hairline);
+}
+
+.mbb-slope-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-slope-item strong {
+  color: var(--ink-primary);
+}
+
+/* Half-by-Half Comparison Widget */
+.mbb-halves-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mbb-half-card {
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-xs);
+}
+
+.mbb-half-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.mbb-half-card__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+
+.mbb-half-bar-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.mbb-half-bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.mbb-half-bar-row__team {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.mbb-half-bar-track {
+  height: 9px;
+  background: var(--bg-recessed);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.mbb-half-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 260ms var(--ease-out);
+}
+
+.mbb-half-bar-fill--usd {
+  background: var(--mbb-red);
+}
+
+.mbb-half-bar-fill--opp {
+  background: #6e737b;
+}
+
+.mbb-half-bar-row__val {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Situational Efficiency Mini-Table inside Halves Panel */
+.mbb-splits-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--space-2);
+}
+
+.mbb-splits-table th {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding: 5px 5px;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: right;
+}
+
+.mbb-splits-table th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+
+.mbb-splits-table td {
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.mbb-splits-table td:first-child {
+  text-align: left;
+  padding-left: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.mbb-splits-table tr:last-child td {
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Player Matrix, Game Log & Compact 3-Column Fixture Ledger
+   -------------------------------------------------------------------------- */
+.mbb-player-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 175px;
+}
+
+.mbb-player-cell__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.22;
+}
+
+.mbb-player-cell__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  transition: color var(--dur-fast) ease;
+}
+
+.mbb-player-cell__meta-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.mbb-player-cell__meta {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.mbb-role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  border: 1px solid var(--border-hairline);
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  line-height: 1.2;
+}
+
+/* Multi-Facet Scatter Controls */
+.mbb-scatter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  max-width: 100%;
+}
+
+.mbb-segmented-wrap {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+/* 5-Lens Multi-Dimensional Evaluation Switcher (Obsidian Architectural Strip) */
+.mbb-lens-bar {
+  margin-bottom: var(--space-3);
+  padding: 12px 16px;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--mbb-red);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mbb-lens-bar__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mbb-lens-bar__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  flex-shrink: 0;
+}
+
+.mbb-lens-bar__kicker svg {
+  color: var(--mbb-red);
+}
+
+.mbb-lens-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-xs);
+  max-width: 100%;
+}
+
+.mbb-lens-btn {
+  border: 0;
+  background: transparent;
+  padding: 0.34rem 0.72rem;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.mbb-lens-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mbb-lens-btn--active {
+  background: var(--mbb-red);
+  color: #ffffff;
+}
+
+.mbb-lens-btn--active:hover {
+  background: var(--mbb-red-deep);
+}
+
+.mbb-lens-bar__desc {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.64);
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Impact Index & Pillar Crisp Mini-Bar Cells */
+.mbb-score-cell-bar {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  min-width: 66px;
+}
+
+.mbb-score-cell-bar__num {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.mbb-score-cell-bar--featured .mbb-score-cell-bar__num {
+  font-size: 0.8rem;
+}
+
+.mbb-score-cell-bar__track {
+  display: block;
+  width: 62px;
+  height: 4px;
+  background: var(--bg-recessed);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.mbb-score-cell-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  transition: width 220ms var(--ease-out);
+}
+
+/* USD Native Evaluation Tier Pills */
+.mbb-tier-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.mbb-tier--elite {
+  background: #ad0000;
+  color: #ffffff;
+}
+
+.mbb-tier--high {
+  background: #fdf2f2;
+  color: #ad0000;
+  border-color: rgba(173, 0, 0, 0.28);
+}
+
+.mbb-tier--solid {
+  background: #eceef2;
+  color: #14161a;
+  border-color: rgba(20, 22, 26, 0.14);
+}
+
+.mbb-tier--dev {
+  background: var(--bg-surface-subtle);
+  color: #6e737b;
+  border-color: var(--border-hairline);
+}
+
+.mbb-tier--limited {
+  background: transparent;
+  color: var(--ink-faint);
+  border-color: var(--border-hairline);
+  border-style: dashed;
+}
+
+/* Top Strength Facet Tag */
+.mbb-strength-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 2px solid var(--mbb-red);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+/* Consistency Pill */
+.mbb-cons-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: var(--bg-recessed);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.mbb-cons-pill--hi {
+  background: #14161a;
+  color: #ffffff;
+}
+
+.mbb-opp-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.mbb-opp-cell__name {
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: color var(--dur-fast) ease;
+}
+
+.mbb-drill-caret {
+  color: var(--ink-faint);
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: color var(--dur-fast) ease, opacity var(--dur-fast) ease,
+    transform var(--dur-fast) ease;
+}
+
+.mbb-view .stat-table tbody tr.is-clickable:hover .mbb-player-cell__name,
+.mbb-view .stat-table tbody tr.is-clickable:hover .mbb-opp-cell__name {
+  color: var(--mbb-red);
+}
+
+.mbb-view .stat-table tbody tr.is-clickable:hover .mbb-drill-caret {
+  color: var(--mbb-red);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.mbb-loc-pill {
+  display: inline-grid;
+  place-items: center;
+  min-width: 19px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  background: var(--bg-recessed);
+  color: var(--ink-secondary);
+}
+
+.mbb-loc-pill--home {
+  background: var(--coyote-crimson-soft);
+  color: var(--mbb-red);
+}
+
+.mbb-loc-pill--away {
+  background: #eceef2;
+  color: var(--ink-primary);
+}
+
+.mbb-summit-chip {
+  display: inline-grid;
+  place-items: center;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 2px;
+  border: 1px solid rgba(173, 0, 0, 0.25);
+  background: var(--coyote-red-tint);
+  color: var(--mbb-red);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mbb-score-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-num-pos {
+  color: var(--tone-positive);
+  font-weight: 700;
+}
+
+.mbb-num-neg {
+  color: var(--tone-negative);
+  font-weight: 700;
+}
+
+/* Dense 3-Column 1px Hairline Architectural Fixture Ledger */
+.mbb-fixture-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.mbb-fixture-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 13px;
+  background: var(--bg-surface);
+  border: 0;
+  border-right: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  margin-right: -1px;
+  margin-bottom: -1px;
+  min-width: 0;
+  text-align: left;
+  position: relative;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.mbb-fixture-cell--conf::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--mbb-red);
+}
+
+.mbb-fixture-cell:hover {
+  background: #fdf7f7;
+}
+
+.mbb-fixture-cell:hover .mbb-fixture-cell__opp {
+  color: var(--mbb-red);
+}
+
+.mbb-fixture-cell__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mbb-fixture-cell__date {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mbb-fixture-cell__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mbb-fixture-cell__opp {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--dur-fast) ease;
+}
+
+.mbb-fixture-cell__prefix {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.mbb-fixture-cell__venue {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Note banner */
+.mbb-scope-note {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .mbb-ribbon {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mbb-ribbon__cell:nth-child(3) {
+    border-right: 0;
+  }
+
+  .mbb-ribbon__cell:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .mbb-studio-grid,
+  .mbb-quad-grid,
+  .mbb-trend-grid,
+  .mbb-halves-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .mbb-fixture-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .mbb-hero__top {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 20px 20px;
+  }
+
+  .mbb-hero__records {
+    border-left: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-left: 0;
+    padding-top: var(--space-4);
+  }
+
+  .mbb-hero__controls {
+    padding: 10px 20px;
+  }
+
+  .mbb-shot-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mbb-hero__eyebrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .mbb-hero__eyebrow-rule {
+    display: none;
+  }
+
+  .mbb-hero__court-mark {
+    right: -40px;
+    opacity: 0.045;
+  }
+
+  .mbb-hero__watermark {
+    width: 220px;
+    height: 220px;
+    right: -36px;
+    opacity: 0.09;
+  }
+
+  .mbb-segmented-dark {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .mbb-segmented-dark__btn {
+    padding: 0.28rem 0.55rem;
+    font-size: 0.67rem;
+  }
+
+  .mbb-scatter-controls {
+    justify-content: flex-start;
+  }
+
+  .mbb-lens-bar {
+    padding: 10px 12px;
+  }
+
+  .mbb-lens-tabs {
+    width: 100%;
+  }
+
+  .mbb-lens-btn {
+    padding: 0.3rem 0.54rem;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .mbb-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mbb-ribbon__cell {
+    border-right: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .mbb-ribbon__cell:nth-child(even) {
+    border-right: 0;
+  }
+
+  .mbb-hero__records {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mbb-fixture-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

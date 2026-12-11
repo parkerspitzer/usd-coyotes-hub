@@ -1,0 +1,249 @@
+{
+  "generatedAt": "2026-12-11T18:17:12Z",
+  "school": "University of South Dakota",
+  "mascot": "Coyotes",
+  "sports": {
+    "football": {
+      "name": "Men's Football",
+      "conference": "MVFC",
+      "file": "/data/football.json",
+      "defaultSeason": "2026",
+      "seasons": [
+        "2026",
+        "2025"
+      ],
+      "record": "10-3",
+      "conferenceRecord": "6-2",
+      "standing": "2nd in MVFC",
+      "gamesCount": 14,
+      "completedGamesCount": 13,
+      "playersCount": 56,
+      "playersWithHeadshot": 55,
+      "headshotSources": {
+        "schoolSite": 55,
+        "espnFallback": 0,
+        "missing": 1
+      },
+      "nextGame": {
+        "mode": "upcoming",
+        "modeLabel": "Upcoming Non-Conference Matchup",
+        "dateDisplay": "2026-12-13",
+        "opponent": "Tarleton State Texans",
+        "opponentPlayersCount": 35,
+        "opponentHeadshotSources": {
+          "schoolSite": 35,
+          "espnFallback": 0,
+          "missing": 0
+        }
+      },
+      "lastUpdated": "2026-12-11T18:13:40Z",
+      "sources": [
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026",
+        "https://goyotes.com/sports/football/stats/2026",
+        "https://goyotes.com/sports/football/roster/2026",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2025",
+        "https://goyotes.com/sports/football/stats/2025",
+        "https://goyotes.com/sports/football/roster/2025",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/schedule?season=2026",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/roster",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/statistics?season=2026",
+        "https://tarletonsports.com/sports/football/roster/2026"
+      ],
+      "notes": []
+    },
+    "mbb": {
+      "name": "Men's Basketball",
+      "conference": "Summit League",
+      "file": "/data/mbb.json",
+      "defaultSeason": "2026-27",
+      "seasons": [
+        "2026-27",
+        "2025-26"
+      ],
+      "record": "7-7",
+      "conferenceRecord": "0-0",
+      "standing": "1st in Summit",
+      "gamesCount": 32,
+      "completedGamesCount": 14,
+      "playersCount": 15,
+      "playersWithHeadshot": 15,
+      "headshotSources": {
+        "schoolSite": 15,
+        "espnFallback": 0,
+        "missing": 0
+      },
+      "nextGame": {
+        "mode": "upcoming",
+        "modeLabel": "Upcoming Non-Conference Matchup",
+        "dateDisplay": "2026-12-12",
+        "opponent": "North Florida Ospreys",
+        "opponentPlayersCount": 13,
+        "opponentHeadshotSources": {
+          "schoolSite": 13,
+          "espnFallback": 0,
+          "missing": 0
+        }
+      },
+      "lastUpdated": "2026-12-11T18:14:50Z",
+      "sources": [
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
+        "https://goyotes.com/sports/mens-basketball/roster/2026-27",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2026",
+        "https://goyotes.com/sports/mens-basketball/roster/2025-26",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2454",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2454/schedule?season=2027",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2454/roster",
+        "https://unfospreys.com/sports/mens-basketball/roster/2026-27"
+      ],
+      "notes": []
+    },
+    "wbb": {
+      "name": "Women's Basketball",
+      "conference": "Summit League",
+      "file": "/data/wbb.json",
+      "defaultSeason": "2026-27",
+      "seasons": [
+        "2026-27",
+        "2025-26"
+      ],
+      "record": "8-4",
+      "conferenceRecord": "0-0",
+      "standing": "1st in Summit",
+      "gamesCount": 30,
+      "completedGamesCount": 12,
+      "playersCount": 12,
+      "playersWithHeadshot": 12,
+      "headshotSources": {
+        "schoolSite": 12,
+        "espnFallback": 0,
+        "missing": 0
+      },
+      "nextGame": {
+        "mode": "upcoming",
+        "modeLabel": "Upcoming Non-Conference Matchup",
+        "dateDisplay": "2026-12-16",
+        "opponent": "Drake Bulldogs",
+        "opponentPlayersCount": 14,
+        "opponentHeadshotSources": {
+          "schoolSite": 14,
+          "espnFallback": 0,
+          "missing": 0
+        }
+      },
+      "lastUpdated": "2026-12-11T18:15:15Z",
+      "sources": [
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
+        "https://goyotes.com/sports/womens-basketball/roster/2026-27",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2026",
+        "https://goyotes.com/sports/womens-basketball/roster/2025-26",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/2181",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/2181/schedule?season=2027",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/2181/roster",
+        "https://godrakebulldogs.com/sports/womens-basketball/roster/2026-27"
+      ],
+      "notes": []
+    },
+    "wvb": {
+      "name": "Women's Volleyball",
+      "conference": "Summit League",
+      "file": "/data/wvb.json",
+      "defaultSeason": "2026",
+      "seasons": [
+        "2026",
+        "2025"
+      ],
+      "record": "21-6",
+      "conferenceRecord": "14-2",
+      "standing": null,
+      "gamesCount": 27,
+      "completedGamesCount": 27,
+      "playersCount": 17,
+      "playersWithHeadshot": 17,
+      "headshotSources": {
+        "schoolSite": 17,
+        "espnFallback": 0,
+        "missing": 0
+      },
+      "nextGame": {
+        "mode": "rival_benchmark",
+        "modeLabel": "Summit League Rival Rematch Benchmark",
+        "dateDisplay": "2026-11-24",
+        "opponent": "South Dakota State Jackrabbits",
+        "opponentPlayersCount": 15,
+        "opponentHeadshotSources": {
+          "schoolSite": 15,
+          "espnFallback": 0,
+          "missing": 0
+        }
+      },
+      "lastUpdated": "2026-12-11T18:16:15Z",
+      "sources": [
+        "https://goyotes.com/sports/womens-volleyball/stats/2026",
+        "https://goyotes.com/sports/womens-volleyball/roster/2026",
+        "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/233/schedule?season=2026",
+        "https://goyotes.com/sports/womens-volleyball/schedule/2026",
+        "https://goyotes.com/sports/womens-volleyball/stats/2025",
+        "https://goyotes.com/sports/womens-volleyball/roster/2025",
+        "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/233/schedule?season=2025",
+        "https://goyotes.com/sports/womens-volleyball/schedule/2025",
+        "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/2571",
+        "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/2571/schedule?season=2026",
+        "https://gojacks.com/sports/womens-volleyball/roster/2026",
+        "https://gojacks.com/sports/womens-volleyball/stats/2026"
+      ],
+      "notes": []
+    },
+    "wsoc": {
+      "name": "Women's Soccer",
+      "conference": "The Summit League",
+      "file": "/data/wsoc.json",
+      "defaultSeason": "2026",
+      "seasons": [
+        "2026",
+        "2025"
+      ],
+      "record": "6-8-6",
+      "conferenceRecord": "3-4-3",
+      "standing": null,
+      "gamesCount": 20,
+      "completedGamesCount": 20,
+      "playersCount": 27,
+      "playersWithHeadshot": 27,
+      "headshotSources": {
+        "schoolSite": 27,
+        "espnFallback": 0,
+        "missing": 0
+      },
+      "nextGame": {
+        "mode": "rival_benchmark",
+        "modeLabel": "Summit League Rival Rematch Benchmark",
+        "dateDisplay": "2026-10-22",
+        "opponent": "South Dakota State Jackrabbits",
+        "opponentPlayersCount": 27,
+        "opponentHeadshotSources": {
+          "schoolSite": 27,
+          "espnFallback": 0,
+          "missing": 0
+        }
+      },
+      "lastUpdated": "2026-12-11T18:17:09Z",
+      "sources": [
+        "https://goyotes.com/sports/womens-soccer/stats/2026",
+        "https://goyotes.com/sports/womens-soccer/roster/2026",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20633/schedule?season=2026",
+        "https://goyotes.com/sports/womens-soccer/schedule/2026",
+        "https://goyotes.com/sports/womens-soccer/stats/2025",
+        "https://goyotes.com/sports/womens-soccer/roster/2025",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20633/schedule?season=2025",
+        "https://goyotes.com/sports/womens-soccer/schedule/2025",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20634",
+        "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20634/schedule?season=2026",
+        "https://gojacks.com/sports/womens-soccer/roster/2026",
+        "https://gojacks.com/sports/womens-soccer/stats/2026"
+      ],
+      "notes": []
+    }
+  },
+  "warnings": []
+}

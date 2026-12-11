@@ -1,0 +1,192 @@
+/* ==========================================================================
+   USD Coyotes Analytics — StatTerm Inline Trigger & Portal Tooltip
+   Obsidian (#0B0B0D) Floating Card | 2px Coyote Red Top Bar | Viewport-Clamped
+   ========================================================================== */
+
+.stat-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px dotted currentColor;
+  padding-bottom: 1px;
+  cursor: help;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  vertical-align: baseline;
+  text-decoration: none;
+}
+
+.stat-term--clickable {
+  cursor: pointer;
+}
+
+.stat-term:hover,
+.stat-term:focus-visible {
+  border-bottom-color: var(--coyote-red);
+}
+
+.stat-term:focus-visible {
+  outline: 2px solid var(--coyote-red);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.stat-term__icon {
+  opacity: 0.65;
+  flex-shrink: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.stat-term:hover .stat-term__icon,
+.stat-term:focus-visible .stat-term__icon {
+  opacity: 1;
+}
+
+/* Portal Floating Popover (rendered into document.body, never clipped by overflow:hidden) */
+.stat-term-popover {
+  position: fixed;
+  z-index: 95;
+  width: min(312px, calc(100vw - 24px));
+  background: var(--bg-obsidian);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 2px solid var(--coyote-red);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px 11px;
+  box-shadow: 0 18px 40px rgba(11, 11, 13, 0.42), 0 2px 8px rgba(11, 11, 13, 0.25);
+  pointer-events: auto;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.45;
+  animation: stat-term-fade 120ms var(--ease-out);
+}
+
+@keyframes stat-term-fade {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-term-popover__arrow {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--bg-obsidian);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.stat-term-popover--top .stat-term-popover__arrow {
+  bottom: -5px;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.stat-term-popover--bottom .stat-term-popover__arrow {
+  top: -6px;
+  background: var(--coyote-red);
+}
+
+.stat-term-popover__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.stat-term-popover__name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.stat-term-popover__abbr {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background: rgba(173, 0, 0, 0.24);
+  border: 1px solid rgba(173, 0, 0, 0.65);
+  color: #ffb8b8;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stat-term-popover__short {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.48;
+  margin: 0;
+}
+
+.stat-term-popover__bench {
+  margin-top: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 2px solid var(--coyote-red);
+  font-size: 0.71rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.4;
+}
+
+.stat-term-popover__bench strong {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+  display: block;
+  margin-bottom: 1px;
+}
+
+.stat-term-popover__foot {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stat-term-popover__cat {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.stat-term-popover__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #ff8080;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+
+.stat-term-popover__link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}

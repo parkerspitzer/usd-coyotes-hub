@@ -1,0 +1,3 @@
+# USD Coyotes Data Pipeline relies exclusively on Python 3.12+ standard library
+# (urllib.request, html.parser, http.server, concurrent.futures, json, csv).
+# No third-party pip packages are required!

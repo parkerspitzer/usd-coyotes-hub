@@ -1,0 +1,22 @@
+{
+  "name": "usd-coyotes-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "University of South Dakota Coyotes Division I Athletics Stats Hub & Analytics Platform",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test:analytics": "node --test tests/analytics/*.test.js"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.7"
+  }
+}

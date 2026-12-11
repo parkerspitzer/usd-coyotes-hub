@@ -1,0 +1,48 @@
+name: Sync USD Coyotes Stats
+
+on:
+  schedule:
+    # Daily at 11:00 UTC (6:00 AM CDT / 5:00 AM CST)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: 'Sport to sync (all, football, mbb, wbb, wvb, wsoc)'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-usd-coyotes-stats
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run stats pipeline
+        env:
+          SPORT: ${{ inputs.sport || 'all' }}
+        run: python3 pipeline/sync_all.py --sport "$SPORT"
+
+      - name: Commit and push updated data
+        run: |
+          if git diff --quiet -- public/data; then
+            echo "No data changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          git commit -m "chore(data): sync USD Coyotes stats ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+          git push

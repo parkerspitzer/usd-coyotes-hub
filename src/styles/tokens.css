@@ -1,0 +1,153 @@
+/* ==========================================================================
+   USD Coyotes Analytics — Official Native Brand Design Tokens
+   University of South Dakota Athletics · Vermillion, S.D.
+   Palette: Coyote Red (#AD0000) · Obsidian (#0B0B0D) · Pure White · Pewter
+   ========================================================================== */
+
+:root {
+  /* Official USD Coyotes Brand Core */
+  --coyote-red: #ad0000;
+  --coyote-crimson: #c8102e;
+  --coyote-red-deep: #82000b;
+  --coyote-vermillion: #82000b;
+  --coyote-red-tint: #fdf4f5;
+  --coyote-crimson-soft: rgba(173, 0, 0, 0.06);
+  --coyote-crimson-tint: #fdf4f5;
+
+  /* Architectural Canvas & Surfaces */
+  --bg-obsidian: #0b0b0d;
+  --bg-carbon: #14161a;
+  --bg-carbon-elevated: #1d2026;
+  --bg-ink-panel: #0b0b0d;
+  --bg-ink-elevated: #1d2026;
+  --bg-canvas: #f5f6f8;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f8f9fb;
+  --bg-recessed: #eceef2;
+  --bg-elevated: #ffffff;
+
+  /* Ink & Metallic Pewter Hierarchy */
+  --ink-primary: #0f1115;
+  --ink-secondary: #3b4049;
+  --ink-muted: #646a74;
+  --ink-faint: #8a909b;
+  --ink-inverse: #ffffff;
+  --ink-inverse-secondary: rgba(255, 255, 255, 0.78);
+  --ink-inverse-muted: rgba(255, 255, 255, 0.58);
+
+  --pewter-dark: #4d4d4f;
+  --pewter-mid: #6e737b;
+  --pewter-silver: #b4b4b4;
+
+  /* Architectural Hairlines & Dividers */
+  --border-hairline: #e5e7ec;
+  --border-strong: #cfd4dc;
+  --border-ink: #0f1115;
+  --border-inverse: rgba(255, 255, 255, 0.12);
+  --border-inverse-strong: rgba(255, 255, 255, 0.22);
+
+  /* Restrained Semantic Accents (W/L Badges & Directional Splits Only) */
+  --tone-positive: #146c43;
+  --tone-positive-bg: #ecf6f1;
+  --tone-caution: #9a6300;
+  --tone-caution-bg: #fdf5e6;
+  --tone-negative: #ad0000;
+  --tone-negative-bg: #fcecef;
+  --tone-steel: #4d4d4f;
+  --tone-steel-bg: #eceef2;
+
+  /* Unified USD Coyotes Sport Theme Tokens */
+  --sport-accent: #ad0000;
+  --sport-accent-deep: #82000b;
+  --sport-accent-secondary: #4d4d4f;
+  --sport-accent-tertiary: #6e737b;
+  --sport-accent-soft: rgba(173, 0, 0, 0.06);
+  --sport-canvas: #f5f6f8;
+  --sport-hero-bg: #0b0b0d;
+  --sport-hero-ink: #ffffff;
+  --sport-rule: #ad0000;
+
+  /* Chart Series Tokens */
+  --chart-series-1: #ad0000;
+  --chart-series-2: #14161a;
+  --chart-series-3: #6e737b;
+  --chart-series-4: #b4b4b4;
+  --chart-grid: rgba(15, 17, 21, 0.065);
+  --chart-axis: rgba(15, 17, 21, 0.22);
+  --chart-plot-bg: #fafbfd;
+
+  /* Official USD Typography Families */
+  --font-monument: 'Bebas Neue', 'Barlow Condensed', -apple-system, sans-serif;
+  --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.84375rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.125rem;
+  --text-3xl: 2.875rem;
+  --text-4xl: 3.75rem;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Architectural Radii */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* Whisper-Subtle Elevation */
+  --shadow-subtle: 0 1px 2px rgba(11, 11, 13, 0.04);
+  --shadow-card: 0 1px 2px rgba(11, 11, 13, 0.04);
+  --shadow-hover: 0 8px 24px rgba(11, 11, 13, 0.07), 0 1px 3px rgba(11, 11, 13, 0.04);
+  --shadow-floating: 0 16px 36px rgba(11, 11, 13, 0.2), 0 2px 8px rgba(11, 11, 13, 0.1);
+  --shadow-drawer: -16px 0 44px rgba(11, 11, 13, 0.24);
+
+  /* Layout Dimensions */
+  --container-max: 1380px;
+  --navbar-height: 64px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+/* ==========================================================================
+   Unified USD Coyotes Sport Room Themes
+   All five programs share the unmistakable USD Red / Obsidian / White / Pewter
+   brand architecture. Rooms differentiate through layout & domain-native
+   diagrams rather than off-brand color palettes.
+   ========================================================================== */
+
+.theme-football,
+.theme-mbb,
+.theme-wbb,
+.theme-wvb,
+.theme-wsoc {
+  --sport-accent: #ad0000;
+  --sport-accent-deep: #82000b;
+  --sport-accent-secondary: #4d4d4f;
+  --sport-accent-tertiary: #6e737b;
+  --sport-accent-soft: rgba(173, 0, 0, 0.06);
+  --sport-canvas: #f5f6f8;
+  --sport-hero-bg: #0b0b0d;
+  --sport-hero-ink: #ffffff;
+  --sport-rule: #ad0000;
+}
