@@ -381,10 +381,7 @@ def run_basketball_fetch(
             opp_name = opp_team.get("displayName") or opp_team.get("shortDisplayName") or "Opponent"
             opp_short = opp_team.get("shortDisplayName") or opp_name
             opp_abbr = opp_team.get("abbreviation") or ""
-            opp_logos = opp_team.get("logos") or []
-            opp_logo = opp_logos[0].get("href") if opp_logos else (
-                f"https://a.espncdn.com/i/teamlogos/ncaa/500/{opp_team.get('id')}.png" if opp_team.get("id") else None
-            )
+            opp_logo = None
             opp_rank_raw = (opp_comp.get("curatedRank") or {}).get("current")
             opp_rank = opp_rank_raw if isinstance(opp_rank_raw, int) and 1 <= opp_rank_raw <= 25 else None
 

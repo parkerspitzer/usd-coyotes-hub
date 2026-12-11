@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   Calendar,
   ChevronRight,
@@ -51,29 +51,12 @@ function formatTapeEdgeDelta(formattedDiff, isUsdEdge, isOppEdge, oppAbbr) {
   return formattedDiff;
 }
 
-function OpponentCrest({ src, abbr, name }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
-
+function OpponentCrest({ abbr, name }) {
   const fallback = (abbr || name || 'OPP').slice(0, 4).toUpperCase();
 
   return (
     <div className="ngs-side__logo" aria-hidden="true">
-      {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          onLoad={(e) => {
-            if (!e.currentTarget.naturalWidth) setFailed(true);
-          }}
-        />
-      ) : (
-        <span className="ngs-side__logo-fallback">{fallback}</span>
-      )}
+      <span className="ngs-side__logo-fallback">{fallback}</span>
     </div>
   );
 }
@@ -338,7 +321,7 @@ export default function NextGameScout({ matchup, sport, onSelectPlayer, onOpenGa
                 {oppRecStr && <strong>{oppRecStr}</strong>}
               </div>
             </div>
-            <OpponentCrest src={opp.logo} abbr={oppAbbr} name={oppName} />
+            <OpponentCrest abbr={oppAbbr} name={oppName} />
           </div>
         </div>
 

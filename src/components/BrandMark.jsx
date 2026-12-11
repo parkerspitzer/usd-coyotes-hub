@@ -1,47 +1,47 @@
 import React from 'react';
 
+/**
+ * Neutral text placeholders for program / conference identity.
+ * Official USD, Summit League, and MVFC marks are intentionally not used.
+ */
 export const BRAND_ASSETS = {
   paw: {
-    src: '/brand/sd-paw.svg',
-    alt: 'University of South Dakota Coyotes SD Paw',
+    label: 'USD',
+    kind: 'monogram',
     defaultHeight: 32,
   },
   'coyote-dark': {
-    src: '/brand/coyote-head-dark.png',
-    alt: 'USD Coyotes Athletics Mark',
+    label: 'USD',
+    kind: 'watermark',
     defaultHeight: 64,
   },
   'coyote-light': {
-    src: '/brand/coyote-head-light.png',
-    alt: 'USD Coyotes Athletics Mark',
+    label: 'USD',
+    kind: 'watermark',
     defaultHeight: 64,
   },
   wordmark: {
-    src: '/brand/we-are-south-dakota.svg',
-    alt: 'We Are South Dakota',
+    label: 'Coyotes Analytics',
+    kind: 'wordmark',
     defaultHeight: 22,
   },
   'usd-white': {
-    src: '/brand/usd-wordmark-white.svg',
-    alt: 'University of South Dakota',
+    label: 'USD',
+    kind: 'monogram',
     defaultHeight: 30,
   },
   summit: {
-    src: '/brand/summit-league.svg',
-    alt: 'The Summit League',
+    label: 'Summit League',
+    kind: 'league',
     defaultHeight: 24,
   },
   mvfc: {
-    src: '/brand/mvfc-valley.png',
-    alt: 'Missouri Valley Football Conference',
+    label: 'MVFC',
+    kind: 'league',
     defaultHeight: 24,
   },
 };
 
-/**
- * Official University of South Dakota Coyotes & conference brand mark renderer.
- * Uses locally bundled SVG/PNG assets from /public/brand/ for zero network failures.
- */
 export function BrandMark({
   variant = 'paw',
   height,
@@ -53,26 +53,45 @@ export function BrandMark({
 }) {
   const asset = BRAND_ASSETS[variant] || BRAND_ASSETS.paw;
   const resolvedHeight = height ?? asset.defaultHeight;
+  const numericHeight =
+    typeof resolvedHeight === 'number' ? resolvedHeight : parseFloat(resolvedHeight) || asset.defaultHeight;
+  const isWatermark = asset.kind === 'watermark';
+
+  const fontSize =
+    asset.kind === 'wordmark'
+      ? Math.max(11, Math.round(numericHeight * 0.72))
+      : asset.kind === 'league'
+        ? Math.max(10, Math.round(numericHeight * 0.55))
+        : isWatermark
+          ? Math.max(48, Math.round(numericHeight * 0.42))
+          : Math.max(11, Math.round(numericHeight * 0.42));
+
+  const accessibleLabel = decorative ? undefined : alt ?? asset.label;
 
   return (
-    <img
-      src={asset.src}
-      alt={decorative ? '' : alt ?? asset.alt}
+    <span
+      role={decorative ? undefined : 'img'}
+      aria-label={accessibleLabel}
       aria-hidden={decorative ? 'true' : undefined}
-      draggable={false}
-      loading="eager"
-      decoding="async"
-      className={`brand-mark brand-mark--${variant} ${className}`.trim()}
+      className={`brand-mark brand-mark--${variant} brand-mark--${asset.kind} ${className}`.trim()}
       style={{
         height: typeof resolvedHeight === 'number' ? `${resolvedHeight}px` : resolvedHeight,
-        width: width ? (typeof width === 'number' ? `${width}px` : width) : 'auto',
-        display: 'block',
-        objectFit: 'contain',
-        flexShrink: 0,
-        userSelect: 'none',
+        width: width
+          ? typeof width === 'number'
+            ? `${width}px`
+            : width
+          : isWatermark
+            ? typeof resolvedHeight === 'number'
+              ? `${resolvedHeight}px`
+              : resolvedHeight
+            : 'auto',
+        minWidth: asset.kind === 'monogram' ? (typeof resolvedHeight === 'number' ? `${resolvedHeight}px` : resolvedHeight) : undefined,
+        fontSize: `${fontSize}px`,
         ...style,
       }}
-    />
+    >
+      {asset.label}
+    </span>
   );
 }
 

@@ -8,6 +8,11 @@ Python 3 standard-library pipeline for fetching real University of South Dakota 
 4. **Women's Volleyball** (`wvb.json`) — The Summit League (GoYotes Sidearm stats, box scores & rosters + ESPN schedule metadata)
 5. **Women's Soccer** (`wsoc.json`) — The Summit League (GoYotes Sidearm stats, period box scores, scoring plays, cautions, individual outfield & goalkeeper stats & rosters + ESPN NCAA Women's Soccer API team `20633`)
 
+## Logo & Mark Policy
+
+- Official USD, Summit League, MVFC, and opponent team logos/marks are **not** fetched, stored, or served.
+- Season JSON keeps `logo` fields as `null`; the UI uses neutral text abbreviations instead.
+
 ## Headshot Policy (Zero Local Photo Storage)
 
 - Player photos are **never** downloaded or stored locally in the repository or cache (only JSON/HTML text is cached under `data/cache/`).

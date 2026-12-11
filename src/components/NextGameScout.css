@@ -131,13 +131,6 @@
   background: rgba(173, 0, 0, 0.12);
 }
 
-.ngs-side__logo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
 .ngs-side__logo-fallback {
   font-family: var(--font-monument);
   font-size: 1.25rem;

@@ -1275,8 +1275,18 @@
 .fb-upcoming-card__logo {
   width: 30px;
   height: 30px;
-  object-fit: contain;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border-hairline, rgba(0, 0, 0, 0.12));
+  background: var(--bg-surface-subtle, rgba(255, 255, 255, 0.06));
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary, rgba(255, 255, 255, 0.78));
 }
 
 .fb-upcoming-card__body {

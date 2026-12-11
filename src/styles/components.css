@@ -4,6 +4,62 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
+   Neutral BrandMark text placeholders (no official marks)
+   -------------------------------------------------------------------------- */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+  box-sizing: border-box;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.brand-mark--monogram {
+  border: 1.5px solid rgba(173, 0, 0, 0.85);
+  background: rgba(11, 11, 13, 0.55);
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 0 0.35em;
+}
+
+.brand-mark--wordmark {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.12em;
+  font-size: inherit;
+  padding: 0;
+}
+
+.brand-mark--league {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.88);
+  border-radius: 3px;
+  padding: 0 0.55em;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.brand-mark--watermark {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.07);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
    Obsidian Broadcast Navbar
    -------------------------------------------------------------------------- */
 .navbar {

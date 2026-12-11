@@ -10,7 +10,7 @@
     "division": "NCAA Division I",
     "color": "#AD0000",
     "alternateColor": "#FFFFFF",
-    "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/233.png"
+    "logo": null
   },
   "lastUpdated": "2026-12-11T18:14:50Z",
   "sources": [
@@ -116,7 +116,7 @@
             "name": "Mount Marty Lancers",
             "shortName": "Mount Marty",
             "abbreviation": "MMU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/573.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -1313,7 +1313,7 @@
             "name": "Northern Kentucky Norse",
             "shortName": "N Kentucky",
             "abbreviation": "NKU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/94.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -2156,7 +2156,7 @@
             "name": "Cal State Fullerton Titans",
             "shortName": "Fullerton",
             "abbreviation": "CSUF",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2239.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -3137,7 +3137,7 @@
             "name": "Houston Christian Huskies",
             "shortName": "Hou Christian",
             "abbreviation": "HCU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2277.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -4088,7 +4088,7 @@
             "name": "Drake Bulldogs",
             "shortName": "Drake",
             "abbreviation": "DRKE",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2181.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -4941,7 +4941,7 @@
             "name": "Doane Tigers",
             "shortName": "Doane",
             "abbreviation": "DOAN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2178.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -6118,7 +6118,7 @@
             "name": "Nebraska Cornhuskers",
             "shortName": "Nebraska",
             "abbreviation": "NEB",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+            "logo": null,
             "rank": 24
           },
           "location": "away",
@@ -7249,7 +7249,7 @@
             "name": "Utah Tech Trailblazers",
             "shortName": "Utah Tech",
             "abbreviation": "UTU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
+            "logo": null,
             "rank": null
           },
           "location": "neutral",
@@ -8092,7 +8092,7 @@
             "name": "Arkansas-Pine Bluff Golden Lions",
             "shortName": "AR-Pine Bluff",
             "abbreviation": "UAPB",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2029.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -9141,7 +9141,7 @@
             "name": "Clarke Pride",
             "shortName": "Clarke",
             "abbreviation": "CKE",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2965.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -10246,7 +10246,7 @@
             "name": "Montana State Bobcats",
             "shortName": "Montana St",
             "abbreviation": "MTST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/147.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -11135,7 +11135,7 @@
             "name": "North Florida Ospreys",
             "shortName": "North Florida",
             "abbreviation": "UNF",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -11932,7 +11932,7 @@
             "name": "San Francisco Dons",
             "shortName": "San Francisco",
             "abbreviation": "SF",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2539.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -13037,7 +13037,7 @@
             "name": "Montana Grizzlies",
             "shortName": "Montana",
             "abbreviation": "MONT",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/149.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -13942,7 +13942,7 @@
             "name": "North Florida Ospreys",
             "shortName": "North Florida",
             "abbreviation": "UNF",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -13975,7 +13975,7 @@
             "name": "Chicago State Cougars",
             "shortName": "Chicago St",
             "abbreviation": "CHST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2130.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14008,7 +14008,7 @@
             "name": "Iowa Hawkeyes",
             "shortName": "Iowa",
             "abbreviation": "IOWA",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14041,7 +14041,7 @@
             "name": "Ozark Christian Ambassadors",
             "shortName": "Ozark Chrstn",
             "abbreviation": "OCC",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127162.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14074,7 +14074,7 @@
             "name": "Oral Roberts Golden Eagles",
             "shortName": "Oral Roberts",
             "abbreviation": "ORU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/198.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14107,7 +14107,7 @@
             "name": "Kansas City Roos",
             "shortName": "Kansas City",
             "abbreviation": "KC",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14140,7 +14140,7 @@
             "name": "South Dakota State Jackrabbits",
             "shortName": "S Dakota St",
             "abbreviation": "SDST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14173,7 +14173,7 @@
             "name": "North Dakota Fighting Hawks",
             "shortName": "North Dakota",
             "abbreviation": "UND",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14206,7 +14206,7 @@
             "name": "North Dakota State Bison",
             "shortName": "N Dakota St",
             "abbreviation": "NDSU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14239,7 +14239,7 @@
             "name": "Omaha Mavericks",
             "shortName": "Omaha",
             "abbreviation": "OMA",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14272,7 +14272,7 @@
             "name": "St. Thomas Tommies",
             "shortName": "St Thomas",
             "abbreviation": "STMN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14305,7 +14305,7 @@
             "name": "Kansas City Roos",
             "shortName": "Kansas City",
             "abbreviation": "KC",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14338,7 +14338,7 @@
             "name": "Oral Roberts Golden Eagles",
             "shortName": "Oral Roberts",
             "abbreviation": "ORU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/198.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14371,7 +14371,7 @@
             "name": "South Dakota State Jackrabbits",
             "shortName": "S Dakota St",
             "abbreviation": "SDST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14404,7 +14404,7 @@
             "name": "North Dakota State Bison",
             "shortName": "N Dakota St",
             "abbreviation": "NDSU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14437,7 +14437,7 @@
             "name": "North Dakota Fighting Hawks",
             "shortName": "North Dakota",
             "abbreviation": "UND",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -14470,7 +14470,7 @@
             "name": "St. Thomas Tommies",
             "shortName": "St Thomas",
             "abbreviation": "STMN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -14503,7 +14503,7 @@
             "name": "Omaha Mavericks",
             "shortName": "Omaha",
             "abbreviation": "OMA",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -20701,7 +20701,7 @@
           "name": "North Florida Ospreys",
           "shortName": "North Florida",
           "abbreviation": "UNF",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+          "logo": null,
           "color": "#004B8D",
           "rank": null,
           "conference": "ASUN Conference",
@@ -21407,7 +21407,7 @@
             "name": "Utah Tech Trailblazers",
             "shortName": "Utah Tech",
             "abbreviation": "UTU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -22233,7 +22233,7 @@
             "name": "Creighton Bluejays",
             "shortName": "Creighton",
             "abbreviation": "CREI",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/156.png",
+            "logo": null,
             "rank": 23
           },
           "location": "away",
@@ -23302,7 +23302,7 @@
             "name": "Ozark Christian Ambassadors",
             "shortName": "Ozark Chrstn",
             "abbreviation": "OCC",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127162.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -24397,7 +24397,7 @@
             "name": "Southern Indiana Screaming Eagles",
             "shortName": "S Indiana",
             "abbreviation": "USI",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -25430,7 +25430,7 @@
             "name": "Western Michigan Broncos",
             "shortName": "W Michigan",
             "abbreviation": "WMU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -26391,7 +26391,7 @@
             "name": "Missouri Tigers",
             "shortName": "Missouri",
             "abbreviation": "MIZ",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -27378,7 +27378,7 @@
             "name": "South Carolina State Bulldogs",
             "shortName": "SC State",
             "abbreviation": "SCST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -28395,7 +28395,7 @@
             "name": "Air Force Falcons",
             "shortName": "Air Force",
             "abbreviation": "AF",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2005.png",
+            "logo": null,
             "rank": null
           },
           "location": "neutral",
@@ -29320,7 +29320,7 @@
             "name": "Portland State Vikings",
             "shortName": "Portland St",
             "abbreviation": "PRST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2502.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -30271,7 +30271,7 @@
             "name": "Northern Colorado Bears",
             "shortName": "N Colorado",
             "abbreviation": "UNCO",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -31205,7 +31205,7 @@
             "name": "Wyoming Cowboys",
             "shortName": "Wyoming",
             "abbreviation": "WYO",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -32274,7 +32274,7 @@
             "name": "Prairie View A&M Panthers",
             "shortName": "Prairie View",
             "abbreviation": "PV",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -33261,7 +33261,7 @@
             "name": "Dakota State Trojans",
             "shortName": "Dakota St",
             "abbreviation": "DKSU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/512.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -34284,7 +34284,7 @@
             "name": "Kansas State Wildcats",
             "shortName": "Kansas St",
             "abbreviation": "KSU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2306.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -35229,7 +35229,7 @@
             "name": "Mount Marty Lancers",
             "shortName": "Mount Marty",
             "abbreviation": "MMU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/573.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -36164,7 +36164,7 @@
             "name": "North Dakota State Bison",
             "shortName": "N Dakota St",
             "abbreviation": "NDSU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -37069,7 +37069,7 @@
             "name": "St. Thomas Tommies",
             "shortName": "St Thomas",
             "abbreviation": "STMN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -38066,7 +38066,7 @@
             "name": "Denver Pioneers",
             "shortName": "Denver",
             "abbreviation": "DEN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -38831,7 +38831,7 @@
             "name": "Kansas City Roos",
             "shortName": "Kansas City",
             "abbreviation": "KC",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -39710,7 +39710,7 @@
             "name": "North Dakota Fighting Hawks",
             "shortName": "North Dakota",
             "abbreviation": "UND",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -40563,7 +40563,7 @@
             "name": "Omaha Mavericks",
             "shortName": "Omaha",
             "abbreviation": "OMA",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -41411,7 +41411,7 @@
             "name": "St. Thomas Tommies",
             "shortName": "St Thomas",
             "abbreviation": "STMN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -42172,7 +42172,7 @@
             "name": "Oral Roberts Golden Eagles",
             "shortName": "Oral Roberts",
             "abbreviation": "ORU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/198.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -43061,7 +43061,7 @@
             "name": "North Dakota State Bison",
             "shortName": "N Dakota St",
             "abbreviation": "NDSU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -43917,7 +43917,7 @@
             "name": "Kansas City Roos",
             "shortName": "Kansas City",
             "abbreviation": "KC",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -44789,7 +44789,7 @@
             "name": "South Dakota State Jackrabbits",
             "shortName": "S Dakota St",
             "abbreviation": "SDST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -45688,7 +45688,7 @@
             "name": "North Dakota Fighting Hawks",
             "shortName": "North Dakota",
             "abbreviation": "UND",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -46567,7 +46567,7 @@
             "name": "Denver Pioneers",
             "shortName": "Denver",
             "abbreviation": "DEN",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -47518,7 +47518,7 @@
             "name": "Oral Roberts Golden Eagles",
             "shortName": "Oral Roberts",
             "abbreviation": "ORU",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/198.png",
+            "logo": null,
             "rank": null
           },
           "location": "away",
@@ -48351,7 +48351,7 @@
             "name": "Omaha Mavericks",
             "shortName": "Omaha",
             "abbreviation": "OMA",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -49168,7 +49168,7 @@
             "name": "South Dakota State Jackrabbits",
             "shortName": "S Dakota St",
             "abbreviation": "SDST",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+            "logo": null,
             "rank": null
           },
           "location": "home",
@@ -49949,7 +49949,7 @@
             "name": "Omaha Mavericks",
             "shortName": "Omaha",
             "abbreviation": "OMA",
-            "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
+            "logo": null,
             "rank": null
           },
           "location": "neutral",
@@ -62369,7 +62369,7 @@
       "name": "North Florida Ospreys",
       "shortName": "North Florida",
       "abbreviation": "UNF",
-      "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2454.png",
+      "logo": null,
       "color": "#004B8D",
       "rank": null,
       "conference": "ASUN Conference",

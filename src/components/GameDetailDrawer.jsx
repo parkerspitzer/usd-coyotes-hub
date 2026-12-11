@@ -52,30 +52,12 @@ function fmtRate(conv, att) {
   return `${c}/${a}`;
 }
 
-function OpponentLogo({ src, abbr, name }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    setFailed(false);
-  }, [src]);
-
+function OpponentLogo({ abbr, name }) {
   const fallbackText = (abbr || name || 'OPP').slice(0, 4).toUpperCase();
 
   return (
     <div className="gdd-team__logo-wrap" aria-hidden="true">
-      {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          className="gdd-team__logo-img"
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          onLoad={(e) => {
-            if (!e.currentTarget.naturalWidth) setFailed(true);
-          }}
-        />
-      ) : (
-        <span className="gdd-team__logo-fallback">{fallbackText}</span>
-      )}
+      <span className="gdd-team__logo-fallback">{fallbackText}</span>
     </div>
   );
 }
@@ -1088,7 +1070,6 @@ export default function GameDetailDrawer({
 
   const oppName = game.opponent?.name || game.opponent?.shortName || game.opponentName || 'Opponent';
   const oppShort = game.opponent?.abbreviation || game.opponent?.shortName || 'OPP';
-  const oppLogo = game.opponent?.logo || null;
   const periods = game.lineScores?.periods || [];
   const usdLines = game.lineScores?.usd || [];
   const oppLines = game.lineScores?.opp || [];
@@ -1357,7 +1338,7 @@ export default function GameDetailDrawer({
                   {oppName}
                 </div>
               </div>
-              <OpponentLogo src={oppLogo} abbr={oppShort} name={oppName} />
+              <OpponentLogo abbr={oppShort} name={oppName} />
             </div>
           </div>
 

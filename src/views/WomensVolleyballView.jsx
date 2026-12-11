@@ -2781,14 +2781,9 @@ export default function WomensVolleyballView({
                                 >
                                   {locPrefix}
                                 </span>
-                                {m.opponentLogo && (
-                                  <img
-                                    src={m.opponentLogo}
-                                    alt=""
-                                    className="wvb-match-opp__logo"
-                                    loading="lazy"
-                                  />
-                                )}
+                                <span className="wvb-match-opp__logo" aria-hidden="true">
+                                  {(m.opponentAbbr || m.opponent || 'OPP').slice(0, 4).toUpperCase()}
+                                </span>
                                 <span className="wvb-match-opp__name">
                                   {m.opponentRank ? `#${m.opponentRank} ` : ''}
                                   {m.opponent}
