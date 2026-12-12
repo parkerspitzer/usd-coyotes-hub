@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Scoped chart styling — polarity helpers + mobile contrast.
+   Structural chart chrome lives in styles/components.css; this file only
+   adds semantic color utilities and viewport readability tweaks.
+   ========================================================================== */
+
+.chart-polarity--positive {
+  color: var(--chart-positive, #146c43);
+}
+
+.chart-polarity--caution {
+  color: var(--chart-caution, #9a6300);
+}
+
+.chart-polarity--negative {
+  color: var(--chart-negative, #ad0000);
+}
+
+.chart-polarity--neutral {
+  color: var(--chart-neutral, #6e737b);
+}
+
+.chart-legend__swatch--positive {
+  background: var(--chart-positive, #146c43);
+}
+
+.chart-legend__swatch--caution {
+  background: var(--chart-caution, #9a6300);
+}
+
+.chart-legend__swatch--negative {
+  background: var(--chart-negative, #ad0000);
+}
+
+.chart-legend__swatch--neutral {
+  background: var(--chart-neutral, #6e737b);
+}
+
+.chart-legend__swatch--dot.chart-legend__swatch--positive,
+.chart-legend__swatch--dot.chart-legend__swatch--caution,
+.chart-legend__swatch--dot.chart-legend__swatch--negative,
+.chart-legend__swatch--dot.chart-legend__swatch--neutral {
+  border: 1px solid rgba(15, 17, 21, 0.12);
+}
+
+/* Diverging track: slightly stronger center zero for small screens */
+.diverging-row__track {
+  background: var(--bg-recessed, #eceef2);
+}
+
+.diverging-row__val.chart-polarity--positive {
+  color: var(--chart-positive, #146c43);
+}
+
+.diverging-row__val.chart-polarity--negative {
+  color: var(--chart-negative, #ad0000);
+}
+
+.diverging-row__val.chart-polarity--neutral {
+  color: var(--chart-neutral, #6e737b);
+}
+
+/* Heatmap cells: ensure mono figures stay legible on tinted fills */
+.heatmap-cell {
+  text-shadow: 0 0 0 transparent;
+}
+
+.heatmap-cell[data-polarity='positive'],
+.heatmap-cell[data-polarity='negative'] {
+  font-weight: 700;
+}
+
+/* Mobile (~390px) — larger tap targets & axis labels for chart chrome */
+@media (max-width: 430px) {
+  .chart-legend {
+    gap: var(--space-3);
+    font-size: 0.74rem;
+    row-gap: 6px;
+  }
+
+  .chart-legend__swatch {
+    width: 16px;
+    height: 3px;
+  }
+
+  .chart-legend__swatch--dot {
+    width: 9px;
+    height: 9px;
+  }
+
+  .chart-axis-text {
+    font-size: 11px;
+  }
+
+  .chart-axis-title {
+    font-size: 11px;
+  }
+
+  .chart-tooltip {
+    max-width: min(270px, calc(100vw - 24px));
+    font-size: 0.78rem;
+  }
+
+  .diverging-chart__axis-labels {
+    font-size: 0.7rem;
+    grid-template-columns: minmax(88px, 112px) 1fr 1fr minmax(52px, 64px);
+  }
+
+  .diverging-row {
+    grid-template-columns: minmax(88px, 112px) 1fr minmax(52px, 64px);
+    gap: var(--space-2);
+  }
+
+  .diverging-row__label {
+    font-size: 0.76rem;
+  }
+
+  .diverging-row__val {
+    font-size: 0.78rem;
+  }
+
+  .diverging-row__bar {
+    height: 14px;
+  }
+
+  .diverging-row__track {
+    height: 22px;
+  }
+
+  .heatmap-cell {
+    min-width: 52px;
+    padding: 11px 6px;
+    font-size: 0.8rem;
+  }
+
+  .heatmap-table th {
+    font-size: 0.7rem;
+    padding: 6px 4px;
+  }
+
+  .chart-empty {
+    min-height: 148px;
+    padding: var(--space-4);
+  }
+}
