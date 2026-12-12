@@ -366,6 +366,82 @@ function SmallOppLogo({ abbr }) {
   );
 }
 
+/**
+ * Concise data-driven Watch tagline from real matchup fields
+ * (streak/form, tape edges, projection, top opponent threat) — never filler copy.
+ */
+function buildWatchTagline(matchup) {
+  const usd = matchup?.usd || {};
+  const opp = matchup?.opponent || {};
+  const proj = matchup?.projection || {};
+  const tape = Array.isArray(matchup?.taleOfTheTape) ? matchup.taleOfTheTape : [];
+  const topThreat = matchup?.opponentPlayersToWatch?.[0];
+  const oppLabel = opp.abbr || opp.shortName || 'Opp';
+
+  let formBit = null;
+  if (usd.streak && usd.streak !== '—') {
+    formBit = `USD ${usd.streak}`;
+  } else if (Array.isArray(usd.recentForm) && usd.recentForm.length) {
+    const form = usd.recentForm
+      .slice(-5)
+      .map((f) => (typeof f === 'string' ? f : f?.result))
+      .filter(Boolean)
+      .join('');
+    if (form) formBit = `Form ${form}`;
+  } else if (opp.streak && opp.streak !== '—') {
+    formBit = `${oppLabel} ${opp.streak}`;
+  }
+
+  const usdEdges = tape
+    .filter((r) => r?.edge === 'usd' && r.usdValue != null && r.oppValue != null)
+    .sort((a, b) => (b.edgeStrength || 0) - (a.edgeStrength || 0));
+  const oppEdges = tape
+    .filter((r) => r?.edge === 'opp' && r.usdValue != null && r.oppValue != null)
+    .sort((a, b) => (b.edgeStrength || 0) - (a.edgeStrength || 0));
+  const bestUsd = usdEdges[0];
+  const bestOpp = oppEdges[0];
+  const oppStronger =
+    bestOpp && (!bestUsd || (bestOpp.edgeStrength || 0) >= (bestUsd.edgeStrength || 0));
+
+  let angleBit = null;
+  if (oppStronger && bestOpp) {
+    angleBit = `${oppLabel} leads ${bestOpp.label} (${bestOpp.oppFormatted} vs ${bestOpp.usdFormatted})`;
+  } else if (bestUsd) {
+    angleBit = `Edge in ${bestUsd.label}${
+      bestUsd.formattedDiff ? ` (${bestUsd.formattedDiff})` : ''
+    }`;
+  } else if (Number.isFinite(Number(proj.usdWinProb))) {
+    const p = Math.round(Number(proj.usdWinProb));
+    if (p >= 60) angleBit = `Model lean USD ${p}%`;
+    else if (p <= 40) angleBit = `Underdog · ${p}% win prob`;
+    else angleBit = `Toss-up · ${p}% USD`;
+  }
+
+  let threatBit = null;
+  if (topThreat?.name) {
+    const statBit = [topThreat.primaryStatValue, topThreat.primaryStatLabel]
+      .filter(Boolean)
+      .join(' ');
+    threatBit = statBit
+      ? `Contain ${topThreat.name} (${statBit})`
+      : `Contain ${topThreat.name}`;
+  }
+
+  // Prefer streak + (threat OR edge); fall back to edge + threat or records.
+  const parts = [];
+  if (formBit) parts.push(formBit);
+  if (threatBit) parts.push(threatBit);
+  else if (angleBit) parts.push(angleBit);
+  if (parts.length < 2 && angleBit && !parts.includes(angleBit)) parts.push(angleBit);
+
+  if (parts.length === 0) {
+    const rec = usd.record && opp.record ? `${usd.record} vs ${opp.record}` : null;
+    return rec || matchup?.game?.venue || 'Matchup preview';
+  }
+
+  return parts.slice(0, 2).join(' · ');
+}
+
 export default function HubOverview({
   meta,
   datasets,
@@ -638,7 +714,7 @@ export default function HubOverview({
               const proj = matchup.projection || {};
               const usdProb = Math.max(5, Math.min(95, Math.round(Number(proj.usdWinProb ?? 50))));
               const oppProb = 100 - usdProb;
-              const topThreat = matchup.opponentPlayersToWatch?.[0];
+              const watchTagline = buildWatchTagline(matchup);
               const handleJump = () =>
                 onOpenScout ? onOpenScout(sportKey) : onNavigateSport && onNavigateSport(sportKey, 'next-game');
 
@@ -652,7 +728,7 @@ export default function HubOverview({
                     <div className="hub-next-card__sport">
                       <span className="hub-program-card__code">{pMeta.short}</span>
                       <span className={`tag ${isRival ? 'tag--obsidian' : 'tag--brand'}`}>
-                        {isRival ? 'Rival Preview' : 'Next Up'}
+                        {isRival ? 'Rival' : 'Next'}
                       </span>
                     </div>
                     <span className="hub-next-card__date">
@@ -696,11 +772,10 @@ export default function HubOverview({
                   </div>
 
                   <div className="hub-next-card__foot">
-                    <span className="hub-next-card__watch" title={topThreat?.name || game.venue}>
-                      {topThreat
-                        ? `Watch: ${topThreat.name} (${topThreat.primaryStatValue})`
-                        : game.venue || pMeta.name}
-                    </span>
+                    <p className="hub-next-card__watch" title={watchTagline}>
+                      <span className="hub-next-card__watch-label">Watch</span>
+                      {watchTagline}
+                    </p>
                     <button
                       type="button"
                       id={`hub-scout-${sportKey}`}
@@ -710,8 +785,8 @@ export default function HubOverview({
                         handleJump();
                       }}
                     >
-                      <span>Next Game</span>
-                      <ArrowUpRight size={13} aria-hidden="true" />
+                      <span>Scout</span>
+                      <ArrowUpRight size={12} aria-hidden="true" />
                     </button>
                   </div>
                 </article>
@@ -740,14 +815,10 @@ export default function HubOverview({
           {programCards.map((p) => (
             <article key={p.key} className={`hub-program-card ${p.themeClass}`}>
               <div className="hub-program-card__head">
-                <div>
-                  <div className="hub-program-card__meta-row">
-                    <span className="hub-program-card__code">{p.short}</span>
-                    <span className="hub-program-card__dot" aria-hidden="true" />
-                    <span className="hub-program-card__season">{p.seasonLabel}</span>
-                  </div>
+                <div className="hub-program-card__identity">
+                  <span className="hub-program-card__code">{p.short}</span>
                   <h3 className="hub-program-card__name">{p.name}</h3>
-                  <div className="hub-program-card__venue">{p.venue}</div>
+                  <span className="hub-program-card__season">{p.seasonLabel}</span>
                 </div>
 
                 <div className="hub-program-card__record">
@@ -760,30 +831,26 @@ export default function HubOverview({
               </div>
 
               <div className="hub-program-card__signature">
-                <div>
+                <div className="hub-program-card__sig-main">
                   <div className="hub-program-card__sig-label">
                     <StatTerm term={p.signature.termId || p.signature.label} sport={p.key}>
                       {p.signature.label}
                     </StatTerm>
                   </div>
                   <div className="hub-program-card__sig-value">{p.signature.value}</div>
-                  <div className="hub-program-card__sig-note">{p.signature.note}</div>
                 </div>
-                <div className="hub-program-card__spark">
-                  <div className="hub-program-card__spark-label">Margin Trend</div>
-                  <Sparkline
-                    data={p.margins.slice(-12)}
-                    width={114}
-                    height={32}
-                    color="#AD0000"
-                    referenceValue={0}
-                  />
-                </div>
+                <Sparkline
+                  data={p.margins.slice(-12)}
+                  width={96}
+                  height={28}
+                  color="#AD0000"
+                  referenceValue={0}
+                />
               </div>
 
               <div className="hub-program-card__metrics">
                 {p.signature.minis.map((m) => (
-                  <div key={m.label}>
+                  <div key={m.label} className="hub-program-card__mini">
                     <div className="hub-program-card__mini-label">
                       <StatTerm term={m.termId || m.label} sport={p.key}>
                         {m.label}
@@ -796,7 +863,7 @@ export default function HubOverview({
 
               <div className="hub-program-card__foot">
                 <span className="hub-program-card__corpus">
-                  {p.completedCount}/{p.totalGames} {p.key === 'wsoc' || p.key === 'wvb' ? 'matches' : 'games'} · {p.playersCount} athletes
+                  {p.completedCount}/{p.totalGames} · {p.playersCount} athletes
                 </span>
                 <button
                   type="button"
@@ -804,8 +871,8 @@ export default function HubOverview({
                   className="hub-program-card__cta"
                   onClick={() => onNavigateSport(p.key, 'overview')}
                 >
-                  <span>View Team</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <span>View</span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
                 </button>
               </div>
             </article>
