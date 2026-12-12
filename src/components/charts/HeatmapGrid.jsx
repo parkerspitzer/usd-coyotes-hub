@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 
 function cellColor(value, min, max, mode) {
   if (!Number.isFinite(value)) {
-    return { bg: '#F3F4F6', color: '#8A909B', polarity: 'neutral' };
+    return { bg: 'var(--chart-empty-cell-bg, #F3F4F6)', color: 'var(--ink-faint, #8A909B)', polarity: 'neutral' };
   }
 
   if (mode === 'sequential') {
@@ -21,7 +21,7 @@ function cellColor(value, min, max, mode) {
   const maxAbs = Math.max(Math.abs(min), Math.abs(max), 0.001);
   const t = Math.min(1, Math.abs(value) / maxAbs);
   if (Math.abs(value) < 1e-6) {
-    return { bg: '#F3F4F6', color: 'var(--chart-neutral, #646A74)', polarity: 'neutral' };
+    return { bg: 'var(--chart-empty-cell-bg, #F3F4F6)', color: 'var(--chart-neutral, #646A74)', polarity: 'neutral' };
   }
   const alpha = 0.14 + t * 0.74;
   if (value > 0) {

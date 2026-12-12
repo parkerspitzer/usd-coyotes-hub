@@ -269,8 +269,8 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: var(--radius-xs);
-  background: var(--bg-obsidian);
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
@@ -280,6 +280,7 @@
 
 .glossary-card--highlighted .glossary-card__abbr {
   background: var(--coyote-red);
+  color: #ffffff;
 }
 
 .glossary-card__name {
@@ -356,7 +357,7 @@
 }
 
 .glossary-card--highlighted .glossary-card__bench {
-  background: #ffffff;
+  background: var(--bg-surface);
 }
 
 .glossary-card__bench-label {
@@ -366,7 +367,7 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   margin-right: 6px;
 }
 

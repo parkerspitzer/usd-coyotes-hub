@@ -43,7 +43,7 @@ p {
 }
 
 a {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   text-decoration: none;
 }
 
@@ -108,7 +108,7 @@ select:focus-visible,
 }
 
 .kicker--accent {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .headline-display {
@@ -150,7 +150,7 @@ select:focus-visible,
 }
 
 .text-crimson {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .sr-only {
@@ -198,10 +198,19 @@ select:focus-visible,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(15, 17, 21, 0.16);
+  background: var(--scrollbar-thumb);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 17, 21, 0.3);
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* Obsidian heroes stay dark in both themes; give them an edge on the dark canvas. */
+:root[data-theme='dark'] .hub-hero,
+:root[data-theme='dark'] .fb-hero,
+:root[data-theme='dark'] .mbb-hero,
+:root[data-theme='dark'] .wvb-hero,
+:root[data-theme='dark'] .wsoc-hero {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }

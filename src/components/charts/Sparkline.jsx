@@ -39,7 +39,7 @@ export default function Sparkline({
           x2={width - 2}
           y1={height / 2}
           y2={height / 2}
-          stroke="rgba(15,17,21,0.14)"
+          stroke="var(--chart-axis, rgba(15,17,21,0.14))"
           strokeDasharray="3 3"
         />
       </svg>
@@ -85,7 +85,7 @@ export default function Sparkline({
           x2={width - pad}
           y1={scaleY(refVal)}
           y2={scaleY(refVal)}
-          stroke="rgba(15,17,21,0.18)"
+          stroke="var(--chart-axis, rgba(15,17,21,0.18))"
           strokeWidth="1"
           strokeDasharray="2 2"
         />
@@ -100,7 +100,7 @@ export default function Sparkline({
         strokeLinejoin="round"
       />
       {showEndDot && (
-        <circle cx={last.x} cy={last.y} r="2.8" fill={color} stroke="#ffffff" strokeWidth="1.2" />
+        <circle cx={last.x} cy={last.y} r="2.8" fill={color} stroke="var(--chart-dot-fill, #ffffff)" strokeWidth="1.2" />
       )}
     </svg>
   );

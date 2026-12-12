@@ -189,13 +189,13 @@ const MBB_SCATTER_MODES = {
       {
         key: 'High-Efficiency Scorer',
         cls: 'mbb-quad-card--engine',
-        swatch: '#AD0000',
+        swatch: 'var(--chart-series-1, #AD0000)',
         desc: 'High usage (≥20%) paired with strong efficiency (≥55% TS%). Primary scoring options.',
       },
       {
         key: 'Efficient Finisher',
         cls: 'mbb-quad-card--finisher',
-        swatch: '#14161A',
+        swatch: 'var(--chart-series-2, #14161A)',
         desc: 'Lower usage (<20%) with high conversion (≥55% TS%). Spot-up shooters and rim finishers.',
       },
       {
@@ -239,13 +239,13 @@ const MBB_SCATTER_MODES = {
       {
         key: 'Two-Way Rebounders',
         cls: 'mbb-quad-card--engine',
-        swatch: '#AD0000',
+        swatch: 'var(--chart-series-1, #AD0000)',
         desc: 'Strong rebounding share (≥10% TRB%) paired with active steals and blocks (≥2.0/40).',
       },
       {
         key: 'Active Defenders',
         cls: 'mbb-quad-card--finisher',
-        swatch: '#14161A',
+        swatch: 'var(--chart-series-2, #14161A)',
         desc: 'Frequent steals and shot contests on the perimeter or weak side (≥2.0 stocks/40).',
       },
       {
@@ -296,13 +296,13 @@ const MBB_SCATTER_MODES = {
       {
         key: 'Primary Playmakers',
         cls: 'mbb-quad-card--engine',
-        swatch: '#AD0000',
+        swatch: 'var(--chart-series-1, #AD0000)',
         desc: 'High assist share (≥14% AST%) with steady ball security (≥1.25 AST/TOV).',
       },
       {
         key: 'Low-Turnover Passers',
         cls: 'mbb-quad-card--finisher',
-        swatch: '#14161A',
+        swatch: 'var(--chart-series-2, #14161A)',
         desc: 'Secondary ball-handlers who move the ball cleanly and avoid turnovers (≥1.25 AST/TOV).',
       },
       {
@@ -353,13 +353,13 @@ const MBB_SCATTER_MODES = {
       {
         key: 'High-Impact Starters',
         cls: 'mbb-quad-card--engine',
-        swatch: '#AD0000',
+        swatch: 'var(--chart-series-1, #AD0000)',
         desc: 'Starter workload (≥20 MPG) grading ≥62 across the overall role impact model.',
       },
       {
         key: 'High-Impact Reserves',
         cls: 'mbb-quad-card--finisher',
-        swatch: '#14161A',
+        swatch: 'var(--chart-series-2, #14161A)',
         desc: 'Bench players under 20 MPG producing ≥62 impact in their rotation minutes.',
       },
       {
@@ -418,14 +418,14 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             <path
               d="M 18 0 L 0 0 0 18"
               fill="none"
-              stroke="rgba(15, 17, 21, 0.042)"
+              stroke="var(--blueprint-grid)"
               strokeWidth="0.6"
             />
           </pattern>
         </defs>
 
         {/* Outer Platinum Blueprint Frame */}
-        <rect x="0" y="0" width="460" height="302" rx="4" fill="#F6F7F9" />
+        <rect x="0" y="0" width="460" height="302" rx="4" fill="var(--blueprint-frame)" />
 
         {/* Playing Floor Surface + Subtle Technical Grid */}
         <rect
@@ -433,7 +433,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
           y="14"
           width="428"
           height="274"
-          fill="#FFFFFF"
+          fill="var(--blueprint-floor)"
         />
         <rect
           x="16"
@@ -447,7 +447,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
         <path
           className="mbb-court-zone"
           d="M 16 14 L 444 14 L 444 288 L 16 288 Z M 48 14 L 48 76 A 183.6 183.6 0 0 0 412 76 L 412 14 Z"
-          fill="#AD0000"
+          fill="var(--coyote-red)"
           fillRule="evenodd"
           opacity={arcActive ? 0.14 : 0.045}
           onClick={() => onSelectZone('arc')}
@@ -461,7 +461,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
           y="14"
           width="102"
           height="164"
-          fill="#AD0000"
+          fill="var(--coyote-red)"
           opacity={paintActive ? 0.18 : 0.09}
           onClick={() => onSelectZone('paint')}
           onMouseEnter={() => onSelectZone('paint')}
@@ -473,7 +473,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
           cx="230"
           cy="178"
           r="51"
-          fill="#AD0000"
+          fill="var(--coyote-red)"
           opacity={ftActive ? 0.15 : 0.055}
           onClick={() => onSelectZone('ft')}
           onMouseEnter={() => onSelectZone('ft')}
@@ -486,12 +486,12 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
           width="428"
           height="274"
           fill="none"
-          stroke="#181A1F"
+          stroke="var(--blueprint-line)"
           strokeWidth="1.5"
         />
 
         {/* Architectural Blueprint Corner Registration Ticks */}
-        <g stroke="rgba(15, 17, 21, 0.24)" strokeWidth="0.8">
+        <g stroke="var(--blueprint-tick)" strokeWidth="0.8">
           <line x1="8" y1="14" x2="12" y2="14" />
           <line x1="16" y1="6" x2="16" y2="10" />
           <line x1="448" y1="14" x2="452" y2="14" />
@@ -504,7 +504,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
         <path
           d="M 48 14 L 48 76 A 183.6 183.6 0 0 0 412 76 L 412 14"
           fill="none"
-          stroke={arcActive ? '#AD0000' : '#181A1F'}
+          stroke={arcActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'}
           strokeWidth={arcActive ? '2' : '1.5'}
         />
 
@@ -515,13 +515,13 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
           width="102"
           height="164"
           fill="none"
-          stroke={paintActive ? '#AD0000' : '#181A1F'}
+          stroke={paintActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'}
           strokeWidth={paintActive ? '2' : '1.5'}
         />
 
         {/* Regulation Lane Block & Hash Marks */}
         {[66, 86, 114, 142].map((yPos) => (
-          <g key={yPos} stroke={paintActive ? '#AD0000' : '#181A1F'} strokeWidth="1.4">
+          <g key={yPos} stroke={paintActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'} strokeWidth="1.4">
             <line x1="173" y1={yPos} x2="179" y2={yPos} />
             <line x1="281" y1={yPos} x2="287" y2={yPos} />
           </g>
@@ -531,13 +531,13 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
         <path
           d="M 179 178 A 51 51 0 0 0 281 178"
           fill="none"
-          stroke={ftActive ? '#AD0000' : '#181A1F'}
+          stroke={ftActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'}
           strokeWidth={ftActive ? '2' : '1.5'}
         />
         <path
           d="M 179 178 A 51 51 0 0 1 281 178"
           fill="none"
-          stroke={ftActive ? '#AD0000' : '#181A1F'}
+          stroke={ftActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'}
           strokeWidth="1.25"
           strokeDasharray="4 4"
         />
@@ -546,20 +546,20 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
         <path
           d="M 198 50 A 32 32 0 0 0 262 50"
           fill="none"
-          stroke="#181A1F"
+          stroke="var(--blueprint-line)"
           strokeWidth="1.4"
         />
 
         {/* Backboard & Rim (Coyote Red Iron) */}
-        <line x1="204" y1="36" x2="256" y2="36" stroke="#0B0B0D" strokeWidth="2.6" strokeLinecap="round" />
-        <line x1="230" y1="36" x2="230" y2="42" stroke="#0B0B0D" strokeWidth="1.8" />
-        <circle cx="230" cy="49" r="6.5" fill="none" stroke="#AD0000" strokeWidth="2.2" />
+        <line x1="204" y1="36" x2="256" y2="36" stroke="var(--blueprint-line)" strokeWidth="2.6" strokeLinecap="round" />
+        <line x1="230" y1="36" x2="230" y2="42" stroke="var(--blueprint-line)" strokeWidth="1.8" />
+        <circle cx="230" cy="49" r="6.5" fill="none" stroke="var(--coyote-red)" strokeWidth="2.2" />
 
         {/* Half-Court Center Circle Arc at bottom */}
         <path
           d="M 179 288 A 51 51 0 0 1 281 288"
           fill="none"
-          stroke="#181A1F"
+          stroke="var(--blueprint-line)"
           strokeWidth="1.5"
         />
         <text
@@ -571,7 +571,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             fontSize: '7.5px',
             fontWeight: 600,
             letterSpacing: '0.16em',
-            fill: '#8A909B',
+            fill: 'var(--ink-faint)',
           }}
         >
           SANFORD COYOTE SPORTS CENTER
@@ -589,9 +589,9 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             width="122"
             height="62"
             rx="3"
-            fill="#FFFFFF"
+            fill="var(--blueprint-card-bg)"
             fillOpacity="0.97"
-            stroke={paintActive ? '#AD0000' : '#CFD4DC'}
+            stroke={paintActive ? 'var(--coyote-red)' : 'var(--blueprint-card-border)'}
             strokeWidth={paintActive ? '1.5' : '1'}
           />
           <rect
@@ -600,7 +600,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             width="122"
             height="2"
             rx="1"
-            fill={paintActive ? '#AD0000' : '#14161A'}
+            fill={paintActive ? 'var(--coyote-red)' : 'var(--blueprint-card-rule)'}
           />
           <text
             x="230"
@@ -611,7 +611,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontSize: '7.8px',
               fontWeight: 700,
               letterSpacing: '0.09em',
-              fill: paintActive ? '#AD0000' : '#646A74',
+              fill: paintActive ? 'var(--coyote-red-text)' : 'var(--ink-muted)',
             }}
           >
             2PT &amp; PAINT
@@ -624,7 +624,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontFamily: 'var(--font-display)',
               fontSize: '23px',
               fontWeight: 800,
-              fill: '#0F1115',
+              fill: 'var(--ink-primary)',
             }}
           >
             {fmtPct(sd.twoPointPct)}
@@ -637,7 +637,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontFamily: 'var(--font-mono)',
               fontSize: '8.2px',
               fontWeight: 500,
-              fill: '#4B5563',
+              fill: 'var(--ink-secondary)',
             }}
           >
             {isNum(sd.pointsInPaintPerGame) ? `${fmtNum(sd.pointsInPaintPerGame)} Paint PPG` : 'Paint PPG —'}
@@ -655,20 +655,20 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             y1="178"
             x2="179"
             y2="178"
-            stroke={ftActive ? '#AD0000' : '#6E737B'}
+            stroke={ftActive ? 'var(--coyote-red)' : 'var(--ink-muted)'}
             strokeWidth="1.2"
             strokeDasharray="3 2"
           />
-          <circle cx="179" cy="178" r="2.6" fill={ftActive ? '#AD0000' : '#181A1F'} />
+          <circle cx="179" cy="178" r="2.6" fill={ftActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'} />
           <rect
             x="24"
             y="148"
             width="132"
             height="60"
             rx="3"
-            fill="#FFFFFF"
+            fill="var(--blueprint-card-bg)"
             fillOpacity="0.97"
-            stroke={ftActive ? '#AD0000' : '#CFD4DC'}
+            stroke={ftActive ? 'var(--coyote-red)' : 'var(--blueprint-card-border)'}
             strokeWidth={ftActive ? '1.5' : '1'}
           />
           <rect
@@ -677,7 +677,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             width="132"
             height="2"
             rx="1"
-            fill={ftActive ? '#AD0000' : '#14161A'}
+            fill={ftActive ? 'var(--coyote-red)' : 'var(--blueprint-card-rule)'}
           />
           <text
             x="90"
@@ -688,7 +688,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontSize: '7.8px',
               fontWeight: 700,
               letterSpacing: '0.09em',
-              fill: ftActive ? '#AD0000' : '#646A74',
+              fill: ftActive ? 'var(--coyote-red-text)' : 'var(--ink-muted)',
             }}
           >
             FREE THROW STRIPE
@@ -701,7 +701,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontFamily: 'var(--font-display)',
               fontSize: '22px',
               fontWeight: 800,
-              fill: '#0F1115',
+              fill: 'var(--ink-primary)',
             }}
           >
             {fmtPct(sd.ftPct)}
@@ -714,7 +714,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontFamily: 'var(--font-mono)',
               fontSize: '8.2px',
               fontWeight: 500,
-              fill: '#4B5563',
+              fill: 'var(--ink-secondary)',
             }}
           >
             FTr {fmtPct(sd.ftRate)} (FTA/FGA)
@@ -732,20 +732,20 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             y1="194"
             x2="367"
             y2="206"
-            stroke={arcActive ? '#AD0000' : '#6E737B'}
+            stroke={arcActive ? 'var(--coyote-red)' : 'var(--ink-muted)'}
             strokeWidth="1.2"
             strokeDasharray="3 2"
           />
-          <circle cx="367" cy="192" r="2.6" fill={arcActive ? '#AD0000' : '#181A1F'} />
+          <circle cx="367" cy="192" r="2.6" fill={arcActive ? 'var(--coyote-red)' : 'var(--blueprint-line)'} />
           <rect
             x="298"
             y="206"
             width="138"
             height="60"
             rx="3"
-            fill="#FFFFFF"
+            fill="var(--blueprint-card-bg)"
             fillOpacity="0.97"
-            stroke={arcActive ? '#AD0000' : '#CFD4DC'}
+            stroke={arcActive ? 'var(--coyote-red)' : 'var(--blueprint-card-border)'}
             strokeWidth={arcActive ? '1.5' : '1'}
           />
           <rect
@@ -754,7 +754,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
             width="138"
             height="2"
             rx="1"
-            fill={arcActive ? '#AD0000' : '#14161A'}
+            fill={arcActive ? 'var(--coyote-red)' : 'var(--blueprint-card-rule)'}
           />
           <text
             x="367"
@@ -765,7 +765,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontSize: '7.8px',
               fontWeight: 700,
               letterSpacing: '0.09em',
-              fill: arcActive ? '#AD0000' : '#646A74',
+              fill: arcActive ? 'var(--coyote-red-text)' : 'var(--ink-muted)',
             }}
           >
             3PT ARC
@@ -778,7 +778,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontFamily: 'var(--font-display)',
               fontSize: '22px',
               fontWeight: 800,
-              fill: '#0F1115',
+              fill: 'var(--ink-primary)',
             }}
           >
             {fmtPct(sd.threePointPct)}
@@ -791,7 +791,7 @@ function HalfCourtShotDietSvg({ shotDiet, activeZone, onSelectZone }) {
               fontFamily: 'var(--font-mono)',
               fontSize: '8.2px',
               fontWeight: 500,
-              fill: '#4B5563',
+              fill: 'var(--ink-secondary)',
             }}
           >
             3PA Rate {fmtPct(sd.threePointRate)}
@@ -1102,32 +1102,32 @@ export default function MensBasketballView({
     if (trendMode === 'raw') {
       return {
         series: [
-          { key: 'ortg', label: 'USD ORtg (Game)', color: '#AD0000' },
-          { key: 'drtg', label: 'Opp DRtg (Game)', color: '#374151' },
+          { key: 'ortg', label: 'USD ORtg (Game)', color: 'var(--chart-series-1, #AD0000)' },
+          { key: 'drtg', label: 'Opp DRtg (Game)', color: 'var(--chart-series-3, #374151)' },
         ],
         yLabel: 'Pts / 100 Poss',
-        refLine: { value: 105, label: 'D-I Avg (105)', color: 'rgba(15, 17, 21, 0.28)' },
+        refLine: { value: 105, label: 'D-I Avg (105)', color: 'var(--chart-crosshair)' },
       };
     }
     if (trendMode === 'gmsc') {
       return {
         series: [
-          { key: 'gameScore', label: 'Team Game Score', color: '#AD0000', area: true },
-          { key: 'gameScore5', label: '5-Gm Rolling Avg', color: '#14161A', dashed: true },
+          { key: 'gameScore', label: 'Team Game Score', color: 'var(--chart-series-1, #AD0000)', area: true },
+          { key: 'gameScore5', label: '5-Gm Rolling Avg', color: 'var(--chart-series-2, #14161A)', dashed: true },
         ],
         yLabel: 'Hollinger GmSc',
         refLine: isNum(eff.avgGameScore)
-          ? { value: eff.avgGameScore, label: `Avg (${fmtNum(eff.avgGameScore)})`, color: 'rgba(15, 17, 21, 0.28)' }
+          ? { value: eff.avgGameScore, label: `Avg (${fmtNum(eff.avgGameScore)})`, color: 'var(--chart-crosshair)' }
           : null,
       };
     }
     return {
       series: [
-        { key: 'ortg5', label: 'Rolling 5-Gm ORtg', color: '#AD0000', area: true },
-        { key: 'drtg5', label: 'Rolling 5-Gm DRtg', color: '#374151' },
+        { key: 'ortg5', label: 'Rolling 5-Gm ORtg', color: 'var(--chart-series-1, #AD0000)', area: true },
+        { key: 'drtg5', label: 'Rolling 5-Gm DRtg', color: 'var(--chart-series-3, #374151)' },
       ],
       yLabel: 'Pts / 100 Poss',
-      refLine: { value: 105, label: 'D-I Avg (105)', color: 'rgba(15, 17, 21, 0.28)' },
+      refLine: { value: 105, label: 'D-I Avg (105)', color: 'var(--chart-crosshair)' },
     };
   }, [trendMode, eff.avgGameScore]);
 
@@ -1791,7 +1791,7 @@ export default function MensBasketballView({
             <rect x="132" y="10" width="96" height="134" fill="none" stroke="#FFFFFF" strokeWidth="1.25" />
             <circle cx="180" cy="144" r="48" fill="none" stroke="#FFFFFF" strokeWidth="1.25" />
             <path d="M 152 44 A 28 28 0 0 0 208 44" fill="none" stroke="#FFFFFF" strokeWidth="1.1" />
-            <circle cx="180" cy="40" r="7" fill="none" stroke="#AD0000" strokeWidth="2" opacity="0.9" />
+            <circle cx="180" cy="40" r="7" fill="none" stroke="var(--coyote-red)" strokeWidth="2" opacity="0.9" />
           </svg>
 
           {/* Masked right-edge official USD Coyote Head watermark (~11% opacity) */}
@@ -2255,11 +2255,11 @@ export default function MensBasketballView({
 
                   <div className="mbb-mix-legend">
                     <span className="mbb-mix-legend__item">
-                      <span className="mbb-mix-dot" style={{ background: '#AD0000' }} />
+                      <span className="mbb-mix-dot" style={{ background: 'var(--coyote-red)' }} />
                       2PT: {hasScoringMix ? `${mix2.toFixed(1)}%` : '—'}
                     </span>
                     <span className="mbb-mix-legend__item">
-                      <span className="mbb-mix-dot" style={{ background: '#14161A' }} />
+                      <span className="mbb-mix-dot" style={{ background: 'var(--chart-series-2)' }} />
                       3PT: {hasScoringMix ? `${mix3.toFixed(1)}%` : '—'}
                     </span>
                     <span className="mbb-mix-legend__item">

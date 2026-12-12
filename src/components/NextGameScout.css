@@ -212,7 +212,7 @@
 }
 
 .ngs-form-dot--W {
-  background: var(--tone-positive);
+  background: var(--tone-positive-solid);
 }
 
 .ngs-form-dot--L {
@@ -220,7 +220,7 @@
 }
 
 .ngs-form-dot--D {
-  background: var(--pewter-dark);
+  background: var(--tone-steel-solid);
 }
 
 /* Center Projection Block */
@@ -468,7 +468,7 @@
 }
 
 .ngs-tape-row__val--edge-usd {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   font-weight: 800;
 }
 
@@ -500,7 +500,7 @@
 }
 
 .ngs-tape-row__delta--usd {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ngs-tape-row__track {
@@ -583,7 +583,7 @@
 }
 
 .ngs-battle__player--clickable:hover {
-  background: #fdf4f5;
+  background: var(--coyote-red-tint);
 }
 
 .ngs-battle__player--opp {
@@ -606,7 +606,7 @@
 }
 
 .ngs-battle__player--clickable:hover .ngs-battle__player-name {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ngs-battle__player-pos {
@@ -620,7 +620,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   margin-top: 3px;
   font-variant-numeric: tabular-nums;
 }
@@ -731,7 +731,7 @@
 }
 
 .ngs-scout-card--high .ngs-scout-card__primary-val {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ngs-scout-card__primary-label {
@@ -822,7 +822,7 @@
 
 .ngs-h2h-chip:hover {
   border-color: var(--coyote-red);
-  background: #fdf4f5;
+  background: var(--coyote-red-tint);
 }
 
 /* Responsive */

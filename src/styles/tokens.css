@@ -7,6 +7,7 @@
 :root {
   /* Official USD Coyotes Brand Core */
   --coyote-red: #ad0000;
+  --coyote-red-text: #ad0000;
   --coyote-crimson: #c8102e;
   --coyote-red-deep: #82000b;
   --coyote-vermillion: #82000b;
@@ -25,6 +26,14 @@
   --bg-surface-subtle: #f8f9fb;
   --bg-recessed: #eceef2;
   --bg-elevated: #ffffff;
+  --bg-row-hover: #fdf7f7;
+  --bg-featured-tint: #fdf8f8;
+  --bg-track-subtle: rgba(15, 17, 21, 0.09);
+  --bg-pill-obsidian: #0b0b0d;
+  --ink-pill-obsidian: #ffffff;
+  --border-card-accent: #0b0b0d;
+  --scrollbar-thumb: rgba(15, 17, 21, 0.16);
+  --scrollbar-thumb-hover: rgba(15, 17, 21, 0.3);
 
   /* Ink & Metallic Pewter Hierarchy */
   --ink-primary: #0f1115;
@@ -48,12 +57,14 @@
 
   /* Restrained Semantic Accents (W/L Badges & Directional Splits Only) */
   --tone-positive: #146c43;
+  --tone-positive-solid: #146c43;
   --tone-positive-bg: #ecf6f1;
   --tone-caution: #9a6300;
   --tone-caution-bg: #fdf5e6;
   --tone-negative: #ad0000;
   --tone-negative-bg: #fcecef;
   --tone-steel: #4d4d4f;
+  --tone-steel-solid: #4d4d4f;
   --tone-steel-bg: #eceef2;
 
   /* Chart performance polarity (green = good / red = bad / amber = caution / gray = baseline) */
@@ -95,9 +106,26 @@
   --chart-series-4: #b4b4b4;
   --chart-grid: rgba(15, 17, 21, 0.065);
   --chart-axis: rgba(15, 17, 21, 0.22);
+  --chart-crosshair: rgba(15, 17, 21, 0.24);
+  --chart-hover-line: rgba(15, 17, 21, 0.38);
+  --chart-spoke: rgba(15, 17, 21, 0.12);
+  --chart-quadrant-ink: rgba(15, 17, 21, 0.36);
   --chart-plot-bg: #fafbfd;
+  --chart-dot-fill: #ffffff;
+  --chart-empty-cell-bg: #f3f4f6;
   --chart-label-on-dark: #ffffff;
   --chart-label-on-light: #0f1115;
+
+  /* Court / Diagram Blueprint Tokens (Light defaults) */
+  --blueprint-frame: #f6f7f9;
+  --blueprint-floor: #ffffff;
+  --blueprint-grid: rgba(15, 17, 21, 0.042);
+  --blueprint-line: #181a1f;
+  --blueprint-tick: rgba(15, 17, 21, 0.24);
+  --blueprint-card-bg: #ffffff;
+  --blueprint-card-selected: #fdf6f6;
+  --blueprint-card-border: #cfd4dc;
+  --blueprint-card-rule: #14161a;
 
   /* Official USD Typography Families */
   --font-monument: 'Bebas Neue', 'Barlow Condensed', -apple-system, sans-serif;
@@ -164,13 +192,140 @@
 .theme-wbb,
 .theme-wvb,
 .theme-wsoc {
-  --sport-accent: #ad0000;
-  --sport-accent-deep: #82000b;
-  --sport-accent-secondary: #4d4d4f;
-  --sport-accent-tertiary: #6e737b;
-  --sport-accent-soft: rgba(173, 0, 0, 0.06);
-  --sport-canvas: #f5f6f8;
-  --sport-hero-bg: #0b0b0d;
+  --sport-accent: var(--coyote-red);
+  --sport-accent-deep: var(--coyote-red-deep);
+  --sport-accent-secondary: var(--pewter-dark);
+  --sport-accent-tertiary: var(--pewter-mid);
+  --sport-accent-soft: var(--coyote-crimson-soft);
+  --sport-canvas: var(--bg-canvas);
+  --sport-hero-bg: var(--bg-obsidian);
   --sport-hero-ink: #ffffff;
-  --sport-rule: #ad0000;
+  --sport-rule: var(--coyote-red);
+}
+
+/* ==========================================================================
+   Dark Mode Theme Tokens
+   Obsidian Broadcast Slate · High-Contrast Silver Ink · Luminous Coyote Red
+   ========================================================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Brand Red: deep crimson for solid fills/buttons, luminous crimson for text on dark */
+  --coyote-red: #c8102e;
+  --coyote-red-text: #ff6b78;
+  --coyote-crimson: #e0203b;
+  --coyote-red-deep: #9e0b22;
+  --coyote-vermillion: #9e0b22;
+  --coyote-red-tint: rgba(200, 16, 46, 0.16);
+  --coyote-crimson-soft: rgba(200, 16, 46, 0.18);
+  --coyote-crimson-tint: rgba(200, 16, 46, 0.16);
+
+  /* Architectural Canvas & Surfaces */
+  --bg-obsidian: #090a0d;
+  --bg-carbon: #12151b;
+  --bg-carbon-elevated: #1c2029;
+  --bg-ink-panel: #090a0d;
+  --bg-ink-elevated: #1c2029;
+  --bg-canvas: #0d0f13;
+  --bg-surface: #15181f;
+  --bg-surface-subtle: #1b1f28;
+  --bg-recessed: #232834;
+  --bg-elevated: #1e232d;
+  --bg-row-hover: rgba(200, 16, 46, 0.11);
+  --bg-featured-tint: rgba(200, 16, 46, 0.1);
+  --bg-track-subtle: rgba(255, 255, 255, 0.1);
+  --bg-pill-obsidian: #262c3a;
+  --ink-pill-obsidian: #f3f5f8;
+  --border-card-accent: rgba(255, 255, 255, 0.28);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+
+  /* Ink & Metallic Pewter Hierarchy */
+  --ink-primary: #f3f5f8;
+  --ink-secondary: #c5cbd6;
+  --ink-muted: #8f97a6;
+  --ink-faint: #6c7484;
+  --ink-inverse: #ffffff;
+  --ink-inverse-secondary: rgba(255, 255, 255, 0.8);
+  --ink-inverse-muted: rgba(255, 255, 255, 0.6);
+
+  --pewter-dark: #c5cbd6;
+  --pewter-mid: #9aa2b0;
+  --pewter-silver: #5b6270;
+
+  /* Architectural Hairlines & Dividers */
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-ink: rgba(255, 255, 255, 0.34);
+  --border-inverse: rgba(255, 255, 255, 0.12);
+  --border-inverse-strong: rgba(255, 255, 255, 0.24);
+
+  /* Semantic Accents (WCAG AA on dark cards) */
+  --tone-positive: #3dd68c;
+  --tone-positive-solid: #15803d;
+  --tone-positive-bg: rgba(34, 197, 94, 0.16);
+  --tone-caution: #fbbf24;
+  --tone-caution-bg: rgba(245, 158, 11, 0.16);
+  --tone-negative: #ff6b78;
+  --tone-negative-bg: rgba(224, 32, 59, 0.18);
+  --tone-steel: #c5cbd6;
+  --tone-steel-solid: #4d4d4f;
+  --tone-steel-bg: rgba(255, 255, 255, 0.08);
+
+  /* Chart Performance Polarity */
+  --chart-positive: #3dd68c;
+  --chart-positive-strong: #6ee7b7;
+  --chart-positive-soft: #34d399;
+  --chart-positive-bg: rgba(34, 197, 94, 0.18);
+  --chart-caution: #fbbf24;
+  --chart-caution-soft: #fcd34d;
+  --chart-caution-bg: rgba(245, 158, 11, 0.18);
+  --chart-negative: #f04452;
+  --chart-negative-strong: #ff8590;
+  --chart-negative-soft: #ff6b78;
+  --chart-negative-bg: rgba(224, 32, 59, 0.18);
+  --chart-neutral: #9aa2b0;
+  --chart-neutral-strong: #c5cbd6;
+  --chart-neutral-muted: #5b6270;
+  --chart-baseline: #8f97a6;
+  --chart-positive-rgb: 52, 211, 153;
+  --chart-negative-rgb: 224, 48, 68;
+  --chart-caution-rgb: 251, 191, 36;
+  --chart-neutral-rgb: 154, 162, 176;
+
+  /* Chart Series Tokens */
+  --chart-series-1: #e63946;
+  --chart-series-2: #e2e8f0;
+  --chart-series-3: #94a3b8;
+  --chart-series-4: #64748b;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-axis: rgba(255, 255, 255, 0.24);
+  --chart-crosshair: rgba(255, 255, 255, 0.28);
+  --chart-hover-line: rgba(255, 255, 255, 0.42);
+  --chart-spoke: rgba(255, 255, 255, 0.14);
+  --chart-quadrant-ink: rgba(255, 255, 255, 0.34);
+  --chart-plot-bg: #11141b;
+  --chart-dot-fill: #15181f;
+  --chart-empty-cell-bg: #1f2430;
+  --chart-label-on-dark: #ffffff;
+  --chart-label-on-light: #f3f5f8;
+
+  /* Court / Diagram Blueprint Tokens (Dark architectural blueprint) */
+  --blueprint-frame: #11141b;
+  --blueprint-floor: #151922;
+  --blueprint-grid: rgba(255, 255, 255, 0.045);
+  --blueprint-line: #94a3b8;
+  --blueprint-tick: rgba(255, 255, 255, 0.26);
+  --blueprint-card-bg: #1b202b;
+  --blueprint-card-selected: #2a181e;
+  --blueprint-card-border: rgba(255, 255, 255, 0.16);
+  --blueprint-card-rule: #94a3b8;
+
+  /* Elevated Dark Shadows */
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.35);
+  --shadow-floating: 0 18px 40px rgba(0, 0, 0, 0.6), 0 2px 10px rgba(0, 0, 0, 0.45);
+  --shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.65);
 }

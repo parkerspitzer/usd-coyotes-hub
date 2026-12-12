@@ -146,7 +146,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   line-height: 1.25;
 }
 
@@ -202,7 +202,7 @@
 .wbb-record-primary__meta {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   font-weight: 700;
   margin-top: 5px;
   letter-spacing: 0.02em;
@@ -322,14 +322,14 @@
 .wbb-q-col--strongest {
   border-color: rgba(173, 0, 0, 0.45);
   border-top: 3px solid #ad0000;
-  background: linear-gradient(180deg, rgba(173, 0, 0, 0.18) 0%, #14161a 70%);
+  background: linear-gradient(180deg, rgba(173, 0, 0, 0.22) 0%, var(--bg-carbon) 70%);
 }
 
 /* Focus Quarter: Pewter #6E737B top border with restrained crimson micro-label */
 .wbb-q-col--weakest {
   border-color: rgba(110, 115, 123, 0.38);
   border-top: 3px solid #6e737b;
-  background: #171a20;
+  background: var(--bg-carbon-elevated);
 }
 
 .wbb-q-col__top {
@@ -359,7 +359,7 @@
 }
 
 .wbb-q-stamp--peak {
-  background: #ad0000;
+  background: var(--coyote-red);
   color: #ffffff;
 }
 
@@ -525,7 +525,7 @@
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -972,9 +972,9 @@
 }
 
 .wbb-rot-hover-bar--active {
-  background: var(--bg-obsidian);
-  border-color: var(--bg-obsidian);
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  border-color: var(--border-strong);
+  color: var(--ink-pill-obsidian);
 }
 
 .wbb-rot-player-list {
@@ -1028,7 +1028,7 @@
 }
 
 .wbb-rot-player-row--clickable:hover .wbb-rot-player-label {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .wbb-role-dot {
@@ -1175,7 +1175,7 @@
 }
 
 .wbb-lens-bar__label svg {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .wbb-lens-tabs {
@@ -1207,12 +1207,12 @@
 
 .wbb-lens-btn:hover {
   color: var(--ink-primary);
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--bg-elevated);
 }
 
 .wbb-lens-btn--active {
-  background: var(--bg-obsidian);
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
   box-shadow: var(--shadow-subtle);
 }
 
@@ -1283,25 +1283,25 @@
 }
 
 .wbb-tier--elite {
-  background: #ad0000;
+  background: var(--coyote-red);
   color: #ffffff;
 }
 
 .wbb-tier--high {
-  background: #fdf2f2;
-  color: #ad0000;
-  border-color: rgba(173, 0, 0, 0.28);
+  background: var(--coyote-red-tint);
+  color: var(--coyote-red-text);
+  border-color: rgba(200, 16, 46, 0.35);
 }
 
 .wbb-tier--solid {
-  background: #eceef2;
-  color: #14161a;
-  border-color: rgba(20, 22, 26, 0.14);
+  background: var(--tone-steel-bg);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
 }
 
 .wbb-tier--dev {
   background: var(--bg-surface-subtle);
-  color: #6e737b;
+  color: var(--ink-muted);
   border-color: var(--border-hairline);
 }
 
@@ -1402,7 +1402,7 @@
 }
 
 .stat-table tbody tr.is-clickable:hover .wbb-player-cell__name {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .wbb-row-cue {
@@ -1415,7 +1415,7 @@
 .stat-table tbody tr.is-clickable:hover .wbb-row-cue,
 .wbb-rot-player-row--clickable:hover .wbb-row-cue,
 .wbb-rot-player-row--active .wbb-row-cue {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   opacity: 1;
   transform: translate(1.5px, -1.5px);
 }
@@ -1463,14 +1463,14 @@
 .wbb-q-mini-cell--win {
   background: var(--tone-positive-bg);
   border-color: rgba(20, 108, 67, 0.24);
-  color: #0e4e30;
+  color: var(--tone-positive);
   font-weight: 700;
 }
 
 .wbb-q-mini-cell--loss {
   background: var(--tone-negative-bg);
   border-color: rgba(173, 0, 0, 0.24);
-  color: #82000b;
+  color: var(--tone-negative);
   font-weight: 700;
 }
 
@@ -1604,7 +1604,7 @@
 }
 
 .wbb-upcoming-loc--home {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .wbb-upcoming-venue {
@@ -1621,7 +1621,7 @@
 }
 
 .wbb-upcoming-row:hover .wbb-upcoming-arrow {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   transform: translate(2px, -2px);
 }
 
@@ -1643,7 +1643,7 @@
 
 .wbb-upcoming-toggle:hover {
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 /* --------------------------------------------------------------------------

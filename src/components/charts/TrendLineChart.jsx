@@ -286,7 +286,7 @@ export default function TrendLineChart({
                     cx={p.x}
                     cy={p.y}
                     r={hoverIdx === p.i ? 4.8 : 3}
-                    fill={hoverIdx === p.i ? s.color : '#ffffff'}
+                    fill={hoverIdx === p.i ? s.color : 'var(--chart-dot-fill, #ffffff)'}
                     stroke={s.color}
                     strokeWidth="1.9"
                   />
@@ -302,7 +302,7 @@ export default function TrendLineChart({
             x2={hoverX}
             y1={MARGIN.top}
             y2={MARGIN.top + innerH}
-            stroke="rgba(15,17,21,0.38)"
+            stroke="var(--chart-hover-line, rgba(15,17,21,0.38))"
             strokeOpacity="0.85"
             strokeWidth="1"
             strokeDasharray="3 3"

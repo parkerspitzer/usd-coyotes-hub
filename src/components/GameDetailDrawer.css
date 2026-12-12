@@ -58,7 +58,7 @@
 }
 
 .gdd-badge--win {
-  background: var(--tone-positive);
+  background: var(--tone-positive-solid);
   color: #ffffff;
 }
 
@@ -68,7 +68,7 @@
 }
 
 .gdd-badge--draw {
-  background: var(--pewter-dark);
+  background: var(--tone-steel-solid);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
@@ -375,7 +375,7 @@
   font-family: var(--font-monument);
   font-size: 1.55rem;
   line-height: 1;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .gdd-split-tile__opp {
@@ -409,7 +409,7 @@
 }
 
 .gdd-leader-card--clickable:hover {
-  background: #fdf7f7;
+  background: var(--bg-row-hover);
 }
 
 .gdd-leader-card__left {
@@ -425,7 +425,7 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .gdd-leader-card__cat--opp {
@@ -535,7 +535,7 @@
   font-size: 0.65rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .gdd-play--opp .gdd-play__type {
@@ -607,7 +607,7 @@
 
 .gdd-box-table thead th.is-sortable:hover,
 .gdd-box-table thead th.is-sorted {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .gdd-box-table tbody tr {
@@ -624,7 +624,7 @@
 }
 
 .gdd-box-table tbody tr.is-clickable:hover {
-  background: #fdf6f6;
+  background: var(--bg-row-hover);
 }
 
 .gdd-box-table tbody td {
@@ -661,7 +661,7 @@
 }
 
 .gdd-box-table tbody tr.is-clickable:hover .gdd-player-cell__name {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .gdd-starter-dot {
@@ -691,7 +691,7 @@
 
 .gdd-cell-edge {
   font-weight: 700;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .gdd-empty {

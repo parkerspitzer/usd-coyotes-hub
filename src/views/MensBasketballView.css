@@ -253,7 +253,7 @@
 }
 
 .mbb-ribbon__cell--featured {
-  background: #fdf8f8;
+  background: var(--bg-featured-tint);
 }
 
 .mbb-ribbon__cell--featured::before {
@@ -283,7 +283,7 @@
 }
 
 .mbb-ribbon__label--featured {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-ribbon__tag {
@@ -296,7 +296,7 @@
 }
 
 .mbb-ribbon__tag--featured {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-ribbon__value {
@@ -309,7 +309,7 @@
 }
 
 .mbb-ribbon__value--featured {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-ribbon__sub {
@@ -481,7 +481,7 @@
    3. SCSC Architectural Platinum Blueprint Half-Court Shot Diet
    -------------------------------------------------------------------------- */
 .mbb-court-wrap {
-  background: #f6f7f9;
+  background: var(--blueprint-frame);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   padding: var(--space-3);
@@ -582,16 +582,16 @@
 }
 
 .mbb-mix-seg--2pt {
-  background: #ad0000;
+  background: var(--coyote-red);
 }
 
 .mbb-mix-seg--3pt {
-  background: #14161a;
+  background: var(--chart-series-2);
 }
 
 .mbb-mix-seg--ft {
-  background: #9ca3af;
-  color: #0f1115;
+  background: var(--chart-neutral);
+  color: var(--chart-label-on-light);
 }
 
 .mbb-mix-legend {
@@ -685,20 +685,20 @@
 }
 
 .mbb-quad-card--engine {
-  border-left-color: #ad0000;
-  background: #fdf9f9;
+  border-left-color: var(--coyote-red);
+  background: var(--bg-featured-tint);
 }
 
 .mbb-quad-card--finisher {
-  border-left-color: #14161a;
+  border-left-color: var(--chart-series-2);
 }
 
 .mbb-quad-card--volume {
-  border-left-color: #6e737b;
+  border-left-color: var(--pewter-mid);
 }
 
 .mbb-quad-card--role {
-  border-left-color: #b4b4b4;
+  border-left-color: var(--pewter-silver);
 }
 
 .mbb-quad-card__top {
@@ -767,7 +767,7 @@
 
 .mbb-quad-player-btn:hover,
 .mbb-quad-player-btn:focus-visible {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -799,23 +799,23 @@
 
 .mbb-qpill--engine {
   background: var(--tone-negative-bg);
-  color: #ad0000;
+  color: var(--coyote-red-text);
 }
 
 .mbb-qpill--finisher {
-  background: #eceef2;
-  color: #14161a;
+  background: var(--tone-steel-bg);
+  color: var(--ink-primary);
 }
 
 .mbb-qpill--volume {
-  background: #f3f4f6;
-  color: #4d4d4f;
+  background: var(--bg-recessed);
+  color: var(--ink-secondary);
 }
 
 .mbb-qpill--role {
   background: var(--bg-surface-subtle);
   border: 1px solid var(--border-hairline);
-  color: #6e737b;
+  color: var(--ink-muted);
 }
 
 .mbb-qpill--limited {
@@ -934,7 +934,7 @@
 }
 
 .mbb-half-bar-fill--opp {
-  background: #6e737b;
+  background: var(--pewter-mid);
 }
 
 .mbb-half-bar-row__val {
@@ -1099,7 +1099,7 @@
 }
 
 .mbb-lens-bar__kicker svg {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-lens-tabs {
@@ -1205,25 +1205,25 @@
 }
 
 .mbb-tier--elite {
-  background: #ad0000;
+  background: var(--coyote-red);
   color: #ffffff;
 }
 
 .mbb-tier--high {
-  background: #fdf2f2;
-  color: #ad0000;
-  border-color: rgba(173, 0, 0, 0.28);
+  background: var(--coyote-red-tint);
+  color: var(--coyote-red-text);
+  border-color: rgba(200, 16, 46, 0.35);
 }
 
 .mbb-tier--solid {
-  background: #eceef2;
-  color: #14161a;
-  border-color: rgba(20, 22, 26, 0.14);
+  background: var(--tone-steel-bg);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
 }
 
 .mbb-tier--dev {
   background: var(--bg-surface-subtle);
-  color: #6e737b;
+  color: var(--ink-muted);
   border-color: var(--border-hairline);
 }
 
@@ -1266,8 +1266,8 @@
 }
 
 .mbb-cons-pill--hi {
-  background: #14161a;
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
 }
 
 .mbb-opp-cell {
@@ -1293,11 +1293,11 @@
 
 .mbb-view .stat-table tbody tr.is-clickable:hover .mbb-player-cell__name,
 .mbb-view .stat-table tbody tr.is-clickable:hover .mbb-opp-cell__name {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-view .stat-table tbody tr.is-clickable:hover .mbb-drill-caret {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
   opacity: 1;
   transform: translateX(2px);
 }
@@ -1318,11 +1318,11 @@
 
 .mbb-loc-pill--home {
   background: var(--coyote-crimson-soft);
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-loc-pill--away {
-  background: #eceef2;
+  background: var(--bg-recessed);
   color: var(--ink-primary);
 }
 
@@ -1334,7 +1334,7 @@
   border-radius: 2px;
   border: 1px solid rgba(173, 0, 0, 0.25);
   background: var(--coyote-red-tint);
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
   font-family: var(--font-mono);
   font-size: 0.6rem;
   font-weight: 700;
@@ -1399,11 +1399,11 @@
 }
 
 .mbb-fixture-cell:hover {
-  background: #fdf7f7;
+  background: var(--bg-row-hover);
 }
 
 .mbb-fixture-cell:hover .mbb-fixture-cell__opp {
-  color: var(--mbb-red);
+  color: var(--coyote-red-text);
 }
 
 .mbb-fixture-cell__meta {

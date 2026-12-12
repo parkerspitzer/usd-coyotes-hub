@@ -40,7 +40,7 @@
 .chart-legend__swatch--dot.chart-legend__swatch--caution,
 .chart-legend__swatch--dot.chart-legend__swatch--negative,
 .chart-legend__swatch--dot.chart-legend__swatch--neutral {
-  border: 1px solid rgba(15, 17, 21, 0.12);
+  border: 1px solid var(--border-strong);
 }
 
 /* Diverging track: slightly stronger center zero for small screens */

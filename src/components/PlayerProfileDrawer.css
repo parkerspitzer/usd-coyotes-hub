@@ -194,7 +194,7 @@
 }
 
 .ppd-metric-tile--primary .ppd-metric-tile__val {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ppd-metric-tile__sub {
@@ -216,8 +216,8 @@
   gap: 3px;
   padding: 3px 9px;
   border-radius: var(--radius-xs);
-  background: var(--bg-obsidian);
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
@@ -226,7 +226,7 @@
   font-family: var(--font-monument);
   font-size: 1.3rem;
   line-height: 0.95;
-  color: #ffffff;
+  color: var(--ink-pill-obsidian);
   font-weight: 400;
 }
 
@@ -256,8 +256,8 @@
 
 .ppd-tier-badge--high {
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
-  border: 1px solid rgba(173, 0, 0, 0.25);
+  color: var(--coyote-red-text);
+  border: 1px solid rgba(200, 16, 46, 0.32);
 }
 
 .ppd-tier-badge--solid {
@@ -316,7 +316,7 @@
 }
 
 .ppd-pillar-row__score--strong {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ppd-pillar-row__track {
@@ -331,7 +331,7 @@
 .ppd-pillar-row__fill {
   height: 100%;
   border-radius: 2px;
-  background: var(--pewter-dark);
+  background: var(--pewter-mid);
   transition: width 260ms var(--ease-out);
 }
 
@@ -344,7 +344,7 @@
   top: -2px;
   bottom: -2px;
   width: 2px;
-  background: var(--bg-obsidian);
+  background: var(--ink-primary);
   border-radius: 1px;
   opacity: 0.65;
   pointer-events: none;
@@ -389,7 +389,7 @@
 }
 
 .ppd-facet-col__title--strength {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ppd-facet-col__title--secondary {
@@ -500,7 +500,7 @@
 }
 
 .ppd-split-box__val--accent {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ppd-trend-bar {
@@ -521,7 +521,7 @@
   gap: 12px;
   padding: 12px 18px;
   border-top: 1px solid var(--border-hairline);
-  background: #fdf6f6;
+  background: var(--bg-featured-tint);
 }
 
 .ppd-best-game__btn {
@@ -537,7 +537,7 @@
 }
 
 .ppd-best-game__btn:hover .ppd-best-game__title {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ppd-best-game__title {
@@ -551,7 +551,7 @@
   font-family: var(--font-mono);
   font-size: 0.73rem;
   font-weight: 700;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
@@ -609,7 +609,7 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .ppd-note__title {
@@ -629,7 +629,7 @@
   font-family: var(--font-monument);
   font-size: 1.32rem;
   line-height: 0.95;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -696,7 +696,7 @@
 }
 
 .ppd-log-table tbody tr.is-clickable:hover {
-  background: #fdf6f6;
+  background: var(--bg-row-hover);
 }
 
 .ppd-log-table tbody td {
@@ -713,7 +713,7 @@
 }
 
 .ppd-log-table tbody tr.is-clickable:hover .ppd-log-opp {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 @media (max-width: 640px) {

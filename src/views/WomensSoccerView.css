@@ -313,7 +313,7 @@
 }
 
 .wsoc-kpi-card.kpi-tile--featured .wsoc-kpi-card__val {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .wsoc-kpi-card__sub {
@@ -603,7 +603,7 @@
 }
 
 .wsoc-share-bar__h1 {
-  background: var(--bg-obsidian);
+  background: var(--chart-series-2);
 }
 
 .wsoc-share-bar__h2 {
@@ -801,9 +801,9 @@
 
 .wsoc-lens-tab--active,
 .wsoc-lens-tab--active:hover {
-  background: var(--bg-obsidian);
-  border-color: var(--bg-obsidian);
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  border-color: var(--border-strong);
+  color: var(--ink-pill-obsidian);
 }
 
 .wsoc-player-cell {
@@ -983,7 +983,7 @@
 .wsoc-upcoming-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-left: 2px solid var(--bg-obsidian);
+  border-left: 2px solid var(--border-card-accent);
   border-radius: var(--radius-sm);
   padding: 13px 15px;
   display: flex;
@@ -1086,7 +1086,7 @@
 }
 
 .wsoc-upcoming-card:hover .wsoc-upcoming-card__arrow {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   transform: translateX(2px);
 }
 
