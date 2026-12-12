@@ -285,6 +285,155 @@
   transform: none;
 }
 
+/* Desktop Theme Toggle (lives in top masthead controls) */
+.navbar__theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f4f6;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.navbar__theme-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+.navbar__theme-btn:active {
+  transform: translateY(1px);
+}
+
+.navbar__theme-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.navbar__theme-btn--dark {
+  background: rgba(200, 16, 46, 0.22);
+  border-color: rgba(200, 16, 46, 0.55);
+  color: #fde68a;
+}
+
+.navbar__theme-btn--dark:hover {
+  background: rgba(200, 16, 46, 0.34);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #fef3c7;
+}
+
+.navbar__theme-icon {
+  flex-shrink: 0;
+}
+
+.navbar__theme-icon--sun {
+  color: #fbbf24;
+}
+
+/* Mobile Hamburger Menu Theme Toggle Row (≥44px tap target) */
+.navbar__theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+
+.navbar__theme-row:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar__theme-row:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.75);
+  outline-offset: 2px;
+}
+
+.navbar__theme-row--dark {
+  background: rgba(200, 16, 46, 0.16);
+  border-color: rgba(200, 16, 46, 0.45);
+}
+
+.navbar__theme-row-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__theme-row-label {
+  color: #ffffff;
+}
+
+.navbar__theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar__theme-switch-state {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.navbar__theme-row--dark .navbar__theme-switch-state {
+  color: #ffffff;
+}
+
+.navbar__theme-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px;
+  transition: background-color var(--dur-fast) ease;
+}
+
+.navbar__theme-row--dark .navbar__theme-track {
+  background: var(--coyote-red);
+}
+
+.navbar__theme-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  transform: translateX(0);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.navbar__theme-row--dark .navbar__theme-thumb {
+  transform: translateX(16px);
+}
+
 /* Menu trigger — hidden on desktop, ≥44×44 on mobile */
 .navbar__menu-btn {
   display: none;

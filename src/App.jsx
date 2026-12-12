@@ -16,6 +16,7 @@ import WomensBasketballView from './views/WomensBasketballView.jsx';
 import WomensVolleyballView from './views/WomensVolleyballView.jsx';
 import WomensSoccerView from './views/WomensSoccerView.jsx';
 import { SPORT_KEYS, useSportsData } from './hooks/useSportsData.js';
+import { useTheme } from './hooks/useTheme.js';
 
 // Automatically binds to src/analytics/index.js
 const analyticsModules = import.meta.glob('./analytics/index.js', { eager: true });
@@ -218,6 +219,7 @@ function buildDefaultSubTabs() {
 }
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState(() => parseHashRoute().tab);
   const [previousTab, setPreviousTab] = useState(null);
   const [subTabsBySport, setSubTabsBySport] = useState(buildDefaultSubTabs);
@@ -539,6 +541,8 @@ export default function App() {
           onOpenGlossary={() =>
             openGlossary(null, activeTab !== 'overview' ? activeTab : 'all')
           }
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {activeTab !== 'overview' && (

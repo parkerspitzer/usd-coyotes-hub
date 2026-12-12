@@ -1399,8 +1399,8 @@ export default function WomensSoccerView({
         yFormat: (v) => fmtSigned(v, 2),
         referenceLine: { value: 0, label: 'Even xG (0.00)' },
         series: [
-          { key: 'netXg5', label: 'Rolling 5M Net xG', color: '#AD0000', area: true },
-          { key: 'matchNetXg', label: 'Match Net xG', color: '#6E737B', dashed: true },
+          { key: 'netXg5', label: 'Rolling 5M Net xG', color: 'var(--chart-series-1, #AD0000)', area: true },
+          { key: 'matchNetXg', label: 'Match Net xG', color: 'var(--chart-series-3, #6E737B)', dashed: true },
         ],
       };
     }
@@ -1410,8 +1410,8 @@ export default function WomensSoccerView({
         yFormat: (v) => `${Math.round(v)}%`,
         referenceLine: { value: 50, label: '50% Parity' },
         series: [
-          { key: 'shotShare5', label: 'Rolling 5M Shot Share%', color: '#AD0000', area: true },
-          { key: 'matchShotShare', label: 'Single-Match Share%', color: '#6E737B', dashed: true },
+          { key: 'shotShare5', label: 'Rolling 5M Shot Share%', color: 'var(--chart-series-1, #AD0000)', area: true },
+          { key: 'matchShotShare', label: 'Single-Match Share%', color: 'var(--chart-series-3, #6E737B)', dashed: true },
         ],
       };
     }
@@ -1420,8 +1420,8 @@ export default function WomensSoccerView({
       yFormat: (v) => fmtNum(v, 2),
       referenceLine: undefined,
       series: [
-        { key: 'xgFor5', label: 'Rolling 5M USD xG', color: '#AD0000', area: true },
-        { key: 'goalsFor5', label: 'Rolling 5M Actual Goals', color: '#14161A', dashed: true },
+        { key: 'xgFor5', label: 'Rolling 5M USD xG', color: 'var(--chart-series-1, #AD0000)', area: true },
+        { key: 'goalsFor5', label: 'Rolling 5M Actual Goals', color: 'var(--chart-series-2, #14161A)', dashed: true },
       ],
     };
   }, [trendMode]);

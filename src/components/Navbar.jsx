@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { BookOpen, RefreshCw, Calendar, ChevronDown, Menu, X } from 'lucide-react';
+import { BookOpen, RefreshCw, Calendar, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
 import BrandMark from './BrandMark.jsx';
 import './Navbar.css';
 
@@ -97,6 +97,58 @@ function SyncControl({ onOpenSync, isSyncing, lastUpdated, idPrefix = '' }) {
   );
 }
 
+function ThemeToggle({ theme = 'light', onToggleTheme, variant = 'desktop', id }) {
+  if (!onToggleTheme) return null;
+  const isDark = theme === 'dark';
+  const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+
+  if (variant === 'mobile') {
+    return (
+      <button
+        type="button"
+        id={id || 'theme-toggle-btn-mobile'}
+        className={`navbar__theme-row ${isDark ? 'navbar__theme-row--dark' : ''}`}
+        onClick={onToggleTheme}
+        aria-pressed={isDark}
+        aria-label={label}
+      >
+        <span className="navbar__theme-row-left">
+          {isDark ? (
+            <Sun size={16} className="navbar__theme-icon navbar__theme-icon--sun" aria-hidden="true" />
+          ) : (
+            <Moon size={16} className="navbar__theme-icon" aria-hidden="true" />
+          )}
+          <span className="navbar__theme-row-label">Dark Mode</span>
+        </span>
+        <span className="navbar__theme-switch" aria-hidden="true">
+          <span className="navbar__theme-switch-state">{isDark ? 'On' : 'Off'}</span>
+          <span className="navbar__theme-track">
+            <span className="navbar__theme-thumb" />
+          </span>
+        </span>
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      id={id || 'theme-toggle-btn'}
+      className={`navbar__theme-btn ${isDark ? 'navbar__theme-btn--dark' : ''}`}
+      onClick={onToggleTheme}
+      aria-pressed={isDark}
+      aria-label={label}
+      title={label}
+    >
+      {isDark ? (
+        <Sun size={14} className="navbar__theme-icon navbar__theme-icon--sun" aria-hidden="true" />
+      ) : (
+        <Moon size={14} className="navbar__theme-icon" aria-hidden="true" />
+      )}
+    </button>
+  );
+}
+
 export default function Navbar({
   activeTab,
   onSelectTab,
@@ -107,6 +159,8 @@ export default function Navbar({
   isSyncing = false,
   onOpenSync,
   onOpenGlossary,
+  theme = 'light',
+  onToggleTheme,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtnRef = useRef(null);
@@ -217,6 +271,7 @@ export default function Navbar({
           />
           <GuideButton onOpenGlossary={onOpenGlossary} />
           <SyncControl onOpenSync={onOpenSync} isSyncing={isSyncing} lastUpdated={lastUpdated} />
+          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} variant="desktop" />
         </div>
 
         <button
@@ -299,6 +354,7 @@ export default function Navbar({
           </nav>
 
           <div className="navbar-overlay__actions">
+            <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} variant="mobile" />
             <SeasonControl
               seasonOptions={seasonOptions}
               activeSeason={activeSeason}

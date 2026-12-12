@@ -135,7 +135,7 @@ export default function RadarChart({
                 y1={cy}
                 x2={end.x}
                 y2={end.y}
-                stroke={isHot ? '#0B0B0D' : 'rgba(15,17,21,0.12)'}
+                stroke={isHot ? 'var(--ink-primary, #0B0B0D)' : 'var(--chart-spoke, rgba(15,17,21,0.12))'}
                 strokeWidth={isHot ? '1.4' : '1'}
               />
               <text
@@ -177,7 +177,7 @@ export default function RadarChart({
                   cx={p.x}
                   cy={p.y}
                   r={hoveredAxis === aIdx ? 4.8 : 3}
-                  fill="#ffffff"
+                  fill="var(--chart-dot-fill, #ffffff)"
                   stroke={color}
                   strokeWidth="2"
                   onMouseEnter={() => setHoveredAxis(aIdx)}

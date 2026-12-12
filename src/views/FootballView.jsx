@@ -2383,12 +2383,12 @@ export default function FootballView({
                     data={trendData}
                     xKey="label"
                     series={[
-                      { key: 'netEpaPerPlay', label: 'Game Net EPA/Play', color: '#AD0000', area: true },
-                      { key: 'netEpa3', label: '3-Gm Rolling Net EPA', color: '#14161A', dashed: true },
+                      { key: 'netEpaPerPlay', label: 'Game Net EPA/Play', color: 'var(--chart-series-1, #AD0000)', area: true },
+                      { key: 'netEpa3', label: '3-Gm Rolling Net EPA', color: 'var(--chart-series-2, #14161A)', dashed: true },
                     ]}
                     yLabel="Net EPA / Play"
                     yFormat={(v) => `${v >= 0 ? '+' : ''}${v.toFixed(2)}`}
-                    referenceLine={{ value: 0, label: 'Even (0.00)', color: '#6E737B' }}
+                    referenceLine={{ value: 0, label: 'Even (0.00)', color: 'var(--chart-series-3, #6E737B)' }}
                     height={300}
                     showDots
                     onPointClick={(row) => onSelectGame?.(row?.raw || row)}
@@ -2425,12 +2425,12 @@ export default function FootballView({
                     data={trendData}
                     xKey="label"
                     series={[
-                      { key: 'netYpp', label: 'Game Net YPP', color: '#AD0000', area: true },
-                      { key: 'netYpp3', label: '3-Gm Rolling Net YPP', color: '#6E737B', dashed: true },
+                      { key: 'netYpp', label: 'Game Net YPP', color: 'var(--chart-series-1, #AD0000)', area: true },
+                      { key: 'netYpp3', label: '3-Gm Rolling Net YPP', color: 'var(--chart-series-3, #6E737B)', dashed: true },
                     ]}
                     yLabel="Net Yards / Play"
                     yFormat={(v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}`}
-                    referenceLine={{ value: 0, label: 'Even (0.0)', color: '#6E737B' }}
+                    referenceLine={{ value: 0, label: 'Even (0.0)', color: 'var(--chart-series-3, #6E737B)' }}
                     height={300}
                     showDots
                     onPointClick={(row) => onSelectGame?.(row?.raw || row)}

@@ -31,12 +31,12 @@ const SPLIT_OPTIONS = [
 
 /* USD Native Positional Tonal Palette */
 const ARCHETYPE_COLORS = {
-  OH: '#AD0000',
-  MB: '#14161A',
-  OPP: '#82000B',
-  S: '#6E737B',
-  'L/DS': '#B4B4B4',
-  UTIL: '#9CA3AF',
+  OH: 'var(--chart-series-1, #AD0000)',
+  MB: 'var(--chart-series-2, #14161A)',
+  OPP: 'var(--chart-negative, #82000B)',
+  S: 'var(--chart-series-3, #6E737B)',
+  'L/DS': 'var(--chart-series-4, #B4B4B4)',
+  UTIL: 'var(--chart-neutral, #9CA3AF)',
 };
 
 const ARCHETYPE_LABELS = {
@@ -302,8 +302,8 @@ function RallyChainDiagram({
           width="1032"
           height="230"
           rx="4"
-          fill="#F8F9FB"
-          stroke="#E5E7EC"
+          fill="var(--blueprint-frame)"
+          stroke="var(--border-hairline)"
           strokeWidth="1"
         />
 
@@ -325,7 +325,7 @@ function RallyChainDiagram({
             fontFamily: 'var(--font-mono)',
             fontSize: '8.5px',
             letterSpacing: '0.09em',
-            fill: '#6E737B',
+            fill: 'var(--ink-muted)',
             fontWeight: 600,
           }}
         >
@@ -338,7 +338,7 @@ function RallyChainDiagram({
           const x2 = xCoords[i + 1];
           const midY = cardY + cardH / 2;
           const isHot = activeStage === i || activeStage === i + 1;
-          const lineStroke = isHot ? '#AD0000' : 'rgba(15,17,21,0.26)';
+          const lineStroke = isHot ? 'var(--coyote-red)' : 'var(--chart-axis)';
           return (
             <g key={`conn-${i}`}>
               <line
@@ -351,7 +351,7 @@ function RallyChainDiagram({
               />
               <polygon
                 points={`${x2 - 10},${midY - 4.5} ${x2 - 2},${midY} ${x2 - 10},${midY + 4.5}`}
-                fill={isHot ? '#AD0000' : 'rgba(15,17,21,0.45)'}
+                fill={isHot ? 'var(--coyote-red)' : 'var(--ink-muted)'}
               />
             </g>
           );
@@ -359,9 +359,9 @@ function RallyChainDiagram({
 
         {/* Vertical Volleyball Net Mesh Divider between Stage 3 (Attack) and Stage 4 (Block) */}
         <g aria-hidden="true">
-          <rect x="774" y="14" width="16" height="218" fill="#14161A" rx="2" />
+          <rect x="774" y="14" width="16" height="218" fill="var(--bg-obsidian)" rx="2" />
           {/* White Net Top Tape */}
-          <rect x="773" y="14" width="18" height="7" fill="#FFFFFF" stroke="#14161A" strokeWidth="1" />
+          <rect x="773" y="14" width="18" height="7" fill="#FFFFFF" stroke="var(--bg-obsidian)" strokeWidth="1" />
           {/* Net Mesh Grid */}
           {Array.from({ length: 13 }, (_, idx) => (
             <line
@@ -376,19 +376,19 @@ function RallyChainDiagram({
           ))}
           <line x1="782" y1="21" x2="782" y2="232" stroke="rgba(255,255,255,0.26)" strokeWidth="1" />
           {/* Coyote Red Net Antenna Tip */}
-          <rect x="780" y="6" width="4" height="8" fill="#AD0000" />
+          <rect x="780" y="6" width="4" height="8" fill="var(--coyote-red)" />
           {/* Attack-to-Block Arrow Crossing Net */}
           <line
             x1="758"
             y1={cardY + cardH / 2}
             x2="797"
             y2={cardY + cardH / 2}
-            stroke="#AD0000"
+            stroke="var(--coyote-red)"
             strokeWidth="2.2"
           />
           <polygon
             points={`795,${cardY + cardH / 2 - 5} 804,${cardY + cardH / 2} 795,${cardY + cardH / 2 + 5}`}
-            fill="#AD0000"
+            fill="var(--coyote-red)"
           />
         </g>
 
@@ -422,8 +422,8 @@ function RallyChainDiagram({
                 width={cardW}
                 height={cardH}
                 rx="4"
-                fill={isSelected ? '#FDF6F6' : '#FFFFFF'}
-                stroke={isSelected ? '#AD0000' : '#E5E7EC'}
+                fill={isSelected ? 'var(--blueprint-card-selected)' : 'var(--blueprint-card-bg)'}
+                stroke={isSelected ? 'var(--coyote-red)' : 'var(--border-hairline)'}
                 strokeWidth={isSelected ? '1.6' : '1.1'}
               />
 
@@ -434,7 +434,7 @@ function RallyChainDiagram({
                 width={cardW}
                 height={isSelected ? '3' : '2'}
                 rx="1"
-                fill={isSelected ? '#AD0000' : '#14161A'}
+                fill={isSelected ? 'var(--coyote-red)' : 'var(--bg-obsidian)'}
                 opacity={isSelected ? '1' : '0.16'}
               />
 
@@ -445,7 +445,7 @@ function RallyChainDiagram({
                 width="24"
                 height="16"
                 rx="2"
-                fill={isSelected ? '#AD0000' : '#14161A'}
+                fill={isSelected ? 'var(--coyote-red)' : 'var(--bg-obsidian)'}
               />
               <text
                 x={x + 24}
@@ -468,7 +468,7 @@ function RallyChainDiagram({
                   fontSize: '8.5px',
                   fontWeight: 600,
                   letterSpacing: '0.08em',
-                  fill: isSelected ? '#82000B' : '#646A74',
+                  fill: isSelected ? 'var(--coyote-red-text)' : 'var(--ink-muted)',
                 }}
               >
                 {st.zone}
@@ -483,7 +483,7 @@ function RallyChainDiagram({
                   fontSize: '15.5px',
                   fontWeight: 800,
                   letterSpacing: '0.03em',
-                  fill: '#0F1115',
+                  fill: 'var(--ink-primary)',
                 }}
               >
                 {st.title}
@@ -512,7 +512,7 @@ function RallyChainDiagram({
                   fontSize: '8.8px',
                   fontWeight: 700,
                   letterSpacing: '0.06em',
-                  fill: '#646A74',
+                  fill: 'var(--ink-muted)',
                   textTransform: 'uppercase',
                 }}
               >
@@ -520,7 +520,7 @@ function RallyChainDiagram({
               </text>
 
               {/* Index Progress Bar */}
-              <rect x={x + 12} y={cardY + 95} width={cardW - 24} height="5" rx="2" fill="#ECEEF2" />
+              <rect x={x + 12} y={cardY + 95} width={cardW - 24} height="5" rx="2" fill="var(--bg-recessed)" />
               <rect
                 x={x + 12}
                 y={cardY + 95}
@@ -536,7 +536,7 @@ function RallyChainDiagram({
                 x2={x + cardW - 12}
                 y1={cardY + 111}
                 y2={cardY + 111}
-                stroke={isSelected ? 'rgba(173,0,0,0.14)' : '#E5E7EC'}
+                stroke={isSelected ? 'var(--coyote-crimson-soft)' : 'var(--border-hairline)'}
                 strokeWidth="1"
               />
 
@@ -551,7 +551,7 @@ function RallyChainDiagram({
                       style={{
                         fontFamily: 'var(--font-mono)',
                         fontSize: '10px',
-                        fill: '#646A74',
+                        fill: 'var(--ink-muted)',
                       }}
                     >
                       {r.k}
@@ -564,7 +564,7 @@ function RallyChainDiagram({
                         fontFamily: 'var(--font-mono)',
                         fontSize: '10.5px',
                         fontWeight: 700,
-                        fill: '#0F1115',
+                        fill: 'var(--ink-primary)',
                       }}
                     >
                       {r.v}
@@ -2598,11 +2598,11 @@ export default function WomensVolleyballView({
                 height={280}
                 yLabel="Hit%"
                 yFormat={(v) => fmtHitPct(v)}
-                referenceLine={{ value: 0.22, label: '.220 Benchmark', color: '#6E737B' }}
+                referenceLine={{ value: 0.22, label: '.220 Benchmark', color: 'var(--chart-series-3, #6E737B)' }}
                 series={[
-                  { key: 'hitPct5', label: '5-Match Rolling Hit%', color: '#AD0000', area: true },
-                  { key: 'hitPct', label: 'Match Hit%', color: '#14161A', dashed: true },
-                  { key: 'oppHitPct', label: 'Opp Hit%', color: '#6E737B' },
+                  { key: 'hitPct5', label: '5-Match Rolling Hit%', color: 'var(--chart-series-1, #AD0000)', area: true },
+                  { key: 'hitPct', label: 'Match Hit%', color: 'var(--chart-series-2, #14161A)', dashed: true },
+                  { key: 'oppHitPct', label: 'Opp Hit%', color: 'var(--chart-series-3, #6E737B)' },
                 ]}
                 onPointClick={(row) => row && onSelectGame?.(row.raw || row.match || row)}
                 renderTooltip={(row) => (
@@ -2641,11 +2641,11 @@ export default function WomensVolleyballView({
                 height={280}
                 yLabel="Rally %"
                 yFormat={(v) => `${Math.round(v)}%`}
-                referenceLine={{ value: 60, label: '60% Sideout Benchmark', color: '#6E737B' }}
+                referenceLine={{ value: 60, label: '60% Sideout Benchmark', color: 'var(--chart-series-3, #6E737B)' }}
                 series={[
-                  { key: 'sideout5', label: '5-Match Roll Sideout%', color: '#AD0000', area: true },
-                  { key: 'sideoutPct', label: 'Match Sideout%', color: '#14161A', dashed: true },
-                  { key: 'breakPointPct', label: 'Break-Point %', color: '#6E737B' },
+                  { key: 'sideout5', label: '5-Match Roll Sideout%', color: 'var(--chart-series-1, #AD0000)', area: true },
+                  { key: 'sideoutPct', label: 'Match Sideout%', color: 'var(--chart-series-2, #14161A)', dashed: true },
+                  { key: 'breakPointPct', label: 'Break-Point %', color: 'var(--chart-series-3, #6E737B)' },
                 ]}
                 onPointClick={(row) => row && onSelectGame?.(row.raw || row.match || row)}
                 renderTooltip={(row) => (

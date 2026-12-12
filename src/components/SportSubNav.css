@@ -110,7 +110,7 @@
 
 .sport-subnav__badge--active {
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .sport-subnav__desc {

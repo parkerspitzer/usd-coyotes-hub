@@ -43,21 +43,21 @@ const SPLIT_OPTIONS = [
  * Restrained Coyote Red / Deep Crimson / Obsidian / Carbon / Pewter hierarchy.
  */
 const ARCHETYPE_STYLES = {
-  'Two-Way Contributor': { color: '#AD0000', bg: '#FDF4F5', border: 'rgba(173, 0, 0, 0.28)' },
-  'Two-Way Star': { color: '#AD0000', bg: '#FDF4F5', border: 'rgba(173, 0, 0, 0.28)' },
-  'Two-Way Anchor': { color: '#AD0000', bg: '#FDF4F5', border: 'rgba(173, 0, 0, 0.28)' },
-  'Defensive Specialist': { color: '#82000B', bg: '#FCECEF', border: 'rgba(130, 0, 11, 0.26)' },
-  'Defensive Disruptor': { color: '#82000B', bg: '#FCECEF', border: 'rgba(130, 0, 11, 0.26)' },
-  'Key Reserve': { color: '#C8102E', bg: '#FDF4F5', border: 'rgba(200, 16, 46, 0.24)' },
-  'Bench Spark': { color: '#C8102E', bg: '#FDF4F5', border: 'rgba(200, 16, 46, 0.24)' },
-  '3-Point Shooter': { color: '#991B2B', bg: '#FDF4F5', border: 'rgba(153, 27, 43, 0.24)' },
-  'Perimeter Threat': { color: '#991B2B', bg: '#FDF4F5', border: 'rgba(153, 27, 43, 0.24)' },
-  Playmaker: { color: '#14161A', bg: '#ECEEF2', border: 'rgba(20, 22, 26, 0.22)' },
-  'Floor General': { color: '#14161A', bg: '#ECEEF2', border: 'rgba(20, 22, 26, 0.22)' },
-  Rebounder: { color: '#3B4049', bg: '#F1F2F5', border: 'rgba(59, 64, 73, 0.22)' },
-  'Glass Cleaner': { color: '#3B4049', bg: '#F1F2F5', border: 'rgba(59, 64, 73, 0.22)' },
-  'Rotation Contributor': { color: '#6E737B', bg: '#F4F5F7', border: 'rgba(110, 115, 123, 0.24)' },
-  'Depth Reserve': { color: '#8A909B', bg: '#F8F9FB', border: 'rgba(138, 144, 155, 0.22)' },
+  'Two-Way Contributor': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  'Two-Way Star': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  'Two-Way Anchor': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  'Defensive Specialist': { color: 'var(--tone-negative)', bg: 'var(--tone-negative-bg)', border: 'var(--border-strong)' },
+  'Defensive Disruptor': { color: 'var(--tone-negative)', bg: 'var(--tone-negative-bg)', border: 'var(--border-strong)' },
+  'Key Reserve': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  'Bench Spark': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  '3-Point Shooter': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  'Perimeter Threat': { color: 'var(--coyote-red-text)', bg: 'var(--coyote-red-tint)', border: 'var(--border-strong)' },
+  Playmaker: { color: 'var(--ink-primary)', bg: 'var(--tone-steel-bg)', border: 'var(--border-strong)' },
+  'Floor General': { color: 'var(--ink-primary)', bg: 'var(--tone-steel-bg)', border: 'var(--border-strong)' },
+  Rebounder: { color: 'var(--ink-secondary)', bg: 'var(--bg-recessed)', border: 'var(--border-strong)' },
+  'Glass Cleaner': { color: 'var(--ink-secondary)', bg: 'var(--bg-recessed)', border: 'var(--border-strong)' },
+  'Rotation Contributor': { color: 'var(--ink-muted)', bg: 'var(--bg-surface-subtle)', border: 'var(--border-hairline)' },
+  'Depth Reserve': { color: 'var(--ink-faint)', bg: 'var(--bg-surface-subtle)', border: 'var(--border-hairline)' },
 };
 
 const WBB_PLAYER_LENSES = [
@@ -310,7 +310,7 @@ function DisruptionGauge({ value }) {
         <path
           d={`M ${bgStart.x.toFixed(2)} ${bgStart.y.toFixed(2)} A ${r} ${r} 0 0 1 ${bgEnd.x.toFixed(2)} ${bgEnd.y.toFixed(2)}`}
           fill="none"
-          stroke="#ECEEF2"
+          stroke="var(--bg-recessed)"
           strokeWidth="11"
           strokeLinecap="butt"
         />
@@ -329,7 +329,7 @@ function DisruptionGauge({ value }) {
           y1={tickInner.y.toFixed(2)}
           x2={tickOuter.x.toFixed(2)}
           y2={tickOuter.y.toFixed(2)}
-          stroke="#0F1115"
+          stroke="var(--ink-primary)"
           strokeWidth="2"
         />
         <text
@@ -340,7 +340,7 @@ function DisruptionGauge({ value }) {
             fontFamily: 'var(--font-mono)',
             fontSize: '8.5px',
             fontWeight: 700,
-            fill: '#646A74',
+            fill: 'var(--ink-muted)',
             letterSpacing: '0.06em',
           }}
         >
@@ -355,7 +355,7 @@ function DisruptionGauge({ value }) {
             fontSize: '33px',
             fontWeight: 400,
             letterSpacing: '0.02em',
-            fill: '#0F1115',
+            fill: 'var(--ink-primary)',
           }}
         >
           {valid ? score.toFixed(1) : '—'}
@@ -375,14 +375,14 @@ function DisruptionGauge({ value }) {
         >
           {tierLabel}
         </text>
-        <text x="26" y="105" style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fill: '#8A909B' }}>
+        <text x="26" y="105" style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fill: 'var(--ink-faint)' }}>
           0
         </text>
         <text
           x="146"
           y="105"
           textAnchor="end"
-          style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fill: '#8A909B' }}
+          style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fill: 'var(--ink-faint)' }}
         >
           100
         </text>
@@ -404,8 +404,8 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
   const starterRamp = [
     { bg: '#AD0000', fg: '#FFFFFF' },
     { bg: '#82000B', fg: '#FFFFFF' },
-    { bg: '#14161A', fg: '#FFFFFF' },
-    { bg: '#2B2F37', fg: '#FFFFFF' },
+    { bg: '#3A4150', fg: '#FFFFFF' },
+    { bg: '#4C5566', fg: '#FFFFFF' },
     { bg: '#3B4049', fg: '#FFFFFF' },
   ];
   const benchRamp = [
@@ -477,11 +477,11 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
     <div className="wbb-rot-svg-wrap">
       <div className="chart-legend" style={{ marginBottom: '12px' }}>
         <span className="chart-legend__item">
-          <span className="chart-legend__swatch" style={{ background: '#AD0000' }} />
+          <span className="chart-legend__swatch" style={{ background: 'var(--coyote-red)' }} />
           Primary Starters (Crimson / Obsidian)
         </span>
         <span className="chart-legend__item">
-          <span className="chart-legend__swatch" style={{ background: '#6E737B' }} />
+          <span className="chart-legend__swatch" style={{ background: 'var(--chart-series-3)' }} />
           Bench Unit (Pewter / Silver)
         </span>
         <span className="chart-legend__item">
@@ -508,7 +508,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
             fontFamily: 'var(--font-mono)',
             fontSize: '10px',
             fontWeight: 700,
-            fill: '#0F1115',
+            fill: 'var(--ink-primary)',
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
           }}
@@ -518,12 +518,12 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
         <text
           x="0"
           y="45"
-          style={{ fontFamily: 'var(--font-mono)', fontSize: '9.5px', fill: '#646A74' }}
+          style={{ fontFamily: 'var(--font-mono)', fontSize: '9.5px', fill: 'var(--ink-muted)' }}
         >
           Top 3: {fmtPct(rotationDepth?.top3MinutesShare)}
         </text>
 
-        <rect x={barX} y="16" width={barW} height="30" rx="2" fill="#ECEEF2" />
+        <rect x={barX} y="16" width={barW} height="30" rx="2" fill="var(--bg-recessed)" />
         {minSegments.map((seg) => {
           const sx = barX + (seg.x / 100) * barW;
           const sw = Math.max(0, (seg.width / 100) * barW - 1.2);
@@ -543,7 +543,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
                 height="30"
                 fill={seg.color}
                 fillOpacity={hoveredPlayer && !isHot ? 0.45 : 0.96}
-                stroke={isHot ? '#0F1115' : '#FFFFFF'}
+                stroke={isHot ? 'var(--ink-primary)' : 'var(--bg-surface)'}
                 strokeWidth={isHot ? '1.6' : '0.9'}
               />
               {sw > 30 && (
@@ -571,7 +571,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
           x2={barX + (top3MinX / 100) * barW}
           y1="10"
           y2="52"
-          stroke="#0F1115"
+          stroke="var(--ink-primary)"
           strokeWidth="1.5"
           strokeDasharray="3 2"
         />
@@ -584,7 +584,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
             fontFamily: 'var(--font-mono)',
             fontSize: '10px',
             fontWeight: 700,
-            fill: '#0F1115',
+            fill: 'var(--ink-primary)',
             textTransform: 'uppercase',
             letterSpacing: '0.04em',
           }}
@@ -594,12 +594,12 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
         <text
           x="0"
           y="97"
-          style={{ fontFamily: 'var(--font-mono)', fontSize: '9.5px', fill: '#646A74' }}
+          style={{ fontFamily: 'var(--font-mono)', fontSize: '9.5px', fill: 'var(--ink-muted)' }}
         >
           Top 3: {fmtPct(rotationDepth?.top3ScoringShare)}
         </text>
 
-        <rect x={barX} y="68" width={barW} height="30" rx="2" fill="#ECEEF2" />
+        <rect x={barX} y="68" width={barW} height="30" rx="2" fill="var(--bg-recessed)" />
         {ptsSegments.map((seg) => {
           const sx = barX + (seg.x / 100) * barW;
           const sw = Math.max(0, (seg.width / 100) * barW - 1.2);
@@ -619,7 +619,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
                 height="30"
                 fill={seg.color}
                 fillOpacity={hoveredPlayer && !isHot ? 0.45 : 0.96}
-                stroke={isHot ? '#0F1115' : '#FFFFFF'}
+                stroke={isHot ? 'var(--ink-primary)' : 'var(--bg-surface)'}
                 strokeWidth={isHot ? '1.6' : '0.9'}
               />
               {sw > 30 && (
@@ -647,7 +647,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
           x2={barX + (top3PtsX / 100) * barW}
           y1="62"
           y2="104"
-          stroke="#0F1115"
+          stroke="var(--ink-primary)"
           strokeWidth="1.5"
           strokeDasharray="3 2"
         />
@@ -659,7 +659,7 @@ function RotationConcentrationStudio({ players, rotationDepth, onSelectPlayer })
             x={barX + (t / 100) * barW}
             y="116"
             textAnchor={t === 0 ? 'start' : t === 100 ? 'end' : 'middle'}
-            style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fill: '#8A909B' }}
+            style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fill: 'var(--ink-faint)' }}
           >
             {t}%
           </text>
@@ -980,7 +980,7 @@ export default function WomensBasketballView({
 
     const usdSeries = {
       label: 'USD Coyotes',
-      color: '#AD0000',
+      color: 'var(--chart-series-1, #AD0000)',
       dashed: false,
       fillOpacity: 0.18,
       values: {
@@ -995,7 +995,7 @@ export default function WomensBasketballView({
 
     const oppSeries = {
       label: 'Opponents',
-      color: '#6E737B',
+      color: 'var(--chart-series-3, #6E737B)',
       dashed: true,
       fillOpacity: 0.08,
       values: {
@@ -1010,7 +1010,7 @@ export default function WomensBasketballView({
 
     const d1Series = {
       label: 'D1 WBB Avg',
-      color: '#B4B4B4',
+      color: 'var(--chart-series-4, #B4B4B4)',
       dashed: true,
       fillOpacity: 0.02,
       values: {
@@ -1722,20 +1722,20 @@ export default function WomensBasketballView({
     if (trendMode === 'disruption') {
       return {
         series: [
-          { key: 'disruption5', label: '5-Gm Roll Disruption', color: '#AD0000', area: true },
-          { key: 'disruptionIndex', label: 'Game Disruption', color: '#374151', dashed: true },
+          { key: 'disruption5', label: '5-Gm Roll Disruption', color: 'var(--chart-series-1, #AD0000)', area: true },
+          { key: 'disruptionIndex', label: 'Game Disruption', color: 'var(--chart-series-3, #374151)', dashed: true },
         ],
         yLabel: 'Disruption Index (0–100)',
-        refLine: { value: 50, label: 'D1 Avg (50)', color: 'rgba(15, 17, 21, 0.28)' },
+        refLine: { value: 50, label: 'D1 Avg (50)', color: 'var(--chart-crosshair)' },
       };
     }
     return {
       series: [
-        { key: 'ortg5', label: '5-Gm Roll ORtg', color: '#AD0000', area: true },
-        { key: 'drtg5', label: '5-Gm Roll DRtg', color: '#374151' },
+        { key: 'ortg5', label: '5-Gm Roll ORtg', color: 'var(--chart-series-1, #AD0000)', area: true },
+        { key: 'drtg5', label: '5-Gm Roll DRtg', color: 'var(--chart-series-3, #374151)' },
       ],
       yLabel: 'Pts / 100 Poss',
-      refLine: { value: 94, label: 'D1 WBB Avg (94)', color: 'rgba(15, 17, 21, 0.28)' },
+      refLine: { value: 94, label: 'D1 WBB Avg (94)', color: 'var(--chart-crosshair)' },
     };
   }, [trendMode]);
 
@@ -2318,7 +2318,7 @@ export default function WomensBasketballView({
                     USD Quarter Edge (+)
                   </span>
                   <span className="wbb-swatch-item">
-                    <span className="wbb-swatch-box" style={{ background: '#F3F4F6', border: '1px solid #CFD4DC' }} />
+                    <span className="wbb-swatch-box" style={{ background: 'var(--chart-empty-cell-bg)', border: '1px solid var(--border-strong)' }} />
                     Even Quarter (0)
                   </span>
                   <span className="wbb-swatch-item">
@@ -2485,7 +2485,7 @@ export default function WomensBasketballView({
                         className="wbb-meter-fill"
                         style={{
                           width: `${isFiniteNum(synergy?.assistToFgmRatio) ? clamp(synergy.assistToFgmRatio, 0, 100) : 0}%`,
-                          background: '#AD0000',
+                          background: 'var(--coyote-red)',
                         }}
                       />
                       <div className="wbb-meter-benchmark" style={{ left: '55%' }} title="D1 Benchmark: 55%" />
@@ -2503,7 +2503,7 @@ export default function WomensBasketballView({
                         <div
                           style={{
                             width: `${isFiniteNum(usdPaint) ? clamp((usdPaint / paintScaleMax) * 100, 0, 100) : 0}%`,
-                            background: '#AD0000',
+                            background: 'var(--coyote-red)',
                             height: '100%',
                           }}
                         />
@@ -2539,7 +2539,7 @@ export default function WomensBasketballView({
                         <div
                           style={{
                             width: `${isFiniteNum(oppPaint) ? clamp((oppPaint / paintScaleMax) * 100, 0, 100) : 0}%`,
-                            background: '#6E737B',
+                            background: 'var(--chart-series-3)',
                             height: '100%',
                           }}
                         />
@@ -2558,29 +2558,29 @@ export default function WomensBasketballView({
                     <div className="wbb-mix-bar" aria-label="Scoring mix breakdown">
                       <div
                         className="wbb-mix-seg"
-                        style={{ width: `${synergy?.scoringMix?.twoPtPct || 0}%`, background: '#AD0000' }}
+                        style={{ width: `${synergy?.scoringMix?.twoPtPct || 0}%`, background: 'var(--coyote-red)' }}
                         title={`2-Pointers: ${fmtPct(synergy?.scoringMix?.twoPtPct)} of points`}
                       />
                       <div
                         className="wbb-mix-seg"
-                        style={{ width: `${synergy?.scoringMix?.threePtPct || 0}%`, background: '#14161A' }}
+                        style={{ width: `${synergy?.scoringMix?.threePtPct || 0}%`, background: 'var(--chart-series-2)' }}
                         title={`3-Pointers: ${fmtPct(synergy?.scoringMix?.threePtPct)} of points`}
                       />
                       <div
                         className="wbb-mix-seg"
-                        style={{ width: `${synergy?.scoringMix?.ftPct || 0}%`, background: '#6E737B' }}
+                        style={{ width: `${synergy?.scoringMix?.ftPct || 0}%`, background: 'var(--chart-series-3)' }}
                         title={`Free Throws: ${fmtPct(synergy?.scoringMix?.ftPct)} of points`}
                       />
                     </div>
                     <div className="wbb-mix-legend">
                       <span>
-                        <strong style={{ color: '#AD0000' }}>2PT</strong> {fmtPct(synergy?.scoringMix?.twoPtPct)}
+                        <strong style={{ color: 'var(--chart-series-1, #AD0000)' }}>2PT</strong> {fmtPct(synergy?.scoringMix?.twoPtPct)}
                       </span>
                       <span>
-                        <strong style={{ color: '#14161A' }}>3PT</strong> {fmtPct(synergy?.scoringMix?.threePtPct)}
+                        <strong style={{ color: 'var(--chart-series-2, #14161A)' }}>3PT</strong> {fmtPct(synergy?.scoringMix?.threePtPct)}
                       </span>
                       <span>
-                        <strong style={{ color: '#6E737B' }}>FT</strong> {fmtPct(synergy?.scoringMix?.ftPct)}
+                        <strong style={{ color: 'var(--chart-series-3, #6E737B)' }}>FT</strong> {fmtPct(synergy?.scoringMix?.ftPct)}
                       </span>
                     </div>
                   </div>
@@ -2590,7 +2590,7 @@ export default function WomensBasketballView({
                 <div className="wbb-clutch-pod">
                   <div className="wbb-clutch-pod__head">
                     <span className="wbb-clutch-pod__title">
-                      <Flame size={13} style={{ color: '#C8102E', flexShrink: 0 }} />
+                      <Flame size={13} style={{ color: 'var(--coyote-red-text)', flexShrink: 0 }} />
                       <span>
                         <StatTerm term="clutchRecord" sport="wbb">
                           Close Games (≤{clutch?.marginThreshold ?? 8} Pts)
@@ -2822,7 +2822,7 @@ export default function WomensBasketballView({
                         className="wbb-meter-fill"
                         style={{
                           width: `${minEntropyPct !== null ? clamp(minEntropyPct, 0, 100) : 0}%`,
-                          background: '#AD0000',
+                          background: 'var(--coyote-red)',
                         }}
                       />
                     </div>
@@ -2840,7 +2840,7 @@ export default function WomensBasketballView({
                         className="wbb-meter-fill"
                         style={{
                           width: `${ptsEntropyPct !== null ? clamp(ptsEntropyPct, 0, 100) : 0}%`,
-                          background: '#14161A',
+                          background: 'var(--chart-series-2)',
                         }}
                       />
                     </div>

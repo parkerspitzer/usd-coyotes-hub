@@ -10,6 +10,7 @@
   background: linear-gradient(125deg, #0b0b0d 0%, #111318 68%, #18090b 100%);
   color: #ffffff;
   border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
   border-top: 3px solid var(--coyote-red);
   padding: 36px 40px;
 }
@@ -156,7 +157,7 @@
 }
 
 .hub-next-card--rival {
-  border-top-color: var(--bg-obsidian);
+  border-top-color: var(--border-card-accent);
 }
 
 .hub-next-card:hover {
@@ -255,7 +256,7 @@
 
 .hub-next-card__prob-usd {
   font-weight: 700;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .hub-next-card__prob-proj {
@@ -311,7 +312,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   margin-right: 5px;
 }
 
@@ -327,13 +328,13 @@
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   flex-shrink: 0;
   margin-top: 1px;
 }
 
 .hub-next-card__cta:hover {
-  color: var(--coyote-red-deep);
+  color: var(--coyote-red-text);
 }
 
 /* ==========================================================================
@@ -349,7 +350,7 @@
   position: relative;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-top: 2px solid var(--bg-obsidian);
+  border-top: 2px solid var(--border-card-accent);
   border-radius: var(--radius-md);
   padding: 14px 14px 12px;
   display: flex;
@@ -384,7 +385,7 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .hub-program-card__season {
@@ -462,7 +463,7 @@
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   margin-top: 2px;
   font-variant-numeric: tabular-nums;
 }
@@ -532,7 +533,7 @@
 
 .hub-program-card:hover .hub-program-card__cta,
 .hub-program-card__cta:hover {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .hub-program-card:hover .hub-program-card__cta svg,
@@ -577,7 +578,7 @@
   height: 36px;
   border-radius: var(--radius-sm);
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   display: grid;
   place-items: center;
   flex-shrink: 0;

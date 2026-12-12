@@ -15,6 +15,7 @@
   background: linear-gradient(125deg, #0b0b0d 0%, #101216 70%, #18090b 100%);
   color: #ffffff;
   border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
   border-top: 3px solid var(--coyote-red);
   padding: 28px 36px 38px;
   overflow: hidden;
@@ -274,7 +275,7 @@
 }
 
 .fb-kpi-tile__delta--brand {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -447,7 +448,7 @@
 .fb-mini-bar-track {
   height: 4px;
   border-radius: 2px;
-  background: rgba(15, 17, 21, 0.08);
+  background: var(--bg-track-subtle);
   overflow: hidden;
 }
 
@@ -462,7 +463,7 @@
 }
 
 .fb-mini-bar-fill--obsidian {
-  background: var(--bg-carbon);
+  background: var(--chart-series-2);
 }
 
 .fb-mini-bar-fill--opp {
@@ -586,7 +587,7 @@
 }
 
 .fb-label-brand {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .fb-label-obsidian {
@@ -622,7 +623,8 @@
 }
 
 .fb-stacked-bar__seg--secondary {
-  background: var(--bg-carbon);
+  background: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
 }
 
 .fb-stacked-bar__seg--pass {
@@ -630,7 +632,8 @@
 }
 
 .fb-stacked-bar__seg--rush {
-  background: var(--bg-carbon);
+  background: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
 }
 
 .fb-havoc-counts {
@@ -781,7 +784,7 @@
 }
 
 .fb-phase-card--rush {
-  border-top: 2px solid var(--bg-carbon);
+  border-top: 2px solid var(--border-card-accent);
 }
 
 .fb-phase-card__head {
@@ -892,9 +895,9 @@
 
 .fb-unit-tab--active,
 .fb-unit-tab--active:hover {
-  background: var(--bg-obsidian);
-  border-color: var(--bg-obsidian);
-  color: #ffffff;
+  background: var(--bg-pill-obsidian);
+  border-color: var(--bg-pill-obsidian);
+  color: var(--ink-pill-obsidian);
 }
 
 .fb-unit-tab__count {
@@ -958,7 +961,7 @@
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   opacity: 0;
   transform: translateX(-3px);
   white-space: nowrap;
@@ -966,7 +969,7 @@
 }
 
 .fb-view .stat-table tbody tr.is-clickable:hover .fb-player-name {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .fb-view .stat-table tbody tr.is-clickable:hover .fb-player-cue {
@@ -998,7 +1001,7 @@
   width: 46px;
   height: 5px;
   border-radius: 2px;
-  background: rgba(15, 17, 21, 0.09);
+  background: var(--bg-track-subtle);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -1014,7 +1017,7 @@
 }
 
 .fb-impact-bar__fill--solid {
-  background: var(--bg-carbon);
+  background: var(--chart-series-2);
 }
 
 .fb-impact-bar__fill--muted {
@@ -1032,7 +1035,7 @@
 }
 
 .fb-impact-score--elite {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .fb-tier-badge {
@@ -1055,8 +1058,8 @@
 
 .fb-tier-badge--high {
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
-  border: 1px solid rgba(173, 0, 0, 0.24);
+  color: var(--coyote-red-text);
+  border: 1px solid rgba(200, 16, 46, 0.3);
 }
 
 .fb-tier-badge--solid {
@@ -1125,7 +1128,7 @@
 
 .fb-opp-loc--home {
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .fb-opp-name {
@@ -1138,7 +1141,7 @@
   font-family: var(--font-mono);
   font-size: 0.66rem;
   font-weight: 700;
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   margin-right: 4px;
 }
 
@@ -1158,7 +1161,7 @@
 
 .fb-micro-tag--brand {
   background: var(--coyote-red-tint);
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
 }
 
 .fb-score-cell {
@@ -1212,7 +1215,7 @@
 }
 
 .fb-num-brand {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   font-weight: 700;
 }
 
@@ -1244,7 +1247,7 @@
 .fb-upcoming-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
-  border-left: 2px solid var(--bg-obsidian);
+  border-left: 2px solid var(--border-card-accent);
   border-radius: var(--radius-sm);
   padding: 13px 15px;
   display: flex;
@@ -1346,7 +1349,7 @@
 }
 
 .fb-upcoming-card:hover .fb-upcoming-card__arrow {
-  color: var(--coyote-red);
+  color: var(--coyote-red-text);
   transform: translateX(2px);
 }
 

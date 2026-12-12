@@ -379,7 +379,7 @@ export default function ScatterPlot({
           x2={bx}
           y1={m.top}
           y2={m.top + innerH}
-          stroke="rgba(15,17,21,0.24)"
+          stroke="var(--chart-crosshair, rgba(15,17,21,0.24))"
           strokeDasharray="4 4"
           strokeWidth="1"
         />
@@ -388,7 +388,7 @@ export default function ScatterPlot({
           x2={m.left + innerW}
           y1={by}
           y2={by}
-          stroke="rgba(15,17,21,0.24)"
+          stroke="var(--chart-crosshair, rgba(15,17,21,0.24))"
           strokeDasharray="4 4"
           strokeWidth="1"
         />
@@ -475,7 +475,7 @@ export default function ScatterPlot({
                   cy={cy}
                   r={r + 4.5}
                   fill="none"
-                  stroke="#0B0B0D"
+                  stroke="var(--ink-primary, #0B0B0D)"
                   strokeWidth="1.5"
                 />
               )}
@@ -485,7 +485,7 @@ export default function ScatterPlot({
                 r={r}
                 fill={fill}
                 fillOpacity={isActive ? 1 : 0.84}
-                stroke="#ffffff"
+                stroke="var(--chart-dot-fill, #ffffff)"
                 strokeWidth="1.5"
               />
             </g>
@@ -508,7 +508,7 @@ export default function ScatterPlot({
                   y1={cy}
                   x2={placement.x}
                   y2={placement.y - 3}
-                  stroke="rgba(15,17,21,0.22)"
+                  stroke="var(--chart-axis, rgba(15,17,21,0.22))"
                   strokeWidth="0.8"
                 />
               )}
@@ -522,7 +522,7 @@ export default function ScatterPlot({
                   fontWeight: d.highlight || isActive ? 700 : 600,
                   fill: isActive ? CHART_BRAND : 'var(--ink-primary)',
                   paintOrder: 'stroke',
-                  stroke: '#FAFBFD',
+                  stroke: 'var(--chart-plot-bg, #FAFBFD)',
                   strokeWidth: 3,
                   strokeLinejoin: 'round',
                 }}
