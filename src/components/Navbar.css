@@ -441,9 +441,9 @@
 }
 
 .navbar-overlay__nav {
-  flex: 1;
+  flex: 1 1 auto;
   overflow-y: auto;
-  padding: var(--space-4) var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--space-3) var(--space-4);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -636,6 +636,21 @@
 
   .navbar-overlay__panel {
     width: 100%;
+  }
+
+  /* Keep overlay actions under the sport list — no tall empty middle band */
+  .navbar-overlay__nav {
+    flex: 0 1 auto;
+    padding-bottom: var(--space-3);
+  }
+
+  .navbar-overlay__actions {
+    margin-top: auto;
+    padding: var(--space-3);
+  }
+
+  .navbar-overlay__link {
+    min-height: 44px;
   }
 }
 

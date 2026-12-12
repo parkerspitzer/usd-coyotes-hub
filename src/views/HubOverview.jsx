@@ -419,9 +419,9 @@ function buildWatchTagline(matchup) {
 
   let threatBit = null;
   if (topThreat?.name) {
-    const statBit = [topThreat.primaryStatValue, topThreat.primaryStatLabel]
-      .filter(Boolean)
-      .join(' ');
+    // primaryStatValue is already self-describing via formatPrimaryStat
+    // (e.g. "3,624 pass yds") — do not append primaryStatLabel again.
+    const statBit = topThreat.primaryStatValue || null;
     threatBit = statBit
       ? `Contain ${topThreat.name} (${statBit})`
       : `Contain ${topThreat.name}`;

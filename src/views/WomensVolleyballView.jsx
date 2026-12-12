@@ -88,7 +88,7 @@ function fmtNum(v, digits = 2) {
 }
 
 function fmtInt(v) {
-  return isFin(v) ? Math.round(v).toLocaleString() : '—';
+  return isFin(v) ? Math.round(v).toLocaleString('en-US') : '—';
 }
 
 function fmtSigned(v, digits = 1) {
@@ -2200,7 +2200,7 @@ export default function WomensVolleyballView({
                     colorKey="color"
                     xLabel="Attack Volume (Total Attempts)"
                     yLabel="Hitting % (Hit%)"
-                    xFormat={(v) => Math.round(v).toLocaleString()}
+                    xFormat={(v) => Math.round(v).toLocaleString('en-US')}
                     yFormat={(v) => fmtHitPct(v)}
                     xBenchmark={taMedianBenchmark}
                     yBenchmark={attack.hitPct}

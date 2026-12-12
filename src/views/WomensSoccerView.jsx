@@ -68,7 +68,7 @@ function fmtPct(v, decimals = 1) {
 }
 
 function fmtInt(v) {
-  return isFiniteNum(v) ? Math.round(v).toLocaleString() : '—';
+  return isFiniteNum(v) ? Math.round(v).toLocaleString('en-US') : '—';
 }
 
 function clamp(v, min, max) {

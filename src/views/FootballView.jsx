@@ -89,12 +89,12 @@ function fmtPct(v, decimals = 1) {
 }
 
 function fmtInt(v) {
-  return isFiniteNum(v) ? Math.round(v).toLocaleString() : '—';
+  return isFiniteNum(v) ? Math.round(v).toLocaleString('en-US') : '—';
 }
 
 function fmtCompact(v) {
   if (!isFiniteNum(v)) return '—';
-  return Number.isInteger(v) ? v.toLocaleString() : v.toFixed(1);
+  return Number.isInteger(v) ? v.toLocaleString('en-US') : v.toFixed(1);
 }
 
 function clampPct(v) {

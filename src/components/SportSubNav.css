@@ -157,6 +157,18 @@
   }
 }
 
+@media (max-width: 767px) {
+  .sport-subnav__sport {
+    padding: 6px var(--space-3) 0;
+    font-size: 0.6rem;
+  }
+
+  .sport-subnav__desc {
+    padding: 6px var(--space-3);
+    font-size: 0.72rem;
+  }
+}
+
 @media (max-width: 640px) {
   .sport-subnav__tabs {
     padding: 0 var(--space-2);
@@ -164,10 +176,11 @@
   }
 
   .sport-subnav__tab {
-    padding: 0 10px;
-    min-height: 44px;
-    min-width: 44px;
-    font-size: 0.8rem;
+    padding: 0 8px;
+    min-height: 40px;
+    min-width: 40px;
+    font-size: 0.76rem;
+    gap: 5px;
   }
 
   .sport-subnav__tab--active {
@@ -176,7 +189,23 @@
   }
 
   .sport-subnav__desc {
-    font-size: 0.74rem;
-    padding: 7px var(--space-3);
+    font-size: 0.7rem;
+    padding: 5px var(--space-2);
+  }
+
+  .sport-subnav__badge {
+    padding: 0 5px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .sport-subnav__desc {
+    display: none;
+  }
+
+  .sport-subnav__tab {
+    padding: 0 7px;
+    font-size: 0.72rem;
   }
 }

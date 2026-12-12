@@ -121,6 +121,23 @@ export function formatPrimaryStat(value, unit, opts = {}) {
 }
 
 /**
+ * When a UI already shows primaryStatLabel beside the value, strip the
+ * trailing unit from a self-describing formatPrimaryStat string so the
+ * card does not read "Pass Yards / 3,624 pass yds".
+ * Keeps bare numbers, em-dash fallbacks, and percent heads (e.g. "45.2%").
+ */
+export function primaryStatNumberOnly(value) {
+  if (value == null) return '—';
+  const s = String(value).trim();
+  if (!s || s === '—') return s || '—';
+  const pct = s.match(/^([+-]?\d[\d,]*\.?\d*\s*%)/);
+  if (pct) return pct[1].replace(/\s+/g, '');
+  const numHead = s.match(/^([+-]?\d[\d,]*\.?\d*)/);
+  if (numHead && s.slice(numHead[1].length).trim()) return numHead[1];
+  return s;
+}
+
+/**
  * Compute percentage (0..100) safely. Returns null when denominator <= 0 or inputs missing.
  */
 export function pctNull(numerator, denominator, decimals = 1) {

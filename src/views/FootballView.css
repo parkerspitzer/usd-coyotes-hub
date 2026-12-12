@@ -1437,10 +1437,37 @@
   }
 }
 
+@media (max-width: 767px) {
+  .fb-view {
+    gap: var(--space-4);
+  }
+
+  .fb-hero {
+    padding: 16px 14px 22px;
+  }
+
+  .fb-hero__body {
+    gap: var(--space-3);
+  }
+
+  .fb-hero__scoreboard {
+    padding-top: var(--space-3);
+    gap: var(--space-3);
+  }
+}
+
 @media (max-width: 640px) {
+  .fb-view {
+    gap: var(--space-3);
+  }
+
+  .fb-hero {
+    padding: 14px 12px 18px;
+  }
+
   .fb-hero__eyebrow {
     flex-wrap: wrap;
-    gap: 8px 10px;
+    gap: 6px 8px;
   }
 
   .fb-hero__eyebrow-rule {
@@ -1449,6 +1476,7 @@
 
   .fb-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
   }
 
   .fb-phase-grid,

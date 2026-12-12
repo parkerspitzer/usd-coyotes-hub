@@ -9,6 +9,7 @@ import {
   formatInt,
   formatPrimaryStat,
   formatTimeOfPossession,
+  primaryStatNumberOnly,
   herfindahlIndex,
   linearRegression,
   mean,
@@ -37,6 +38,11 @@ test('formatInt / formatPrimaryStat keep en-US grouping and unit labels for bare
   assert.equal(formatPrimaryStat(11.6, 'PPG', { decimals: 1 }), '11.6 PPG');
   assert.equal(formatPrimaryStat(null, 'pass yds'), '—');
   assert.equal(formatPrimaryStat(10, 'goals'), '10 goals');
+  assert.equal(primaryStatNumberOnly('3,624 pass yds'), '3,624');
+  assert.equal(primaryStatNumberOnly('11.6 PPG'), '11.6');
+  assert.equal(primaryStatNumberOnly('45.2% save'), '45.2%');
+  assert.equal(primaryStatNumberOnly('—'), '—');
+  assert.equal(primaryStatNumberOnly(null), '—');
 });
 
 test('safe number coercion and division guard against null, NaN, and Infinity', () => {

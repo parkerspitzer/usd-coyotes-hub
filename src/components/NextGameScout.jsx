@@ -9,6 +9,7 @@ import {
   Swords,
   Tv,
 } from 'lucide-react';
+import { primaryStatNumberOnly } from '../analytics/common.js';
 import BrandMark from './BrandMark.jsx';
 import InsightCard from './InsightCard.jsx';
 import PlayerAvatar from './PlayerAvatar.jsx';
@@ -680,7 +681,7 @@ export default function NextGameScout({ matchup, sport, onSelectPlayer, onOpenGa
                       </StatTerm>
                     </span>
                     <span className="ngs-scout-card__primary-val">
-                      {p.primaryStatValue ?? '—'}
+                      {primaryStatNumberOnly(p.primaryStatValue)}
                     </span>
                   </div>
 

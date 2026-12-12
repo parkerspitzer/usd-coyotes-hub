@@ -1494,18 +1494,18 @@
 @media (max-width: 860px) {
   .mbb-hero__top {
     grid-template-columns: minmax(0, 1fr);
-    padding: 24px 20px 20px;
+    padding: 18px 16px 16px;
   }
 
   .mbb-hero__records {
     border-left: 0;
     border-top: 1px solid rgba(255, 255, 255, 0.14);
     padding-left: 0;
-    padding-top: var(--space-4);
+    padding-top: var(--space-3);
   }
 
   .mbb-hero__controls {
-    padding: 10px 20px;
+    padding: 8px 16px;
   }
 
   .mbb-shot-strip {
@@ -1513,7 +1513,25 @@
   }
 }
 
+@media (max-width: 767px) {
+  .mbb-view {
+    gap: var(--space-4);
+  }
+
+  .mbb-hero__top {
+    padding: 14px 12px 12px;
+  }
+
+  .mbb-hero__controls {
+    padding: 6px 12px;
+  }
+}
+
 @media (max-width: 640px) {
+  .mbb-view {
+    gap: var(--space-3);
+  }
+
   .mbb-hero__eyebrow {
     flex-direction: column;
     align-items: flex-start;
