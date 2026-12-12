@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { CHART_BRAND } from './chartColors.js';
 
 const DEFAULT_MARGIN = { top: 24, right: 24, bottom: 46, left: 56 };
 
@@ -43,7 +44,7 @@ export default function ScatterPlot({
   xBenchmark,
   yBenchmark,
   height = 340,
-  defaultColor = '#AD0000',
+  defaultColor = CHART_BRAND,
   showLabels = false,
   onPointClick,
   renderTooltip,
@@ -519,7 +520,7 @@ export default function ScatterPlot({
                   fontFamily: 'var(--font-sans)',
                   fontSize: '10px',
                   fontWeight: d.highlight || isActive ? 700 : 600,
-                  fill: isActive ? '#AD0000' : 'var(--ink-primary)',
+                  fill: isActive ? CHART_BRAND : 'var(--ink-primary)',
                   paintOrder: 'stroke',
                   stroke: '#FAFBFD',
                   strokeWidth: 3,

@@ -14,7 +14,12 @@ import {
 } from 'lucide-react';
 import PlayerAvatar from './PlayerAvatar.jsx';
 import StatTerm from './StatTerm.jsx';
-import { RadarChart, Sparkline } from './charts/index.js';
+import {
+  RadarChart,
+  Sparkline,
+  CHART_BRAND,
+  CHART_NEUTRAL,
+} from './charts/index.js';
 import './PlayerProfileDrawer.css';
 
 function fmtDateShort(dateDisplay, isoDate) {
@@ -279,14 +284,14 @@ export default function PlayerProfileDrawer({
       series: [
         {
           label: bio.name ? bio.name.split(' ').slice(-1)[0] : 'Player',
-          color: '#AD0000',
+          color: CHART_BRAND,
           dashed: false,
           fillOpacity: 0.17,
           values: playerVals,
         },
         {
           label: 'USD Team Avg',
-          color: '#6E737B',
+          color: CHART_NEUTRAL,
           dashed: true,
           fillOpacity: 0.05,
           values: avgVals,
@@ -706,7 +711,7 @@ export default function PlayerProfileDrawer({
                   data={impactSeries}
                   width={180}
                   height={34}
-                  color="#AD0000"
+                  color={CHART_BRAND}
                   referenceValue={splits.season?.avgImpact}
                 />
               </div>

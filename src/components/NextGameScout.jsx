@@ -462,7 +462,9 @@ export default function NextGameScout({ matchup, sport, onSelectPlayer, onOpenGa
                           <div
                             style={{
                               width: `${uPct}%`,
-                              background: isUsdEdge ? 'var(--coyote-red)' : 'rgba(173,0,0,0.45)',
+                              background: isUsdEdge
+                                ? 'var(--chart-positive)'
+                                : 'rgba(var(--chart-positive-rgb), 0.42)',
                             }}
                           />
                         </div>
@@ -470,7 +472,9 @@ export default function NextGameScout({ matchup, sport, onSelectPlayer, onOpenGa
                           <div
                             style={{
                               width: `${oPct}%`,
-                              background: isOppEdge ? 'var(--pewter-dark)' : 'var(--pewter-silver)',
+                              background: isOppEdge
+                                ? 'var(--chart-negative)'
+                                : 'var(--chart-neutral-muted)',
                             }}
                           />
                         </div>

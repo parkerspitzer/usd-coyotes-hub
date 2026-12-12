@@ -1,7 +1,8 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { CHART_SERIES, CHART_NEUTRAL } from './chartColors.js';
 
 const MARGIN = { top: 20, right: 20, bottom: 38, left: 52 };
-const USD_SERIES_PALETTE = ['#AD0000', '#14161A', '#6E737B', '#B4B4B4'];
+const USD_SERIES_PALETTE = CHART_SERIES;
 
 function toFiniteNumber(v) {
   if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
@@ -200,7 +201,7 @@ export default function TrendLineChart({
               x2={MARGIN.left + innerW}
               y1={scaleY(refValue)}
               y2={scaleY(refValue)}
-              stroke={referenceLine.color || 'rgba(15,17,21,0.34)'}
+              stroke={referenceLine.color || CHART_NEUTRAL}
               strokeDasharray="4 4"
               strokeWidth="1.15"
             />

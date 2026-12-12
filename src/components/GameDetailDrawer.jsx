@@ -1667,7 +1667,7 @@ export default function GameDetailDrawer({
                             <span
                               style={{
                                 fontWeight: usdEdge ? 700 : 500,
-                                color: usdEdge ? 'var(--coyote-red)' : 'var(--ink-primary)',
+                                color: usdEdge ? 'var(--chart-positive)' : 'var(--ink-primary)',
                               }}
                             >
                               {row.uText ?? (row.fmt ? row.fmt(row.uVal) : row.uVal ?? '—')}

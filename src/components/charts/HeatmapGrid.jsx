@@ -2,35 +2,39 @@ import React, { useMemo, useState } from 'react';
 
 function cellColor(value, min, max, mode) {
   if (!Number.isFinite(value)) {
-    return { bg: '#F3F4F6', color: '#8A909B' };
+    return { bg: '#F3F4F6', color: '#8A909B', polarity: 'neutral' };
   }
 
   if (mode === 'sequential') {
     const span = max - min || 1;
     const t = Math.max(0, Math.min(1, (value - min) / span));
-    const alpha = 0.08 + t * 0.78;
+    const alpha = 0.1 + t * 0.78;
+    // Sequential intensity uses brand Coyote Red (magnitude), not W/L polarity
     return {
-      bg: `rgba(173, 0, 0, ${alpha.toFixed(2)})`,
-      color: t > 0.52 ? '#FFFFFF' : '#0F1115',
+      bg: `rgba(var(--chart-negative-rgb, 173, 0, 0), ${alpha.toFixed(2)})`,
+      color: t > 0.52 ? 'var(--chart-label-on-dark, #FFFFFF)' : 'var(--chart-label-on-light, #0F1115)',
+      polarity: t > 0.55 ? 'negative' : 'neutral',
     };
   }
 
-  // Diverging mode around 0 — architectural emerald-slate vs Coyote Red
+  // Diverging: green = positive, Coyote Red = negative, gray = baseline
   const maxAbs = Math.max(Math.abs(min), Math.abs(max), 0.001);
   const t = Math.min(1, Math.abs(value) / maxAbs);
   if (Math.abs(value) < 1e-6) {
-    return { bg: '#F3F4F6', color: '#646A74' };
+    return { bg: '#F3F4F6', color: 'var(--chart-neutral, #646A74)', polarity: 'neutral' };
   }
-  const alpha = 0.12 + t * 0.76;
+  const alpha = 0.14 + t * 0.74;
   if (value > 0) {
     return {
-      bg: `rgba(20, 108, 67, ${alpha.toFixed(2)})`,
-      color: t > 0.52 ? '#FFFFFF' : '#0E4E30',
+      bg: `rgba(var(--chart-positive-rgb, 20, 108, 67), ${alpha.toFixed(2)})`,
+      color: t > 0.5 ? 'var(--chart-label-on-dark, #FFFFFF)' : 'var(--chart-positive-strong, #0E4E30)',
+      polarity: 'positive',
     };
   }
   return {
-    bg: `rgba(173, 0, 0, ${alpha.toFixed(2)})`,
-    color: t > 0.52 ? '#FFFFFF' : '#7A000A',
+    bg: `rgba(var(--chart-negative-rgb, 173, 0, 0), ${alpha.toFixed(2)})`,
+    color: t > 0.5 ? 'var(--chart-label-on-dark, #FFFFFF)' : 'var(--chart-negative-strong, #7A000A)',
+    polarity: 'negative',
   };
 }
 
@@ -42,7 +46,7 @@ function toFiniteNumber(v) {
 
 /**
  * Precision HeatmapGrid for Quarter-by-Quarter or Set-by-Set dominance matrices.
- * Uses cool Alabaster neutral cells, architectural saturation ramps, and an Obsidian readout.
+ * Diverging mode: green (positive) ↔ gray (zero) ↔ Coyote Red (negative).
  */
 export default function HeatmapGrid({
   rows = [],
@@ -127,6 +131,7 @@ export default function HeatmapGrid({
                   <td
                     key={col.key}
                     className="heatmap-cell"
+                    data-polarity={styleColors.polarity}
                     style={{
                       backgroundColor: styleColors.bg,
                       color: styleColors.color,

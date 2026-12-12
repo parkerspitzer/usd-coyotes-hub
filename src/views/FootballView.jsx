@@ -9,7 +9,13 @@ import {
 } from 'lucide-react';
 import { analyzeFootball } from '../analytics/index.js';
 import BrandMark from '../components/BrandMark.jsx';
-import { ScatterPlot, TrendLineChart } from '../components/charts/index.js';
+import {
+  ScatterPlot,
+  TrendLineChart,
+  resultPolarityColor,
+  CHART_POSITIVE,
+  CHART_NEGATIVE,
+} from '../components/charts/index.js';
 import InsightCard from '../components/InsightCard.jsx';
 import NextGameScout from '../components/NextGameScout.jsx';
 import PlayerAvatar from '../components/PlayerAvatar.jsx';
@@ -705,7 +711,7 @@ export default function FootballView({
   const momentum = report?.momentum || {};
   const splitsObj = report?.splits || {};
 
-  // Prepare scatter plot rows from gameLog — USD Palette: #AD0000 wins, #6E737B losses
+  // Prepare scatter plot rows — polarity: green wins, Coyote Red losses
   const scatterData = useMemo(
     () =>
       gameLog.map((g) => ({
@@ -715,12 +721,7 @@ export default function FootballView({
         dateDisplay: g.dateDisplay,
         result: g.result,
         scoreStr: `${g.result || ''} ${g.usdScore ?? '—'}–${g.oppScore ?? '—'}`,
-        color:
-          g.result === 'W'
-            ? '#AD0000'
-            : g.result === 'L'
-            ? '#6E737B'
-            : '#14161A',
+        color: resultPolarityColor(g.result),
         offSuccessRate: g.metrics?.offSuccessRate,
         offExplosiveness: g.metrics?.offExplosiveness,
         offEpaPerPlay: g.metrics?.offEpaPerPlay,
@@ -2291,11 +2292,11 @@ export default function FootballView({
                 <div className="fb-quadrant-meta">
                   <div className="fb-legend-row">
                     <span className="fb-legend-item">
-                      <span className="fb-legend-dot" style={{ background: '#AD0000' }} />
+                      <span className="fb-legend-dot" style={{ background: CHART_POSITIVE }} />
                       Win
                     </span>
                     <span className="fb-legend-item">
-                      <span className="fb-legend-dot" style={{ background: '#6E737B' }} />
+                      <span className="fb-legend-dot" style={{ background: CHART_NEGATIVE }} />
                       Loss
                     </span>
                     <span className="fb-legend-item">Bubble size = USD Total Yards</span>

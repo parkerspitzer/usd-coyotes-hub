@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
+import { CHART_SERIES, CHART_BRAND } from './chartColors.js';
 
-const USD_RADAR_PALETTE = ['#AD0000', '#6E737B', '#14161A', '#B4B4B4'];
+const USD_RADAR_PALETTE = CHART_SERIES;
 
 /**
  * Interactive multi-axis SVG RadarChart for comparing Coyotes vs Opponents
@@ -144,7 +145,7 @@ export default function RadarChart({
                 className="chart-axis-title"
                 style={{
                   fontSize: '10.5px',
-                  fill: isHot ? '#AD0000' : '#4B5563',
+                  fill: isHot ? CHART_BRAND : 'var(--chart-neutral-strong, #4B5563)',
                 }}
               >
                 {axis.label || axis.key}

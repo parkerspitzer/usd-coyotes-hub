@@ -1,7 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronRight, RefreshCw } from 'lucide-react';
 import { analyzeWomensVolleyball } from '../analytics/index.js';
-import { ScatterPlot, TrendLineChart } from '../components/charts/index.js';
+import {
+  ScatterPlot,
+  TrendLineChart,
+  CHART_POSITIVE,
+  CHART_POSITIVE_SOFT,
+  CHART_CAUTION,
+  CHART_NEGATIVE_SOFT,
+  CHART_NEGATIVE,
+  CHART_NEGATIVE_STRONG,
+} from '../components/charts/index.js';
 import StatTable from '../components/StatTable.jsx';
 import InsightCard from '../components/InsightCard.jsx';
 import BrandMark from '../components/BrandMark.jsx';
@@ -38,14 +47,14 @@ const ARCHETYPE_LABELS = {
   'L/DS': 'Libero / DS',
 };
 
-/* USD Win-to-Loss Scoreline Tonal Ramp */
+/* Win→Loss scoreline ramp: green wins, amber narrow, Coyote Red losses */
 const SCORELINE_META = [
-  { key: '3-0', label: '3–0', tag: 'Sweep W', segClass: 'wvb-scoreline-seg--30', color: '#AD0000' },
-  { key: '3-1', label: '3–1', tag: '4-Set W', segClass: 'wvb-scoreline-seg--31', color: '#D44552' },
-  { key: '3-2', label: '3–2', tag: '5-Set W', segClass: 'wvb-scoreline-seg--32', color: '#E699A0' },
-  { key: '2-3', label: '2–3', tag: '5-Set L', segClass: 'wvb-scoreline-seg--23', color: '#9CA3AF' },
-  { key: '1-3', label: '1–3', tag: '4-Set L', segClass: 'wvb-scoreline-seg--13', color: '#4B5563' },
-  { key: '0-3', label: '0–3', tag: 'Sweep L', segClass: 'wvb-scoreline-seg--03', color: '#14161A' },
+  { key: '3-0', label: '3–0', tag: 'Sweep W', segClass: 'wvb-scoreline-seg--30', color: CHART_POSITIVE },
+  { key: '3-1', label: '3–1', tag: '4-Set W', segClass: 'wvb-scoreline-seg--31', color: CHART_POSITIVE_SOFT },
+  { key: '3-2', label: '3–2', tag: '5-Set W', segClass: 'wvb-scoreline-seg--32', color: CHART_CAUTION },
+  { key: '2-3', label: '2–3', tag: '5-Set L', segClass: 'wvb-scoreline-seg--23', color: CHART_NEGATIVE_SOFT },
+  { key: '1-3', label: '1–3', tag: '4-Set L', segClass: 'wvb-scoreline-seg--13', color: CHART_NEGATIVE },
+  { key: '0-3', label: '0–3', tag: 'Sweep L', segClass: 'wvb-scoreline-seg--03', color: CHART_NEGATIVE_STRONG },
 ];
 
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1920,11 +1929,17 @@ export default function WomensVolleyballView({
                         const count = scorelines[s.key] || 0;
                         if (count <= 0) return null;
                         const pct = (count / totalScoredMatches) * 100;
+                        const onLight =
+                          s.key === '3-2' || s.key === '2-3' || s.key === '3-1';
                         return (
                           <div
                             key={s.key}
                             className={`wvb-scoreline-seg ${s.segClass}`}
-                            style={{ width: `${pct}%` }}
+                            style={{
+                              width: `${pct}%`,
+                              background: s.color,
+                              color: onLight ? '#0F1115' : '#FFFFFF',
+                            }}
                             title={`${s.label} (${s.tag}): ${count} matches (${pct.toFixed(1)}%)`}
                           >
                             {pct >= 12 ? `${s.label} (${count})` : count}

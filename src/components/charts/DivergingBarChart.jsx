@@ -1,4 +1,11 @@
 import React, { useState } from 'react';
+import {
+  CHART_POSITIVE_CSS,
+  CHART_NEGATIVE_CSS,
+  CHART_NEUTRAL_CSS,
+  CHART_BRAND,
+  CHART_NEUTRAL_STRONG,
+} from './chartColors.js';
 
 function toFiniteNumber(v) {
   if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
@@ -9,8 +16,9 @@ function toFiniteNumber(v) {
 /**
  * Centered DivergingBarChart for Four Factors differentials, Offense vs Defense,
  * and Win-Rate / Net Margin splits.
- * Defaults to USD Coyotes architectural contrast: Coyote Red (#AD0000) for USD edge
- * vs Brushed Pewter (#525866) for opponent/negative edge.
+ *
+ * Default (semanticColors=true): green = favorable edge, Coyote Red = unfavorable.
+ * Brand mode (semanticColors=false): Coyote Red = USD/right edge, pewter = opponent.
  */
 export default function DivergingBarChart({
   data = [],
@@ -20,7 +28,7 @@ export default function DivergingBarChart({
   valueFormat = (v) => (v > 0 ? `+${v.toFixed(1)}` : v.toFixed(1)),
   positiveColor,
   negativeColor,
-  semanticColors = false,
+  semanticColors = true,
   onRowClick,
   emptyMessage = 'No differential comparisons available.',
 }) {
@@ -40,10 +48,14 @@ export default function DivergingBarChart({
       ? parsedMaxAbs
       : Math.max(...valid.map((d) => Math.abs(toFiniteNumber(d.value))), 0.001);
 
-  const goodFill = positiveColor || (semanticColors ? 'var(--tone-positive)' : '#AD0000');
-  const badFill = negativeColor || (semanticColors ? 'var(--tone-negative)' : '#525866');
-  const goodText = positiveColor || (semanticColors ? 'var(--tone-positive)' : '#AD0000');
-  const badText = negativeColor || (semanticColors ? 'var(--tone-negative)' : '#4D4D4F');
+  const goodFill =
+    positiveColor || (semanticColors ? CHART_POSITIVE_CSS : CHART_BRAND);
+  const badFill =
+    negativeColor || (semanticColors ? CHART_NEGATIVE_CSS : CHART_NEUTRAL_STRONG);
+  const goodText =
+    positiveColor || (semanticColors ? CHART_POSITIVE_CSS : CHART_BRAND);
+  const badText =
+    negativeColor || (semanticColors ? CHART_NEGATIVE_CSS : CHART_NEUTRAL_STRONG);
 
   return (
     <div className="diverging-chart">
@@ -61,8 +73,13 @@ export default function DivergingBarChart({
         const goRight = positiveIsGood ? raw >= 0 : raw <= 0;
         const pct = Math.min(100, (Math.abs(raw) / computedMax) * 100);
         const isZero = Math.abs(raw) < 1e-6;
-        const barColor = isZero ? 'var(--ink-faint)' : isGood ? goodFill : badFill;
-        const valColor = isZero ? 'var(--ink-muted)' : isGood ? goodText : badText;
+        const barColor = isZero ? CHART_NEUTRAL_CSS : isGood ? goodFill : badFill;
+        const valColor = isZero ? CHART_NEUTRAL_CSS : isGood ? goodText : badText;
+        const polarityClass = isZero
+          ? 'chart-polarity--neutral'
+          : isGood
+            ? 'chart-polarity--positive'
+            : 'chart-polarity--negative';
         const displayDiff = row.formattedDiff ?? valueFormat(raw);
         const subText =
           row.sublabel ??
@@ -113,7 +130,7 @@ export default function DivergingBarChart({
               <span className="diverging-row__center" aria-hidden="true" />
             </div>
 
-            <div className="diverging-row__val" style={{ color: valColor }}>
+            <div className={`diverging-row__val ${polarityClass}`} style={{ color: valColor }}>
               {displayDiff}
             </div>
           </div>

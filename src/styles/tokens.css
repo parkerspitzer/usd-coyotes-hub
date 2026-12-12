@@ -56,6 +56,27 @@
   --tone-steel: #4d4d4f;
   --tone-steel-bg: #eceef2;
 
+  /* Chart performance polarity (green = good / red = bad / amber = caution / gray = baseline) */
+  --chart-positive: #146c43;
+  --chart-positive-strong: #0e4e30;
+  --chart-positive-soft: #3d9b6c;
+  --chart-positive-bg: #ecf6f1;
+  --chart-caution: #9a6300;
+  --chart-caution-soft: #c48a1a;
+  --chart-caution-bg: #fdf5e6;
+  --chart-negative: #ad0000;
+  --chart-negative-strong: #82000b;
+  --chart-negative-soft: #d44552;
+  --chart-negative-bg: #fcecef;
+  --chart-neutral: #6e737b;
+  --chart-neutral-strong: #4d4d4f;
+  --chart-neutral-muted: #b4b4b4;
+  --chart-baseline: #8a909b;
+  --chart-positive-rgb: 20, 108, 67;
+  --chart-negative-rgb: 173, 0, 0;
+  --chart-caution-rgb: 154, 99, 0;
+  --chart-neutral-rgb: 110, 115, 123;
+
   /* Unified USD Coyotes Sport Theme Tokens */
   --sport-accent: #ad0000;
   --sport-accent-deep: #82000b;
@@ -67,7 +88,7 @@
   --sport-hero-ink: #ffffff;
   --sport-rule: #ad0000;
 
-  /* Chart Series Tokens */
+  /* Chart Series Tokens (brand identity — not W/L polarity) */
   --chart-series-1: #ad0000;
   --chart-series-2: #14161a;
   --chart-series-3: #6e737b;
@@ -75,6 +96,8 @@
   --chart-grid: rgba(15, 17, 21, 0.065);
   --chart-axis: rgba(15, 17, 21, 0.22);
   --chart-plot-bg: #fafbfd;
+  --chart-label-on-dark: #ffffff;
+  --chart-label-on-light: #0f1115;
 
   /* Official USD Typography Families */
   --font-monument: 'Bebas Neue', 'Barlow Condensed', -apple-system, sans-serif;
