@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-11T22:34:39Z",
+  "lastUpdated": "2026-12-12T21:25:26Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026",
     "https://goyotes.com/sports/football/stats/2026",
@@ -24,6 +24,7 @@
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/schedule?season=2026",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/roster",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/statistics?season=2026",
+    "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/4899468/statistics?lang=en&region=us",
     "https://tarletonsports.com/sports/football/roster/2026"
   ],
   "notes": [],
@@ -306,7 +307,8 @@
                 "att": 20,
                 "yards": 304,
                 "td": 6,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -335,7 +337,8 @@
                 "att": 3,
                 "yards": 23,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -1390,7 +1393,8 @@
                 "att": 18,
                 "yards": 81,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -1413,7 +1417,8 @@
                 "att": 13,
                 "yards": 34,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -3117,7 +3122,8 @@
                 "att": 22,
                 "yards": 178,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -3935,7 +3941,8 @@
                 "att": 29,
                 "yards": 201,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 13,
@@ -3964,7 +3971,8 @@
                 "att": 9,
                 "yards": 65,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -5291,7 +5299,8 @@
                 "att": 24,
                 "yards": 245,
                 "td": 3,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -5320,7 +5329,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -6221,7 +6231,8 @@
                 "att": 36,
                 "yards": 217,
                 "td": 2,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 16,
@@ -7635,7 +7646,8 @@
                 "att": 27,
                 "yards": 243,
                 "td": 3,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -7664,7 +7676,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -8387,7 +8400,8 @@
                 "att": 31,
                 "yards": 208,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -9797,7 +9811,8 @@
                 "att": 22,
                 "yards": 147,
                 "td": 1,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -10522,7 +10537,8 @@
                 "att": 17,
                 "yards": 159,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 28,
@@ -11966,7 +11982,8 @@
                 "att": 23,
                 "yards": 196,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -11995,7 +12012,8 @@
                 "att": 2,
                 "yards": 37,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -12865,7 +12883,8 @@
                 "att": 27,
                 "yards": 233,
                 "td": 1,
-                "int": 3
+                "int": 3,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -12894,7 +12913,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -14430,7 +14450,8 @@
                 "att": 20,
                 "yards": 268,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -14459,7 +14480,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -15182,7 +15204,8 @@
                 "att": 29,
                 "yards": 179,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -16392,7 +16415,8 @@
                 "att": 27,
                 "yards": 153,
                 "td": 3,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -17282,7 +17306,8 @@
                 "att": 17,
                 "yards": 150,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -17311,7 +17336,8 @@
                 "att": 17,
                 "yards": 56,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -18794,7 +18820,8 @@
                 "att": 22,
                 "yards": 159,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 7,
@@ -18823,7 +18850,8 @@
                 "att": 1,
                 "yards": 1,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -19553,7 +19581,8 @@
                 "att": 46,
                 "yards": 251,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -20858,7 +20887,8 @@
                 "att": 27,
                 "yards": 233,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -21617,7 +21647,8 @@
                 "att": 26,
                 "yards": 232,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -23020,7 +23051,8 @@
                 "att": 29,
                 "yards": 356,
                 "td": 5,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -23842,7 +23874,8 @@
                 "att": 47,
                 "yards": 294,
                 "td": 3,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -25378,7 +25411,8 @@
                 "att": 32,
                 "yards": 192,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -26218,7 +26252,8 @@
                 "att": 42,
                 "yards": 160,
                 "td": 0,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 11,
@@ -27518,7 +27553,8 @@
                 "att": 23,
                 "yards": 184,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 7,
@@ -28283,7 +28319,8 @@
                 "att": 29,
                 "yards": 236,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 14,
@@ -28312,7 +28349,8 @@
                 "att": 1,
                 "yards": 11,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -29555,7 +29593,8 @@
                 "att": 20,
                 "yards": 304,
                 "td": 6,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -29584,7 +29623,8 @@
                 "att": 22,
                 "yards": 178,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -29613,7 +29653,8 @@
                 "att": 24,
                 "yards": 245,
                 "td": 3,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -29642,7 +29683,8 @@
                 "att": 27,
                 "yards": 243,
                 "td": 3,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -29671,7 +29713,8 @@
                 "att": 22,
                 "yards": 147,
                 "td": 1,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -29700,7 +29743,8 @@
                 "att": 23,
                 "yards": 196,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -29729,7 +29773,8 @@
                 "att": 20,
                 "yards": 268,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -29758,7 +29803,8 @@
                 "att": 27,
                 "yards": 153,
                 "td": 3,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -29787,7 +29833,8 @@
                 "att": 22,
                 "yards": 159,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 7,
@@ -29816,7 +29863,8 @@
                 "att": 27,
                 "yards": 233,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -29845,7 +29893,8 @@
                 "att": 29,
                 "yards": 356,
                 "td": 5,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 6,
@@ -29874,7 +29923,8 @@
                 "att": 32,
                 "yards": 192,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -29903,7 +29953,8 @@
                 "att": 23,
                 "yards": 184,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 7,
@@ -37822,7 +37873,8 @@
                 "att": 3,
                 "yards": 23,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -37873,7 +37925,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -37902,7 +37955,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -37947,7 +38001,8 @@
                 "att": 2,
                 "yards": 37,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -37976,7 +38031,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -38027,7 +38083,8 @@
                 "att": 1,
                 "yards": 1,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -44398,7 +44455,7 @@
           "odds": {
             "details": "TAR -7",
             "spread": -7.0,
-            "overUnder": 60.5
+            "overUnder": 61.5
           },
           "espnPredictor": null
         },
@@ -47356,7 +47413,8 @@
                 "att": 29,
                 "yards": 126,
                 "td": 1,
-                "int": 2
+                "int": 2,
+                "long": 0
               }
             },
             {
@@ -48146,7 +48204,8 @@
                 "att": 20,
                 "yards": 278,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -48175,7 +48234,8 @@
                 "att": 5,
                 "yards": 28,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -49736,7 +49796,8 @@
                 "att": 21,
                 "yards": 108,
                 "td": 1,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -50063,7 +50124,8 @@
                 "att": 16,
                 "yards": 65,
                 "td": 0,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 13,
@@ -50907,7 +50969,8 @@
                 "att": 19,
                 "yards": 99,
                 "td": 1,
-                "int": 1
+                "int": 1,
+                "long": 0
               }
             },
             {
@@ -51182,7 +51245,8 @@
                 "att": 39,
                 "yards": 336,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -51211,7 +51275,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -52059,7 +52124,8 @@
                 "att": 20,
                 "yards": 226,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -52441,7 +52507,8 @@
                 "att": 19,
                 "yards": 164,
                 "td": 1,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 19,
@@ -52475,7 +52542,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -53327,7 +53395,8 @@
                 "att": 21,
                 "yards": 208,
                 "td": 0,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -53641,7 +53710,8 @@
                 "att": 18,
                 "yards": 273,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 11,
@@ -53677,7 +53747,8 @@
                 "att": 1,
                 "yards": 0,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -54634,7 +54705,8 @@
                 "att": 16,
                 "yards": 185,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -54663,7 +54735,8 @@
                 "att": 1,
                 "yards": 3,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -54958,7 +55031,8 @@
                 "att": 30,
                 "yards": 183,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 4,
@@ -54987,7 +55061,8 @@
                 "att": 1,
                 "yards": 29,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "receiving": {
                 "rec": 2,
@@ -55875,7 +55950,8 @@
                 "att": 25,
                 "yards": 186,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -56130,7 +56206,8 @@
                 "att": 23,
                 "yards": 125,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -56880,7 +56957,8 @@
                 "att": 24,
                 "yards": 202,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -57204,7 +57282,8 @@
                 "att": 40,
                 "yards": 189,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 16,
@@ -57952,7 +58031,8 @@
                 "att": 38,
                 "yards": 173,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -58284,7 +58364,8 @@
                 "att": 27,
                 "yards": 141,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 8,
@@ -58313,7 +58394,8 @@
                 "att": 1,
                 "yards": 29,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -59054,7 +59136,8 @@
                 "att": 20,
                 "yards": 173,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -59449,7 +59532,8 @@
                 "att": 30,
                 "yards": 177,
                 "td": 0,
-                "int": 2
+                "int": 2,
+                "long": 0
               },
               "rushing": {
                 "att": 13,
@@ -60338,7 +60422,8 @@
                 "att": 21,
                 "yards": 158,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -60664,7 +60749,8 @@
                 "att": 24,
                 "yards": 139,
                 "td": 1,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 9,
@@ -61477,7 +61563,8 @@
                 "att": 30,
                 "yards": 300,
                 "td": 5,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -61867,7 +61954,8 @@
                 "att": 31,
                 "yards": 303,
                 "td": 4,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 16,
@@ -61896,7 +61984,8 @@
                 "att": 1,
                 "yards": 4,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -62953,7 +63042,8 @@
                 "att": 20,
                 "yards": 261,
                 "td": 4,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -63762,7 +63852,8 @@
                 "att": 31,
                 "yards": 149,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 17,
@@ -63791,7 +63882,8 @@
                 "att": 1,
                 "yards": 13,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -64951,7 +65043,8 @@
                 "att": 18,
                 "yards": 241,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "punting": {
                 "punts": 1,
@@ -65817,7 +65910,8 @@
                 "att": 39,
                 "yards": 148,
                 "td": 0,
-                "int": 4
+                "int": 4,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -67511,7 +67605,8 @@
                 "att": 29,
                 "yards": 126,
                 "td": 1,
-                "int": 2
+                "int": 2,
+                "long": 0
               }
             },
             {
@@ -67534,7 +67629,8 @@
                 "att": 21,
                 "yards": 108,
                 "td": 1,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -67563,7 +67659,8 @@
                 "att": 19,
                 "yards": 99,
                 "td": 1,
-                "int": 1
+                "int": 1,
+                "long": 0
               }
             },
             {
@@ -67586,7 +67683,8 @@
                 "att": 20,
                 "yards": 226,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             },
             {
@@ -67609,7 +67707,8 @@
                 "att": 21,
                 "yards": 208,
                 "td": 0,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -67638,7 +67737,8 @@
                 "att": 16,
                 "yards": 185,
                 "td": 3,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -67667,7 +67767,8 @@
                 "att": 25,
                 "yards": 186,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -67696,7 +67797,8 @@
                 "att": 24,
                 "yards": 202,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -67725,7 +67827,8 @@
                 "att": 38,
                 "yards": 173,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -67754,7 +67857,8 @@
                 "att": 20,
                 "yards": 173,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 5,
@@ -67783,7 +67887,8 @@
                 "att": 21,
                 "yards": 158,
                 "td": 1,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 2,
@@ -67812,7 +67917,8 @@
                 "att": 30,
                 "yards": 300,
                 "td": 5,
-                "int": 1
+                "int": 1,
+                "long": 0
               },
               "rushing": {
                 "att": 3,
@@ -67841,7 +67947,8 @@
                 "att": 20,
                 "yards": 261,
                 "td": 4,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "rushing": {
                 "att": 1,
@@ -67870,7 +67977,8 @@
                 "att": 18,
                 "yards": 241,
                 "td": 2,
-                "int": 0
+                "int": 0,
+                "long": 0
               },
               "punting": {
                 "punts": 1,
@@ -76065,7 +76173,8 @@
                 "att": 1,
                 "yards": 3,
                 "td": 0,
-                "int": 0
+                "int": 0,
+                "long": 0
               }
             }
           ]
@@ -76614,7 +76723,7 @@
       "odds": {
         "details": "TAR -7",
         "spread": -7.0,
-        "overUnder": 60.5
+        "overUnder": 61.5
       },
       "espnPredictor": null
     },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:35:34Z",
+  "generatedAt": "2026-12-12T21:26:20Z",
   "school": "University of South Dakota",
   "mascot": "Coyotes",
   "sports": {
@@ -36,7 +36,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-11T22:34:39Z",
+      "lastUpdated": "2026-12-12T21:25:26Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026",
         "https://goyotes.com/sports/football/stats/2026",
@@ -48,6 +48,7 @@
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/schedule?season=2026",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/roster",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2627/statistics?season=2026",
+        "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/4899468/statistics?lang=en&region=us",
         "https://tarletonsports.com/sports/football/roster/2026"
       ],
       "notes": []
@@ -61,11 +62,11 @@
         "2026-27",
         "2025-26"
       ],
-      "record": "7-7",
+      "record": "7-8",
       "conferenceRecord": "0-0",
       "standing": "1st in Summit",
       "gamesCount": 32,
-      "completedGamesCount": 14,
+      "completedGamesCount": 15,
       "playersCount": 15,
       "playersWithHeadshot": 15,
       "headshotSources": {
@@ -76,25 +77,24 @@
       "nextGame": {
         "mode": "upcoming",
         "modeLabel": "Upcoming Non-Conference Matchup",
-        "dateDisplay": "2026-12-12",
-        "opponent": "North Florida Ospreys",
-        "opponentPlayersCount": 13,
+        "dateDisplay": "2026-12-19",
+        "opponent": "Chicago State Cougars",
+        "opponentPlayersCount": 16,
         "opponentHeadshotSources": {
-          "schoolSite": 13,
-          "espnFallback": 0,
-          "missing": 0
+          "schoolSite": 0,
+          "espnFallback": 15,
+          "missing": 1
         }
       },
-      "lastUpdated": "2026-12-11T22:34:42Z",
+      "lastUpdated": "2026-12-12T21:25:32Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/mens-basketball/roster/2026-27",
         "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2026",
         "https://goyotes.com/sports/mens-basketball/roster/2025-26",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2454",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2454/schedule?season=2027",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2454/roster",
-        "https://unfospreys.com/sports/mens-basketball/roster/2026-27"
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130/schedule?season=2027",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130/roster"
       ],
       "notes": []
     },
@@ -131,7 +131,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-11T22:34:48Z",
+      "lastUpdated": "2026-12-12T21:25:36Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/womens-basketball/roster/2026-27",
@@ -177,7 +177,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-11T22:35:13Z",
+      "lastUpdated": "2026-12-12T21:26:01Z",
       "sources": [
         "https://goyotes.com/sports/womens-volleyball/stats/2026",
         "https://goyotes.com/sports/womens-volleyball/roster/2026",
@@ -227,7 +227,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-11T22:35:31Z",
+      "lastUpdated": "2026-12-12T21:26:17Z",
       "sources": [
         "https://goyotes.com/sports/womens-soccer/stats/2026",
         "https://goyotes.com/sports/womens-soccer/roster/2026",
