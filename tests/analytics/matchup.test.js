@@ -147,9 +147,25 @@ test('analyzeNextGameMatchup computes full synthetic football, basketball, and v
   assert.equal(fbMatchup.taleOfTheTape.length, 8);
   assert.equal(fbMatchup.opponentPlayersToWatch.length, 4);
   assert.equal(fbMatchup.opponentPlayersToWatch[0].threatLevel, 'High');
+  assert.equal(fbMatchup.opponentPlayersToWatch[0].primaryStatValue, '3,050 pass yds');
+  assert.match(fbMatchup.opponentPlayersToWatch[0].primaryStatValue, /,|pass yds/);
+  const rbWatch = fbMatchup.opponentPlayersToWatch.find((p) => p.primaryStatLabel === 'Rush Yards');
+  assert.ok(rbWatch);
+  assert.equal(rbWatch.primaryStatValue, '1,450 rush yds');
+  const wrWatch = fbMatchup.opponentPlayersToWatch.find((p) => p.primaryStatLabel === 'Rec Yards');
+  assert.ok(wrWatch);
+  assert.equal(wrWatch.primaryStatValue, '1,120 rec yds');
+  const defWatch = fbMatchup.opponentPlayersToWatch.find((p) => p.primaryStatLabel === 'Sacks');
+  assert.ok(defWatch);
+  assert.match(defWatch.primaryStatValue, /sacks/i);
   assert.equal(fbMatchup.keyBattles.length, 3);
   assert.ok(fbMatchup.keyBattles[0].usdPlayer.headshot.includes('uqb.jpg'));
+  assert.ok(fbMatchup.keyBattles[0].oppPlayer.statLine.includes('3,050 yds'));
   assert.ok(fbMatchup.whatToExpect.length >= 4);
+  const watchCard = fbMatchup.whatToExpect.find((c) => c.id === 'expect-containment');
+  assert.ok(watchCard);
+  assert.equal(watchCard.metric, '3,050 pass yds');
+  assert.ok(!String(watchCard.summary).includes('pass yds Pass Yards'));
   assert.ok(fbMatchup.projection.modelDrivers.length >= 4);
 
   // Synthetic WVB Rival Benchmark Matchup
@@ -292,6 +308,50 @@ test('analyzePlayerProfile resolves players by ID or object, computes splits, fo
   const missing = analyzePlayerProfile('mbb', 'does-not-exist', mbbDataset, mbbAnalysis);
   assert.equal(missing.found, false);
   assertNoBadNumbers(missing, 'mbb-profile-missing');
+});
+
+test('Kaden Anderson (not Caden) pass yards render as labeled primaryStatValue; passing.long is populated', () => {
+  const filePath = path.join(DATA_DIR, 'football.json');
+  const dataset = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  const nextPlayers =
+    dataset.seasons?.[dataset.defaultSeason]?.nextGame?.opponent?.players ||
+    dataset.nextGame?.opponent?.players ||
+    [];
+  const kaden = nextPlayers.find((p) => /kaden\s+anderson/i.test(String(p?.name || '')));
+  assert.ok(kaden, 'Tarleton scout roster should include Kaden Anderson');
+  assert.equal(kaden.passing?.yards, 3624);
+  assert.ok((kaden.passing?.long ?? 0) >= 75, `expected passing.long >= 75, got ${kaden.passing?.long}`);
+
+  const cadenHits = [];
+  const scan = (obj) => {
+    if (!obj || typeof obj !== 'object') return;
+    if (Array.isArray(obj)) {
+      obj.forEach(scan);
+      return;
+    }
+    if (typeof obj.name === 'string' && /caden\s+anderson/i.test(obj.name)) cadenHits.push(obj.name);
+    Object.values(obj).forEach(scan);
+  };
+  scan(dataset);
+  assert.equal(cadenHits.length, 0, `unexpected Caden Anderson records: ${cadenHits.join(', ')}`);
+
+  const analysis = analyzeSport('football', dataset);
+  const matchup = analyzeNextGameMatchup('football', dataset, analysis);
+  assert.equal(matchup.available, true);
+  const watch = matchup.opponentPlayersToWatch.find((p) => /kaden\s+anderson/i.test(p.name));
+  assert.ok(watch, 'Players to Watch should include Kaden Anderson');
+  assert.equal(watch.primaryStatLabel, 'Pass Yards');
+  assert.equal(watch.primaryStatValue, '3,624 pass yds');
+  assert.ok(!/^\d+$/.test(watch.primaryStatValue), 'primaryStatValue must not be a bare integer');
+
+  for (const p of matchup.opponentPlayersToWatch) {
+    assert.equal(typeof p.primaryStatValue, 'string');
+    assert.ok(p.primaryStatValue.length > 0);
+    assert.ok(
+      /[a-z%]/.test(p.primaryStatValue),
+      `${p.name} primaryStatValue should include a unit/label, got "${p.primaryStatValue}"`
+    );
+  }
 });
 
 test('analyzeNextGameMatchup and analyzePlayerProfile validate cleanly against all 4 real public/data/*.json files', () => {

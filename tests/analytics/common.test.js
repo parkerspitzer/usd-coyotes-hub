@@ -5,6 +5,9 @@ import {
   computeRecord,
   createInsight,
   extractSeasonSlice,
+  formatDec,
+  formatInt,
+  formatPrimaryStat,
   formatTimeOfPossession,
   herfindahlIndex,
   linearRegression,
@@ -25,6 +28,16 @@ import {
   stdDev,
   zScore,
 } from '../../src/analytics/common.js';
+
+test('formatInt / formatPrimaryStat keep en-US grouping and unit labels for bare consumers', () => {
+  assert.equal(formatInt(3624), '3,624');
+  assert.equal(formatInt(null), '—');
+  assert.equal(formatDec(278.76, 1), '278.8');
+  assert.equal(formatPrimaryStat(3624, 'pass yds'), '3,624 pass yds');
+  assert.equal(formatPrimaryStat(11.6, 'PPG', { decimals: 1 }), '11.6 PPG');
+  assert.equal(formatPrimaryStat(null, 'pass yds'), '—');
+  assert.equal(formatPrimaryStat(10, 'goals'), '10 goals');
+});
 
 test('safe number coercion and division guard against null, NaN, and Infinity', () => {
   assert.equal(num(null, 5), 5);

@@ -968,18 +968,27 @@ def fetch_season(
                             yds = parse_int(svals.get("passingYards"), 0) or 0
                             td = parse_int(svals.get("passingTouchdowns"), 0) or 0
                             itc = parse_int(svals.get("interceptions"), 0) or 0
+                            lng = parse_int(svals.get("longPassing"), 0) or 0
                             if p is not None:
                                 p["passing"]["comp"] += comp_n or 0
                                 p["passing"]["att"] += att_n or 0
                                 p["passing"]["yards"] += yds
                                 p["passing"]["td"] += td
                                 p["passing"]["int"] += itc
+                                p["passing"]["long"] = max(p["passing"].get("long", 0), lng)
                                 if not p["position"]:
                                     p["position"] = "QB"
                                     p["side"] = "OFF"
                             if not glog["position"]:
                                 glog["position"] = "QB"
-                            glog["passing"] = {"comp": comp_n or 0, "att": att_n or 0, "yards": yds, "td": td, "int": itc}
+                            glog["passing"] = {
+                                "comp": comp_n or 0,
+                                "att": att_n or 0,
+                                "yards": yds,
+                                "td": td,
+                                "int": itc,
+                                "long": lng,
+                            }
 
                         elif cname == "rushing":
                             att_n = parse_int(svals.get("rushingAttempts"), 0) or 0

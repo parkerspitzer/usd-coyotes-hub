@@ -11,6 +11,7 @@
 
 import {
   extractSeasonSlice,
+  formatInt,
   getGameLocation,
   getGameResult,
   getGameScores,
@@ -742,9 +743,9 @@ function buildHeadlineMetrics(sportKey, norm, raw, unit) {
         { id: 'pass-eff', label: 'Pass Eff.', value: passEff, formatted: passEff !== null ? passEff.toFixed(1) : '—', sublabel: 'NCAA Rating', highlight: true },
         { id: 'anya', label: 'ANY/A', value: anya, formatted: anya !== null ? anya.toFixed(2) : '—', sublabel: 'Adj. Net Yds/Att', highlight: false },
         { id: 'comp-pct', label: 'Comp %', value: compPct, formatted: compPct !== null ? `${compPct}%` : '—', sublabel: `${passComp}/${passAtt}`, highlight: false },
-        { id: 'pass-yds', label: 'Pass Yards', value: passYds, formatted: passYds.toLocaleString(), sublabel: `${num(norm?.passYdsPerGame, 0)} YPG`, highlight: false },
+        { id: 'pass-yds', label: 'Pass Yards', value: passYds, formatted: formatInt(passYds), sublabel: `${num(norm?.passYdsPerGame, 0)} YPG`, highlight: false },
         { id: 'td-int', label: 'TD / INT', value: passTd, formatted: `${passTd} / ${passInt}`, sublabel: `${ypa !== null ? `${ypa} YPA` : 'Passing'}`, highlight: false },
-        { id: 'rush-yds', label: 'Rush Yards', value: num(norm?.rushYds, 0), formatted: `${num(norm?.rushYds, 0)}`, sublabel: `${num(norm?.rushTd, 0)} Rush TD`, highlight: false },
+        { id: 'rush-yds', label: 'Rush Yards', value: num(norm?.rushYds, 0), formatted: formatInt(num(norm?.rushYds, 0)), sublabel: `${num(norm?.rushTd, 0)} Rush TD`, highlight: false },
       ];
     }
     if (unit === 'RB') {
@@ -756,10 +757,10 @@ function buildHeadlineMetrics(sportKey, norm, raw, unit) {
       const share = numOrNull(norm?.rushSharePct);
       const rec = num(norm?.receptions ?? raw?.receiving?.rec, 0);
       return [
-        { id: 'rush-yds', label: 'Rush Yards', value: rushYds, formatted: rushYds.toLocaleString(), sublabel: `${rushAtt} carries`, highlight: true },
+        { id: 'rush-yds', label: 'Rush Yards', value: rushYds, formatted: formatInt(rushYds), sublabel: `${rushAtt} carries`, highlight: true },
         { id: 'ypc', label: 'Yards / Carry', value: ypc, formatted: ypc !== null ? ypc.toFixed(2) : '—', sublabel: `${num(norm?.rushYdsPerGame, 0)} YPG`, highlight: false },
         { id: 'rush-td', label: 'Rush TDs', value: rushTd, formatted: String(rushTd), sublabel: `${num(norm?.totalTds, rushTd)} Total TDs`, highlight: false },
-        { id: 'scrimmage', label: 'Scrimmage Yds', value: scrim, formatted: scrim.toLocaleString(), sublabel: `${num(norm?.totalTouches, rushAtt + rec)} touches`, highlight: false },
+        { id: 'scrimmage', label: 'Scrimmage Yds', value: scrim, formatted: formatInt(scrim), sublabel: `${num(norm?.totalTouches, rushAtt + rec)} touches`, highlight: false },
         { id: 'rush-share', label: 'Rush Share', value: share, formatted: share !== null ? `${share}%` : '—', sublabel: 'of Team Carries', highlight: false },
         { id: 'rec', label: 'Receptions', value: rec, formatted: String(rec), sublabel: `${num(norm?.recYds, 0)} Rec Yds`, highlight: false },
       ];
@@ -772,7 +773,7 @@ function buildHeadlineMetrics(sportKey, norm, raw, unit) {
       const share = numOrNull(norm?.recYardSharePct ?? norm?.recSharePct);
       const lng = numOrNull(norm?.recLong ?? raw?.receiving?.long);
       return [
-        { id: 'rec-yds', label: 'Rec Yards', value: recYds, formatted: recYds.toLocaleString(), sublabel: `${num(norm?.recYdsPerGame, 0)} YPG`, highlight: true },
+        { id: 'rec-yds', label: 'Rec Yards', value: recYds, formatted: formatInt(recYds), sublabel: `${num(norm?.recYdsPerGame, 0)} YPG`, highlight: true },
         { id: 'receptions', label: 'Receptions', value: rec, formatted: String(rec), sublabel: 'Catches', highlight: false },
         { id: 'ypr', label: 'Yards / Rec', value: ypr, formatted: ypr !== null ? ypr.toFixed(1) : '—', sublabel: 'Explosiveness', highlight: false },
         { id: 'rec-td', label: 'Rec TDs', value: recTd, formatted: String(recTd), sublabel: 'Scoring', highlight: false },

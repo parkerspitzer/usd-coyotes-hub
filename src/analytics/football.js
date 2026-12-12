@@ -14,6 +14,7 @@ import {
   computeSplits,
   createInsight,
   extractSeasonSlice,
+  formatInt,
   formatTimeOfPossession,
   getGameLocation,
   getGameResult,
@@ -648,7 +649,7 @@ export function attachFootballEvaluations(players) {
         { key: 'tdProd', label: 'TD Production', score: tdProd, teamAvg: 50, rawDisplay: `${p.passTd} TD`, detail: `${p.passTd} pass TDs (${round(p.passTd / gp, 2)}/G, ${tdPct ?? '—'}% TD rate)` },
         { key: 'security', label: 'Ball Security', score: security, teamAvg: 50, rawDisplay: intPct !== null ? `${intPct}% INT` : `${p.passInt} INT`, detail: `${p.passInt} INT (${intPct ?? '—'}% INT rate, ${p.tdIntRatio ?? '—'} TD:INT)` },
         { key: 'rushing', label: 'Rush Threat', score: rushing, teamAvg: 50, rawDisplay: `${p.rushYds} yds · ${p.rushTd} TD`, detail: `${p.rushYds} rush yds (${p.rushYdsPerGame} YPG), ${p.rushTd} rush TDs` },
-        { key: 'volume', label: 'Command', score: volume, teamAvg: 50, rawDisplay: `${p.passYdsPerGame} YPG`, detail: `${p.passYds.toLocaleString()} pass yds across ${rawGp} GP (${attPg} att/G)` },
+        { key: 'volume', label: 'Command', score: volume, teamAvg: 50, rawDisplay: `${p.passYdsPerGame} YPG`, detail: `${formatInt(p.passYds)} pass yds across ${rawGp} GP (${attPg} att/G)` },
       ];
       weights = { accuracy: 0.20, downfield: 0.24, tdProd: 0.18, security: 0.18, rushing: 0.08, volume: 0.12 };
       lensScores = {
@@ -706,7 +707,7 @@ export function attachFootballEvaluations(players) {
         { key: 'workload', label: 'Workload', score: workload, teamAvg: 50, rawDisplay: p.rushSharePct !== null ? `${p.rushSharePct}% Share` : `${p.rushAtt} Att`, detail: `${p.rushAtt} carries (${round(p.rushAtt / gp, 1)}/G, ${p.rushSharePct ?? '—'}% of team carries)` },
         { key: 'finishing', label: 'TD Finishing', score: finishing, teamAvg: 50, rawDisplay: `${p.totalTds} TDs`, detail: `${p.rushTd} rush TD, ${p.recTd} rec TD (${tdPerG} TDs/G)` },
         { key: 'versatility', label: 'Versatility', score: versatility, teamAvg: 50, rawDisplay: `${p.receptions} rec · ${p.recYds} yds`, detail: `${p.receptions} catches for ${p.recYds} yds${p.returnYds > 0 ? ` + ${p.returnYds} ret yds` : ''}` },
-        { key: 'production', label: 'Total Output', score: production, teamAvg: 50, rawDisplay: `${scrimYpg} YPG`, detail: `${p.scrimmageYds.toLocaleString()} scrimmage yds (${p.yardsPerTouch ?? '—'} yds/touch)` },
+        { key: 'production', label: 'Total Output', score: production, teamAvg: 50, rawDisplay: `${scrimYpg} YPG`, detail: `${formatInt(p.scrimmageYds)} scrimmage yds (${p.yardsPerTouch ?? '—'} yds/touch)` },
       ];
       weights = { explosiveness: 0.26, workload: 0.22, finishing: 0.20, versatility: 0.14, production: 0.18 };
       lensScores = {

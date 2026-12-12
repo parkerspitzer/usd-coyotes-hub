@@ -79,6 +79,48 @@ export function round(value, decimals = 2) {
 }
 
 /**
+ * Format an integer with en-US thousands separators (locale-stable).
+ * Returns fallback when value is missing/non-finite.
+ */
+export function formatInt(value, fallback = '—') {
+  const n = numOrNull(value);
+  if (n === null) return fallback;
+  return Math.round(n).toLocaleString('en-US');
+}
+
+/**
+ * Format a decimal with a fixed number of places (locale-stable, no grouping).
+ */
+export function formatDec(value, decimals = 1, fallback = '—') {
+  const n = numOrNull(value);
+  if (n === null) return fallback;
+  return round(n, decimals).toFixed(decimals);
+}
+
+/**
+ * Build a self-describing primary-stat string for scout/watch consumers
+ * that may render the value without its companion label
+ * (e.g. Hub Overview "Watch: Name (value)").
+ *
+ * @param {number|null|undefined} value
+ * @param {string} unit - unit/label fragment such as "pass yds", "PPG", "goals"
+ * @param {{ decimals?: number, fallback?: string }} [opts]
+ */
+export function formatPrimaryStat(value, unit, opts = {}) {
+  const fallback = opts.fallback ?? '—';
+  const n = numOrNull(value);
+  if (n === null) return fallback;
+  const decimals = opts.decimals;
+  const formatted =
+    decimals === undefined || decimals === null
+      ? formatInt(n, fallback)
+      : formatDec(n, decimals, fallback);
+  if (formatted === fallback) return fallback;
+  const unitStr = String(unit || '').trim();
+  return unitStr ? `${formatted} ${unitStr}` : formatted;
+}
+
+/**
  * Compute percentage (0..100) safely. Returns null when denominator <= 0 or inputs missing.
  */
 export function pctNull(numerator, denominator, decimals = 1) {
