@@ -22,6 +22,18 @@
   min-height: 48px;
 }
 
+.sport-subnav__sport {
+  display: none;
+  margin: 0;
+  padding: 10px var(--space-4) 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
 .sport-subnav__tabs {
   display: flex;
   align-items: stretch;
@@ -57,6 +69,12 @@
 
 .sport-subnav__tab:hover {
   color: var(--ink-primary);
+}
+
+.sport-subnav__tab:focus-visible {
+  outline: 2px solid var(--coyote-red);
+  outline-offset: -4px;
+  border-radius: var(--radius-sm);
 }
 
 .sport-subnav__tab--active {
@@ -107,7 +125,7 @@
 }
 
 @media (max-width: 1180px) {
-  /* Navbar wraps onto 2 rows below 1180px; keep subnav in normal flow so it never clips under navbar */
+  /* Keep subnav in normal flow under narrower viewports */
   .sport-subnav {
     position: static;
   }
@@ -133,6 +151,12 @@
   }
 }
 
+@media (max-width: 900px) {
+  .sport-subnav__sport {
+    display: block;
+  }
+}
+
 @media (max-width: 640px) {
   .sport-subnav__tabs {
     padding: 0 var(--space-2);
@@ -142,7 +166,13 @@
   .sport-subnav__tab {
     padding: 0 10px;
     min-height: 44px;
+    min-width: 44px;
     font-size: 0.8rem;
+  }
+
+  .sport-subnav__tab--active {
+    background: var(--coyote-red-tint);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   }
 
   .sport-subnav__desc {
