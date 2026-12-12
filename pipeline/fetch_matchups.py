@@ -681,6 +681,11 @@ def _scout_football_opponent(
                         p["passing"]["yards"] += parse_int(svals.get("passingYards"), 0) or 0
                         p["passing"]["td"] += parse_int(svals.get("passingTouchdowns"), 0) or 0
                         p["passing"]["int"] += parse_int(svals.get("interceptions"), 0) or 0
+                        # Box-score payloads often omit longPassing; max() keeps season enrichments.
+                        p["passing"]["long"] = max(
+                            p["passing"].get("long", 0),
+                            parse_int(svals.get("longPassing"), 0) or 0,
+                        )
                         if not p["position"]:
                             p["position"] = "QB"
                             p["side"] = "OFF"
@@ -831,12 +836,66 @@ def _scout_football_opponent(
         reverse=True,
     )
     top_players = players[:35]
+    _enrich_football_passing_long(top_players, season, sources, use_cache=use_cache)
     _apply_school_headshots("football", opp_id, team_info.get("name", ""), season, top_players, sources, use_cache=use_cache)
 
     team_info["teamStats"] = team_stats
     team_info["oppAllowedStats"] = opp_allowed
     team_info["players"] = top_players
     return team_info, sources
+
+
+def _enrich_football_passing_long(
+    players: list[dict[str, Any]],
+    season: str | int,
+    sources: list[str],
+    *,
+    use_cache: bool = False,
+) -> None:
+    """Fill passing.long from ESPN season athlete stats when box scores omit longPassing."""
+    candidates = [
+        p
+        for p in players
+        if p.get("id")
+        and (p.get("passing") or {}).get("att", 0) >= 5
+        and (p.get("passing") or {}).get("long", 0) <= 0
+    ][:8]
+    if not candidates:
+        return
+
+    season_year = str(season).split("-")[0]
+
+    def _fetch_long(player: dict[str, Any]) -> tuple[str, int | None, str | None]:
+        pid = str(player["id"])
+        url = (
+            "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football"
+            f"/seasons/{season_year}/types/2/athletes/{pid}/statistics?lang=en&region=us"
+        )
+        try:
+            data = fetch_json(url, use_cache=use_cache, timeout=12)
+            if isinstance(data.get("$ref"), str) and "categories" not in (data.get("splits") or {}):
+                data = fetch_json(data["$ref"], use_cache=use_cache, timeout=12)
+            long_val = None
+            for cat in (data.get("splits") or {}).get("categories") or []:
+                if cat.get("name") != "passing":
+                    continue
+                for st in cat.get("stats") or []:
+                    if st.get("name") == "longPassing":
+                        long_val = parse_int(st.get("value") if st.get("value") is not None else st.get("displayValue"))
+                        break
+            return pid, long_val, url
+        except Exception:
+            return pid, None, url
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(_fetch_long, candidates))
+
+    by_id = {str(p["id"]): p for p in players}
+    for pid, long_val, url in results:
+        if url and url not in sources:
+            sources.append(url)
+        if long_val and long_val > 0 and pid in by_id:
+            by_id[pid]["passing"]["long"] = max(by_id[pid]["passing"].get("long", 0), long_val)
 
 
 def _scout_basketball_opponent(

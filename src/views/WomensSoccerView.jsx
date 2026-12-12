@@ -2,7 +2,14 @@ import React, { useMemo, useState } from 'react';
 import { Calendar, ChevronRight, MapPin } from 'lucide-react';
 import { analyzeWomensSoccer } from '../analytics/index.js';
 import BrandMark from '../components/BrandMark.jsx';
-import { ScatterPlot, TrendLineChart } from '../components/charts/index.js';
+import {
+  ScatterPlot,
+  TrendLineChart,
+  resultPolarityColor,
+  CHART_POSITIVE,
+  CHART_NEGATIVE,
+  CHART_NEUTRAL,
+} from '../components/charts/index.js';
 import InsightCard from '../components/InsightCard.jsx';
 import NextGameScout from '../components/NextGameScout.jsx';
 import PlayerAvatar from '../components/PlayerAvatar.jsx';
@@ -61,7 +68,7 @@ function fmtPct(v, decimals = 1) {
 }
 
 function fmtInt(v) {
-  return isFiniteNum(v) ? Math.round(v).toLocaleString() : '—';
+  return isFiniteNum(v) ? Math.round(v).toLocaleString('en-US') : '—';
 }
 
 function clamp(v, min, max) {
@@ -788,7 +795,13 @@ function FullPitchTacticalDiagram({ summary, attackAndControl, goalkeeping }) {
               width="108"
               height="30"
               rx="3"
-              fill={isFiniteNum(ckDiff) && ckDiff >= 0 ? '#AD0000' : '#374151'}
+              fill={
+                isFiniteNum(ckDiff) && ckDiff >= 0
+                  ? CHART_POSITIVE
+                  : isFiniteNum(ckDiff) && ckDiff < 0
+                    ? CHART_NEGATIVE
+                    : CHART_NEUTRAL
+              }
             />
             <text
               x="740"
@@ -972,7 +985,7 @@ export default function WomensSoccerView({
   const scatterData = useMemo(() => {
     return gameLog.map((g, idx) => {
       const code = normalizeResultCode(g.result);
-      const color = code === 'W' ? '#AD0000' : code === 'D' ? '#6E737B' : '#14161A';
+      const color = resultPolarityColor(code);
       return {
         id: g.id || `wsoc-sc-${idx}`,
         label: compactOpponentTag(g),
@@ -2172,13 +2185,13 @@ export default function WomensSoccerView({
               <div className="wsoc-scatter-legend">
                 <div className="wsoc-scatter-legend__dots">
                   <span className="wsoc-scatter-dot-item">
-                    <span className="wsoc-scatter-dot" style={{ background: '#AD0000' }} /> Win
+                    <span className="wsoc-scatter-dot" style={{ background: CHART_POSITIVE }} /> Win
                   </span>
                   <span className="wsoc-scatter-dot-item">
-                    <span className="wsoc-scatter-dot" style={{ background: '#6E737B' }} /> Draw
+                    <span className="wsoc-scatter-dot" style={{ background: CHART_NEUTRAL }} /> Draw
                   </span>
                   <span className="wsoc-scatter-dot-item">
-                    <span className="wsoc-scatter-dot" style={{ background: '#14161A' }} /> Loss
+                    <span className="wsoc-scatter-dot" style={{ background: CHART_NEGATIVE }} /> Loss
                   </span>
                 </div>
                 <span>Select any match point to inspect box score</span>

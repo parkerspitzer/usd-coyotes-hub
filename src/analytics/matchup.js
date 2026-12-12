@@ -18,6 +18,9 @@ import {
   clamp,
   computeRecord,
   extractSeasonSlice,
+  formatDec,
+  formatInt,
+  formatPrimaryStat,
   getGameLocation,
   getGameResult,
   getGameScores,
@@ -979,21 +982,23 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         impactScore = round(passYds / 14 + passTd * 4.5 - passInt * 3 + rushYds / 18 + rushTd * 5, 1);
         roleTag = rushYds >= 250 ? 'Dual-Threat QB' : 'Starting Quarterback';
         primaryStatLabel = 'Pass Yards';
-        primaryStatValue = passYds.toLocaleString();
+        primaryStatValue = formatPrimaryStat(passYds, 'pass yds');
         secondaryStats = [
           { label: 'TD / INT', value: `${passTd}/${passInt}` },
           { label: 'Comp %', value: compPct !== null ? `${compPct}%` : '—' },
           { label: 'Pass Eff', value: passEff !== null ? passEff.toFixed(1) : '—' },
         ];
-        if (rushYds >= 150) secondaryStats[2] = { label: 'Rush Yds', value: `${rushYds} (${rushTd} TD)` };
-        scoutingNote = `Leads the passing attack with ${round(passYds / gp, 1)} pass YPG and ${passTd} TDs${rushYds >= 150 ? ` plus ${rushYds} rushing yards` : ''}.`;
+        if (rushYds >= 150) {
+          secondaryStats[2] = { label: 'Rush Yds', value: `${formatInt(rushYds)} (${rushTd} TD)` };
+        }
+        scoutingNote = `Leads the passing attack with ${round(passYds / gp, 1)} pass YPG and ${passTd} TDs${rushYds >= 150 ? ` plus ${formatInt(rushYds)} rushing yards` : ''}.`;
       } else if (rushYds >= recYds && (rushAtt >= 20 || rushYds >= 200)) {
         bucket = 'RB';
         const ypc = rushAtt > 0 ? round(rushYds / rushAtt, 2) : null;
         impactScore = round((rushYds + recYds) / 11 + (rushTd + recTd) * 6 + rec * 0.6, 1);
         roleTag = (ypc ?? 0) >= 5.2 ? 'Primary Running Back' : 'Lead Rusher';
         primaryStatLabel = 'Rush Yards';
-        primaryStatValue = rushYds.toLocaleString();
+        primaryStatValue = formatPrimaryStat(rushYds, 'rush yds');
         secondaryStats = [
           { label: 'YPC', value: ypc !== null ? ypc.toFixed(2) : '—' },
           { label: 'Rush TD', value: String(rushTd) },
@@ -1006,7 +1011,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         impactScore = round(recYds / 10 + recTd * 6.5 + rec * 1.1, 1);
         roleTag = (ypr ?? 0) >= 15 ? 'Deep Receiver' : 'Primary Receiver';
         primaryStatLabel = 'Rec Yards';
-        primaryStatValue = recYds.toLocaleString();
+        primaryStatValue = formatPrimaryStat(recYds, 'rec yds');
         secondaryStats = [
           { label: 'Rec', value: String(rec) },
           { label: 'Rec TD', value: String(recTd) },
@@ -1019,7 +1024,12 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         impactScore = round(tackles * 1.1 + tfl * 3.0 + sacks * 5.0 + defInt * 8.0 + pbu * 2.5 + ff * 4.5, 1);
         roleTag = sacks >= 4 ? 'Pass Rusher' : defInt >= 2 ? 'Coverage Defender' : 'Lead Tackler';
         primaryStatLabel = sacks >= 4 ? 'Sacks' : defInt >= 3 ? 'INTs' : 'Tackles';
-        primaryStatValue = sacks >= 4 ? String(sacks) : defInt >= 3 ? String(defInt) : String(tackles);
+        primaryStatValue =
+          sacks >= 4
+            ? formatPrimaryStat(sacks, 'sacks', { decimals: Number.isInteger(sacks) ? 0 : 1 })
+            : defInt >= 3
+              ? formatPrimaryStat(defInt, 'INTs')
+              : formatPrimaryStat(tackles, 'tackles', { decimals: Number.isInteger(tackles) ? 0 : 1 });
         secondaryStats = [
           { label: 'TKL', value: String(tackles) },
           { label: 'TFL / SCK', value: `${tfl} / ${sacks}` },
@@ -1091,7 +1101,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         roleTag,
         impactScore,
         primaryStatLabel: 'PPG',
-        primaryStatValue: ppg.toFixed(1),
+        primaryStatValue: formatPrimaryStat(ppg, 'PPG', { decimals: 1 }),
         secondaryStats: [
           { label: 'RPG', value: rpg.toFixed(1) },
           { label: 'APG', value: apg.toFixed(1) },
@@ -1136,7 +1146,8 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
           roleTag: 'Starting Goalkeeper',
           impactScore,
           primaryStatLabel: 'Save %',
-          primaryStatValue: savePct !== null ? `${savePct}%` : `${saves} SV`,
+          primaryStatValue:
+            savePct !== null ? `${formatDec(savePct, 1)}% save` : formatPrimaryStat(saves, 'SV'),
           secondaryStats: [
             { label: 'GAA', value: gaa !== null ? gaa.toFixed(2) : '—' },
             { label: 'Saves', value: String(saves) },
@@ -1170,7 +1181,12 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
                   : 'Forward / Attacker';
         const impactScore = round(goals * 5.2 + assists * 3.8 + gwg * 3.0 + sog * 0.7 + shots * 0.25 + minutes * 0.01, 1);
         const primaryStatLabel = assists > goals && assists >= 3 ? 'Assists' : goals > 0 ? 'Goals' : 'Points';
-        const primaryStatValue = primaryStatLabel === 'Assists' ? String(assists) : primaryStatLabel === 'Goals' ? String(goals) : String(points);
+        const primaryStatValue =
+          primaryStatLabel === 'Assists'
+            ? formatPrimaryStat(assists, 'assists')
+            : primaryStatLabel === 'Goals'
+              ? formatPrimaryStat(goals, 'goals')
+              : formatPrimaryStat(points, 'pts');
 
         scored.push({
           id,
@@ -1219,7 +1235,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
       let bucket = 'PIN';
       let roleTag = 'Outside Hitter';
       let primaryStatLabel = 'Kills / Set';
-      let primaryStatValue = kps.toFixed(2);
+      let primaryStatValue = formatPrimaryStat(kps, 'kills/set', { decimals: 2 });
       let secondaryStats = [];
       let scoutingNote = '';
 
@@ -1227,7 +1243,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         bucket = 'S';
         roleTag = 'Primary Setter';
         primaryStatLabel = 'Ast / Set';
-        primaryStatValue = aps.toFixed(2);
+        primaryStatValue = formatPrimaryStat(aps, 'ast/set', { decimals: 2 });
         secondaryStats = [
           { label: 'Digs/S', value: dps.toFixed(2) },
           { label: 'Aces', value: String(aces) },
@@ -1238,7 +1254,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         bucket = 'LIB';
         roleTag = 'Libero';
         primaryStatLabel = 'Digs / Set';
-        primaryStatValue = dps.toFixed(2);
+        primaryStatValue = formatPrimaryStat(dps, 'digs/set', { decimals: 2 });
         secondaryStats = [
           { label: 'Digs', value: String(digs) },
           { label: 'Ast/S', value: aps.toFixed(2) },
@@ -1249,7 +1265,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         bucket = 'MB';
         roleTag = 'Middle Blocker';
         primaryStatLabel = 'Hit %';
-        primaryStatValue = fmtHitPct(hitPct);
+        primaryStatValue = hitPct !== null && hitPct !== undefined ? `${fmtHitPct(hitPct)} hit%` : '—';
         secondaryStats = [
           { label: 'Blk/S', value: bps.toFixed(2) },
           { label: 'K/S', value: kps.toFixed(2) },
@@ -1260,7 +1276,7 @@ function buildOpponentPlayersToWatch(sportKey, oppPlayersRaw, oppGamesCount) {
         bucket = 'PIN';
         roleTag = position.includes('OPP') || position.includes('RS') ? 'Right-Side Hitter' : 'Outside Hitter';
         primaryStatLabel = 'Kills / Set';
-        primaryStatValue = kps.toFixed(2);
+        primaryStatValue = formatPrimaryStat(kps, 'kills/set', { decimals: 2 });
         secondaryStats = [
           { label: 'Hit %', value: fmtHitPct(hitPct) },
           { label: 'Pts/S', value: pps.toFixed(2) },
@@ -1433,7 +1449,7 @@ function buildKeyBattles(sportKey, slice, sportAnalytics, oppWatchAll) {
           jersey: uMeta.jersey,
           position: u.position || 'QB',
           headshot: uMeta.headshot,
-          statLine: `${uPassYds.toLocaleString()} yds · ${uTd} TD / ${num(u.passInt, 0)} INT${u.passEff ? ` · ${u.passEff} Eff` : ''}`,
+          statLine: `${formatInt(uPassYds)} yds · ${uTd} TD / ${num(u.passInt, 0)} INT${u.passEff ? ` · ${u.passEff} Eff` : ''}`,
         },
         oppPlayer: {
           id: oppQb.id,
@@ -1441,11 +1457,11 @@ function buildKeyBattles(sportKey, slice, sportAnalytics, oppWatchAll) {
           jersey: oppQb.jersey,
           position: oppQb.position,
           headshot: oppQb.headshot,
-          statLine: `${oPassYds.toLocaleString()} yds · ${oTd} TD / ${num(oppQb._rawStats?.passInt, 0)} INT`,
+          statLine: `${formatInt(oPassYds)} yds · ${oTd} TD / ${num(oppQb._rawStats?.passInt, 0)} INT`,
         },
         edge,
         edgeLabel: edge === 'usd' ? 'USD Edge' : edge === 'opp' ? 'Opp Edge' : 'Even Matchup',
-        analysis: `${u.name} (${uTd} pass TD, ${u.compPct ?? '—'}% cmp) faces ${oppQb.name} (${oPassYds.toLocaleString()} yds, ${oTd} TD) in the key passing comparison.`,
+        analysis: `${u.name} (${uTd} pass TD, ${u.compPct ?? '—'}% cmp) faces ${oppQb.name} (${formatInt(oPassYds)} yds, ${oTd} TD) in the key passing comparison.`,
       });
     }
 
@@ -1467,7 +1483,7 @@ function buildKeyBattles(sportKey, slice, sportAnalytics, oppWatchAll) {
           jersey: uMeta.jersey,
           position: u.position || 'RB',
           headshot: uMeta.headshot,
-          statLine: `${uYds.toLocaleString()} rush yds · ${u.ypc ?? '—'} YPC · ${num(u.rushTd, 0)} TD`,
+          statLine: `${formatInt(uYds)} rush yds · ${u.ypc ?? '—'} YPC · ${num(u.rushTd, 0)} TD`,
         },
         oppPlayer: {
           id: o.id,
@@ -1476,14 +1492,14 @@ function buildKeyBattles(sportKey, slice, sportAnalytics, oppWatchAll) {
           position: o.position,
           headshot: o.headshot,
           statLine: isRbDuel
-            ? `${oYds.toLocaleString()} rush yds · ${num(o._rawStats?.rushTd, 0)} TD`
+            ? `${formatInt(oYds)} rush yds · ${num(o._rawStats?.rushTd, 0)} TD`
             : `${num(o._rawStats?.tackles, 0)} TKL · ${num(o._rawStats?.tfl, 0)} TFL · ${num(o._rawStats?.sacks, 0)} SCK`,
         },
         edge,
         edgeLabel: edge === 'usd' ? 'USD Edge' : edge === 'opp' ? 'Opp Edge' : 'Even Matchup',
         analysis: isRbDuel
-          ? `Both teams lean on their lead rushers: ${u.name} (${u.ypc ?? '—'} YPC) vs. ${o.name} (${oYds.toLocaleString()} yds).`
-          : `${u.name} (${uYds.toLocaleString()} yds) tests an opposing front led by ${o.name} (${num(o._rawStats?.tfl, 0)} TFL).`,
+          ? `Both teams lean on their lead rushers: ${u.name} (${u.ypc ?? '—'} YPC) vs. ${o.name} (${formatInt(oYds)} yds).`
+          : `${u.name} (${formatInt(uYds)} yds) tests an opposing front led by ${o.name} (${num(o._rawStats?.tfl, 0)} TFL).`,
       });
     }
 
@@ -1968,7 +1984,7 @@ function buildWhatToExpect(sportKey, { game, usd, opponent, projection, taleOfTh
   const topThreat = oppPlayersToWatch[0] || null;
   if (topThreat) {
     const secStr = topThreat.secondaryStats.map((s) => `${s.value} ${s.label}`).join(' · ');
-    const summary = `${oppShort}'s attack centers on ${topThreat.name} (${topThreat.position}, ${topThreat.primaryStatValue} ${topThreat.primaryStatLabel}). ${topThreat.scoutingNote}`;
+    const summary = `${oppShort}'s attack centers on ${topThreat.name} (${topThreat.position}, ${topThreat.primaryStatValue}). ${topThreat.scoutingNote}`;
     cards.push({
       id: 'expect-containment',
       category: 'Player to Watch',

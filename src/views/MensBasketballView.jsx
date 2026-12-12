@@ -12,7 +12,14 @@ import {
 } from 'lucide-react';
 import { analyzeMensBasketball } from '../analytics/index.js';
 import BrandMark from '../components/BrandMark.jsx';
-import { DivergingBarChart, ScatterPlot, TrendLineChart } from '../components/charts/index.js';
+import {
+  DivergingBarChart,
+  ScatterPlot,
+  TrendLineChart,
+  scoreTierColor,
+  CHART_POSITIVE,
+  CHART_NEGATIVE,
+} from '../components/charts/index.js';
 import InsightCard from '../components/InsightCard.jsx';
 import NextGameScout from '../components/NextGameScout.jsx';
 import PlayerAvatar from '../components/PlayerAvatar.jsx';
@@ -97,11 +104,7 @@ function tierBadgeClass(tier) {
 }
 
 function scoreBarColor(score) {
-  if (!isNum(score)) return '#B4B4B4';
-  const n = Number(score);
-  if (n >= 72) return '#AD0000';
-  if (n >= 58) return '#14161A';
-  return '#6E737B';
+  return scoreTierColor(score, { high: 72, mid: 58 });
 }
 
 function normalizeQuadrantDisplay(quadrant) {
@@ -1923,7 +1926,18 @@ export default function MensBasketballView({
               </span>
               <span className="mbb-ribbon__tag mbb-ribbon__tag--featured">NET MARGIN</span>
             </div>
-            <div className="mbb-ribbon__value mbb-ribbon__value--featured">
+            <div
+              className="mbb-ribbon__value mbb-ribbon__value--featured"
+              style={{
+                color: isNum(eff.netRtg)
+                  ? Number(eff.netRtg) > 0
+                    ? CHART_POSITIVE
+                    : Number(eff.netRtg) < 0
+                      ? CHART_NEGATIVE
+                      : undefined
+                  : undefined,
+              }}
+            >
               {fmtSigned(eff.netRtg, 1)}
             </div>
             <div className="mbb-ribbon__sub">
@@ -2066,8 +2080,8 @@ export default function MensBasketballView({
                   data={fourFactorRows}
                   leftLabel="Opp Edge"
                   rightLabel="Coyotes Edge"
-                  positiveColor="#AD0000"
-                  negativeColor="#525866"
+                  positiveColor={CHART_POSITIVE}
+                  negativeColor={CHART_NEGATIVE}
                   valueFormat={(v) => fmtSigned(v, 1, '%')}
                   emptyMessage={`No completed ${activeSplitLabel.toLowerCase()} games to compute Four Factors.`}
                 />

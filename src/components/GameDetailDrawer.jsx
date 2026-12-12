@@ -36,7 +36,7 @@ function fmtHit(v) {
 function fmtInt(v) {
   const n = toFiniteNumber(v);
   if (n === null) return '—';
-  return Math.round(n).toLocaleString();
+  return Math.round(n).toLocaleString('en-US');
 }
 
 function fmtDec(v, d = 1) {
@@ -1353,7 +1353,7 @@ export default function GameDetailDrawer({
             )}
             {game.attendance ? (
               <span className="gdd-meta-item">
-                <Users size={12} /> {Number(game.attendance).toLocaleString()}
+                <Users size={12} /> {Number(game.attendance).toLocaleString('en-US')}
               </span>
             ) : null}
           </div>
@@ -1667,7 +1667,7 @@ export default function GameDetailDrawer({
                             <span
                               style={{
                                 fontWeight: usdEdge ? 700 : 500,
-                                color: usdEdge ? 'var(--coyote-red)' : 'var(--ink-primary)',
+                                color: usdEdge ? 'var(--chart-positive)' : 'var(--ink-primary)',
                               }}
                             >
                               {row.uText ?? (row.fmt ? row.fmt(row.uVal) : row.uVal ?? '—')}

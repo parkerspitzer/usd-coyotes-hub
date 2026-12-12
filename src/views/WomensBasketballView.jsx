@@ -13,7 +13,16 @@ import {
 } from 'lucide-react';
 import { analyzeWomensBasketball } from '../analytics/index.js';
 import BrandMark from '../components/BrandMark.jsx';
-import { HeatmapGrid, RadarChart, ScatterPlot, TrendLineChart } from '../components/charts/index.js';
+import {
+  HeatmapGrid,
+  RadarChart,
+  ScatterPlot,
+  TrendLineChart,
+  scoreTierColor,
+  CHART_POSITIVE,
+  CHART_NEGATIVE,
+  CHART_NEUTRAL,
+} from '../components/charts/index.js';
 import InsightCard from '../components/InsightCard.jsx';
 import NextGameScout from '../components/NextGameScout.jsx';
 import PlayerAvatar from '../components/PlayerAvatar.jsx';
@@ -245,11 +254,7 @@ function wbbTierClass(tier) {
 }
 
 function wbbBarColor(score) {
-  if (!isFiniteNum(score)) return '#B4B4B4';
-  const n = Number(score);
-  if (n >= 70) return '#AD0000';
-  if (n >= 56) return '#14161A';
-  return '#6E737B';
+  return scoreTierColor(score, { high: 70, mid: 56 });
 }
 
 /**
@@ -282,8 +287,8 @@ function DisruptionGauge({ value }) {
   const strokeColor = !valid
     ? '#CFD4DC'
     : score >= 50
-      ? '#AD0000'
-      : '#6E737B';
+      ? CHART_POSITIVE
+      : CHART_NEUTRAL;
 
   const tierLabel = !valid
     ? 'No Sample'
@@ -363,7 +368,7 @@ function DisruptionGauge({ value }) {
             fontFamily: 'var(--font-mono)',
             fontSize: '8.5px',
             fontWeight: 700,
-            fill: score >= 50 ? '#AD0000' : '#646A74',
+            fill: score >= 50 ? CHART_POSITIVE : CHART_NEUTRAL,
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
           }}
@@ -1177,7 +1182,7 @@ export default function WomensBasketballView({
             <span
               style={{
                 fontWeight: isFiniteNum(v) && Number(v) >= 16 ? 700 : 500,
-                color: isFiniteNum(v) && Number(v) >= 16 ? 'var(--coyote-red)' : 'inherit',
+                color: isFiniteNum(v) && Number(v) >= 16 ? 'var(--chart-positive)' : 'inherit',
               }}
             >
               {fmtNum(v, 1)}
@@ -1195,9 +1200,9 @@ export default function WomensBasketballView({
               style={{
                 color:
                   isFiniteNum(v) && Number(v) >= 55
-                    ? 'var(--tone-positive)'
+                    ? 'var(--chart-positive)'
                     : isFiniteNum(v) && Number(v) < 44
-                      ? 'var(--tone-negative)'
+                      ? 'var(--chart-negative)'
                       : 'inherit',
                 fontWeight: isFiniteNum(v) && Number(v) >= 55 ? 700 : 500,
               }}
@@ -1262,7 +1267,7 @@ export default function WomensBasketballView({
             <span
               style={{
                 fontWeight: isFiniteNum(v) && Number(v) >= 18 ? 700 : 500,
-                color: isFiniteNum(v) && Number(v) >= 18 ? 'var(--coyote-red)' : 'inherit',
+                color: isFiniteNum(v) && Number(v) >= 18 ? 'var(--chart-positive)' : 'inherit',
               }}
             >
               {fmtPct(v, 1)}
@@ -1293,7 +1298,7 @@ export default function WomensBasketballView({
             <span
               style={{
                 fontWeight: isFiniteNum(v) && Number(v) >= 1.3 ? 700 : 500,
-                color: isFiniteNum(v) && Number(v) >= 1.3 ? 'var(--tone-positive)' : 'inherit',
+                color: isFiniteNum(v) && Number(v) >= 1.3 ? 'var(--chart-positive)' : 'inherit',
               }}
             >
               {fmtNum(v, 2)}
@@ -1334,7 +1339,7 @@ export default function WomensBasketballView({
           render: (v) => (
             <strong
               style={{
-                color: isFiniteNum(v) && Number(v) >= 2.5 ? 'var(--coyote-red)' : 'inherit',
+                color: isFiniteNum(v) && Number(v) >= 2.5 ? 'var(--chart-positive)' : 'inherit',
               }}
             >
               {fmtNum(v, 1)}
@@ -1348,7 +1353,7 @@ export default function WomensBasketballView({
           align: 'right',
           tooltip: 'Offensive Rebounds per 40 minutes',
           render: (v) => (
-            <span style={{ color: isFiniteNum(v) && Number(v) >= 2.5 ? '#AD0000' : 'inherit', fontWeight: isFiniteNum(v) && Number(v) >= 2.5 ? 700 : 500 }}>
+            <span style={{ color: isFiniteNum(v) && Number(v) >= 2.5 ? 'var(--chart-positive)' : 'inherit', fontWeight: isFiniteNum(v) && Number(v) >= 2.5 ? 700 : 500 }}>
               {fmtNum(v, 1)}
             </span>
           ),
@@ -1370,7 +1375,7 @@ export default function WomensBasketballView({
             <span
               style={{
                 fontWeight: isFiniteNum(v) && Number(v) >= 13 ? 700 : 500,
-                color: isFiniteNum(v) && Number(v) >= 13 ? 'var(--tone-positive)' : 'inherit',
+                color: isFiniteNum(v) && Number(v) >= 13 ? 'var(--chart-positive)' : 'inherit',
               }}
             >
               {fmtPct(v, 1)}
@@ -1522,9 +1527,9 @@ export default function WomensBasketballView({
             style={{
               color:
                 isFiniteNum(v) && Number(v) >= 55
-                  ? 'var(--tone-positive)'
+                  ? 'var(--chart-positive)'
                   : isFiniteNum(v) && Number(v) < 44
-                    ? 'var(--tone-negative)'
+                    ? 'var(--chart-negative)'
                     : 'inherit',
               fontWeight: isFiniteNum(v) && Number(v) >= 55 ? 700 : 500,
             }}
@@ -1642,7 +1647,12 @@ export default function WomensBasketballView({
         render: (v) => {
           if (!isFiniteNum(v)) return '—';
           const n = Number(v);
-          const color = n >= 60 ? 'var(--coyote-red)' : n < 42 ? 'var(--pewter-mid)' : 'var(--ink-primary)';
+          const color =
+            n >= 60
+              ? 'var(--chart-positive)'
+              : n < 42
+                ? 'var(--chart-negative-soft, #d44552)'
+                : 'var(--ink-primary)';
           return <strong style={{ color }}>{n.toFixed(1)}</strong>;
         },
       },
@@ -1658,7 +1668,7 @@ export default function WomensBasketballView({
             <span
               style={{
                 fontWeight: 700,
-                color: n > 0 ? 'var(--tone-positive)' : n < 0 ? 'var(--tone-negative)' : 'inherit',
+                color: n > 0 ? 'var(--chart-positive)' : n < 0 ? 'var(--chart-negative)' : 'inherit',
               }}
             >
               {fmtSigned(n, 1)}
@@ -2055,10 +2065,12 @@ export default function WomensBasketballView({
                 const barLeft = isFiniteNum(margin) && margin < 0 ? `${50 - halfPct}%` : '50%';
                 const barColor =
                   isStrongest
-                    ? '#AD0000'
-                    : isFiniteNum(margin) && margin >= 0
-                      ? '#C8102E'
-                      : '#6E737B';
+                    ? CHART_POSITIVE
+                    : isFiniteNum(margin) && margin > 0
+                      ? CHART_POSITIVE
+                      : isFiniteNum(margin) && margin < 0
+                        ? CHART_NEGATIVE
+                        : CHART_NEUTRAL;
 
                 return (
                   <div
@@ -2177,7 +2189,17 @@ export default function WomensBasketballView({
                       pill.label
                     )}
                   </span>
-                  <span className="wbb-sit-pill__pct">
+                  <span
+                    className="wbb-sit-pill__pct"
+                    style={{
+                      color:
+                        pill.games > 0 && pctVal >= 50
+                          ? 'var(--chart-positive)'
+                          : pill.games > 0
+                            ? 'var(--chart-negative)'
+                            : undefined,
+                    }}
+                  >
                     {pill.games > 0 ? fmtPct(pill.winPct, 1) : '—'}
                   </span>
                 </div>
@@ -2188,7 +2210,10 @@ export default function WomensBasketballView({
                 <div className="wbb-sit-track">
                   <div
                     className="wbb-sit-fill"
-                    style={{ width: `${pill.games > 0 ? pctVal : 0}%` }}
+                    style={{
+                      width: `${pill.games > 0 ? pctVal : 0}%`,
+                      background: 'var(--chart-positive)',
+                    }}
                   />
                 </div>
               </div>
@@ -2372,9 +2397,9 @@ export default function WomensBasketballView({
                         color:
                           isFiniteNum(defensiveDisruption?.turnoverMarginPerGame) &&
                           defensiveDisruption.turnoverMarginPerGame >= 0
-                            ? 'var(--tone-positive)'
+                            ? 'var(--chart-positive)'
                             : isFiniteNum(defensiveDisruption?.turnoverMarginPerGame)
-                              ? 'var(--tone-negative)'
+                              ? 'var(--chart-negative)'
                               : 'inherit',
                       }}
                     >
@@ -2405,7 +2430,7 @@ export default function WomensBasketballView({
                       <div className="wbb-mini-stat__label">
                         <StatTerm term="stocks" sport="wbb">Stocks / Game</StatTerm>
                       </div>
-                      <div className="wbb-mini-stat__val" style={{ color: 'var(--coyote-red)' }}>
+                      <div className="wbb-mini-stat__val" style={{ color: 'var(--chart-positive)' }}>
                         {fmtNum(defensiveDisruption?.stocksPerGame)}
                       </div>
                       <div className="wbb-mini-stat__sub">
@@ -2492,14 +2517,14 @@ export default function WomensBasketballView({
                           paintDiff === null
                             ? 'var(--bg-recessed)'
                             : paintDiff >= 0
-                              ? 'var(--tone-positive-bg)'
-                              : 'var(--tone-negative-bg)',
+                              ? 'var(--chart-positive-bg)'
+                              : 'var(--chart-negative-bg)',
                         color:
                           paintDiff === null
                             ? 'var(--ink-muted)'
                             : paintDiff >= 0
-                              ? 'var(--tone-positive)'
-                              : 'var(--tone-negative)',
+                              ? 'var(--chart-positive)'
+                              : 'var(--chart-negative)',
                       }}
                     >
                       {paintDiff !== null ? `${fmtSigned(paintDiff)} PAINT` : 'PAINT —'}

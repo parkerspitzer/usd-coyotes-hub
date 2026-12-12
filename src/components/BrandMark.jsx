@@ -56,6 +56,7 @@ export function BrandMark({
   const numericHeight =
     typeof resolvedHeight === 'number' ? resolvedHeight : parseFloat(resolvedHeight) || asset.defaultHeight;
   const isWatermark = asset.kind === 'watermark';
+  const isMonogram = asset.kind === 'monogram';
 
   const fontSize =
     asset.kind === 'wordmark'
@@ -67,6 +68,15 @@ export function BrandMark({
           : Math.max(11, Math.round(numericHeight * 0.42));
 
   const accessibleLabel = decorative ? undefined : alt ?? asset.label;
+  const resolvedWidth = width
+    ? typeof width === 'number'
+      ? `${width}px`
+      : width
+    : isWatermark
+      ? typeof resolvedHeight === 'number'
+        ? `${resolvedHeight}px`
+        : resolvedHeight
+      : 'auto';
 
   return (
     <span
@@ -76,16 +86,12 @@ export function BrandMark({
       className={`brand-mark brand-mark--${variant} brand-mark--${asset.kind} ${className}`.trim()}
       style={{
         height: typeof resolvedHeight === 'number' ? `${resolvedHeight}px` : resolvedHeight,
-        width: width
-          ? typeof width === 'number'
-            ? `${width}px`
-            : width
-          : isWatermark
-            ? typeof resolvedHeight === 'number'
-              ? `${resolvedHeight}px`
-              : resolvedHeight
-            : 'auto',
-        minWidth: asset.kind === 'monogram' ? (typeof resolvedHeight === 'number' ? `${resolvedHeight}px` : resolvedHeight) : undefined,
+        width: resolvedWidth,
+        minWidth: isMonogram
+          ? typeof resolvedHeight === 'number'
+            ? `${resolvedHeight}px`
+            : resolvedHeight
+          : undefined,
         fontSize: `${fontSize}px`,
         ...style,
       }}

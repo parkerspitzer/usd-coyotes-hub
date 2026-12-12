@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+import { CHART_BRAND } from './chartColors.js';
 
 function toFiniteNumber(v) {
   if (v === null || v === undefined || v === '' || typeof v === 'boolean') return null;
@@ -8,13 +9,14 @@ function toFiniteNumber(v) {
 
 /**
  * Compact inline SVG Sparkline for KPI cards, program cards, and table rows.
+ * Default stroke uses brand series red (identity), not W/L polarity.
  */
 export default function Sparkline({
   data = [],
   valueKey,
   width = 116,
   height = 30,
-  color = '#AD0000',
+  color = CHART_BRAND,
   referenceValue,
   showEndDot = true,
   area = true,
