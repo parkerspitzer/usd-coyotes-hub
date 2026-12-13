@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-12T21:26:01Z",
+  "lastUpdated": "2026-12-13T02:41:40Z",
   "sources": [
     "https://goyotes.com/sports/womens-volleyball/stats/2026",
     "https://goyotes.com/sports/womens-volleyball/roster/2026",
@@ -24290,9 +24290,9 @@
           ],
           "oppPlayerStats": [
             {
-              "id": "wvb-opp-s-dakota-state-5-rylee-martin",
-              "playerId": "wvb-opp-s-dakota-state-5-rylee-martin",
-              "name": "Rylee Martin",
+              "id": "wvb-opp-s-dakota-state-5-audrey-nelson",
+              "playerId": "wvb-opp-s-dakota-state-5-audrey-nelson",
+              "name": "Audrey Nelson",
               "jersey": "5",
               "position": "",
               "headshot": null,
@@ -24322,9 +24322,9 @@
               "points": 2.0
             },
             {
-              "id": "wvb-opp-s-dakota-state-10-sylvie-zgonc",
-              "playerId": "wvb-opp-s-dakota-state-10-sylvie-zgonc",
-              "name": "Sylvie Zgonc",
+              "id": "wvb-opp-s-dakota-state-10-amelia-dugger",
+              "playerId": "wvb-opp-s-dakota-state-10-amelia-dugger",
+              "name": "Amelia Dugger",
               "jersey": "10",
               "position": "",
               "headshot": null,
@@ -24386,9 +24386,9 @@
               "points": 0.0
             },
             {
-              "id": "wvb-opp-s-dakota-state-9-taylor-byl",
-              "playerId": "wvb-opp-s-dakota-state-9-taylor-byl",
-              "name": "Taylor Byl",
+              "id": "wvb-opp-s-dakota-state-9-gabi-zachariasen",
+              "playerId": "wvb-opp-s-dakota-state-9-gabi-zachariasen",
+              "name": "Gabi Zachariasen",
               "jersey": "9",
               "position": "",
               "headshot": null,
@@ -24418,9 +24418,9 @@
               "points": 10.0
             },
             {
-              "id": "wvb-opp-s-dakota-state-16-claire-logeais",
-              "playerId": "wvb-opp-s-dakota-state-16-claire-logeais",
-              "name": "Claire Logeais",
+              "id": "wvb-opp-s-dakota-state-16-samantha-untiedt",
+              "playerId": "wvb-opp-s-dakota-state-16-samantha-untiedt",
+              "name": "Samantha Untiedt",
               "jersey": "16",
               "position": "",
               "headshot": null,
@@ -24450,9 +24450,9 @@
               "points": 3.5
             },
             {
-              "id": "wvb-opp-s-dakota-state-4-hannah-klein",
-              "playerId": "wvb-opp-s-dakota-state-4-hannah-klein",
-              "name": "Hannah Klein",
+              "id": "wvb-opp-s-dakota-state-4-lauren-medeck",
+              "playerId": "wvb-opp-s-dakota-state-4-lauren-medeck",
+              "name": "Lauren Medeck",
               "jersey": "4",
               "position": "",
               "headshot": null,
@@ -24546,9 +24546,9 @@
               "points": 0.0
             },
             {
-              "id": "wvb-opp-s-dakota-state-2-kennedey-whitford",
-              "playerId": "wvb-opp-s-dakota-state-2-kennedey-whitford",
-              "name": "Kennedey Whitford",
+              "id": "wvb-opp-s-dakota-state-2-avery-van-hook",
+              "playerId": "wvb-opp-s-dakota-state-2-avery-van-hook",
+              "name": "Avery Van Hook",
               "jersey": "2",
               "position": "",
               "headshot": null,
@@ -24578,9 +24578,9 @@
               "points": 0.0
             },
             {
-              "id": "wvb-opp-s-dakota-state-13-marisa-michaelis",
-              "playerId": "wvb-opp-s-dakota-state-13-marisa-michaelis",
-              "name": "Marisa Michaelis",
+              "id": "wvb-opp-s-dakota-state-13-cora-hokenstad",
+              "playerId": "wvb-opp-s-dakota-state-13-cora-hokenstad",
+              "name": "Cora Hokenstad",
               "jersey": "13",
               "position": "",
               "headshot": null,
@@ -24610,9 +24610,9 @@
               "points": 5.0
             },
             {
-              "id": "wvb-opp-s-dakota-state-11-mallory-hartwig",
-              "playerId": "wvb-opp-s-dakota-state-11-mallory-hartwig",
-              "name": "Mallory Hartwig",
+              "id": "wvb-opp-s-dakota-state-11-sierra-pokharel",
+              "playerId": "wvb-opp-s-dakota-state-11-sierra-pokharel",
+              "name": "Sierra Pokharel",
               "jersey": "11",
               "position": "",
               "headshot": null,
@@ -24737,15 +24737,15 @@
               },
               "opp": {
                 "kills": {
-                  "id": "wvb-opp-s-dakota-state-10-sylvie-zgonc",
-                  "name": "Sylvie Zgonc",
+                  "id": "wvb-opp-s-dakota-state-10-amelia-dugger",
+                  "name": "Amelia Dugger",
                   "headshot": null,
                   "value": 26,
                   "display": "26 K (0.270)"
                 },
                 "assists": {
-                  "id": "wvb-opp-s-dakota-state-5-rylee-martin",
-                  "name": "Rylee Martin",
+                  "id": "wvb-opp-s-dakota-state-5-audrey-nelson",
+                  "name": "Audrey Nelson",
                   "headshot": null,
                   "value": 23,
                   "display": "23 A"
@@ -24758,15 +24758,15 @@
                   "display": "27 DIG"
                 },
                 "blocks": {
-                  "id": "wvb-opp-s-dakota-state-9-taylor-byl",
-                  "name": "Taylor Byl",
+                  "id": "wvb-opp-s-dakota-state-9-gabi-zachariasen",
+                  "name": "Gabi Zachariasen",
                   "headshot": null,
                   "value": 7.0,
                   "display": "7.0 BLK"
                 },
                 "aces": {
-                  "id": "wvb-opp-s-dakota-state-4-hannah-klein",
-                  "name": "Hannah Klein",
+                  "id": "wvb-opp-s-dakota-state-4-lauren-medeck",
+                  "name": "Lauren Medeck",
                   "headshot": null,
                   "value": 1,
                   "display": "1 SA"

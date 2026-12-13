@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-12T21:25:26Z",
+  "lastUpdated": "2026-12-13T02:41:06Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026",
     "https://goyotes.com/sports/football/stats/2026",
@@ -44455,7 +44455,7 @@
           "odds": {
             "details": "TAR -7",
             "spread": -7.0,
-            "overUnder": 61.5
+            "overUnder": 62.5
           },
           "espnPredictor": null
         },
@@ -76723,7 +76723,7 @@
       "odds": {
         "details": "TAR -7",
         "spread": -7.0,
-        "overUnder": 61.5
+        "overUnder": 62.5
       },
       "espnPredictor": null
     },
