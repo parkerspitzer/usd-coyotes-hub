@@ -20,6 +20,7 @@ from pipeline.common import (
     ESPN_TEAM_ID,
     clean_sidearm_player_name,
     decode_nuxt_value,
+    fetch_espn_team_schedule,
     fetch_json,
     fetch_text,
     format_ct_time,
@@ -384,12 +385,21 @@ def _fetch_espn_opponent_base(
     except Exception:
         pass
 
-    # 2. Schedule endpoint for exact W/L, conf W/L, home/away, streak, recentForm, completed IDs
-    surl = f"https://site.api.espn.com/apis/site/v2/sports/{espn_path}/teams/{opp_id}/schedule?season={espn_season}"
+    # 2. Schedule endpoint for exact W/L, conf W/L, home/away, streak, recentForm, completed IDs.
+    # Merge regular season and postseason. The untyped ESPN schedule drops completed
+    # games once the current phase is the postseason, which zeroed opponent records.
     recent_all: list[dict[str, Any]] = []
     try:
-        sdata = fetch_json(surl, use_cache=use_cache, timeout=15)
-        sources.append(surl)
+        sdata, sched_sources = fetch_espn_team_schedule(
+            espn_path,
+            opp_id,
+            espn_season,
+            use_cache=use_cache,
+            timeout=15,
+        )
+        for surl in sched_sources:
+            if surl not in sources:
+                sources.append(surl)
         wins = losses = cw = cl = hw = hl = aw = al = 0
         results_seq: list[str] = []
 

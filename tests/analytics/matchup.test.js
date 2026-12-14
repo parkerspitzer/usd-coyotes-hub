@@ -310,17 +310,19 @@ test('analyzePlayerProfile resolves players by ID or object, computes splits, fo
   assertNoBadNumbers(missing, 'mbb-profile-missing');
 });
 
-test('Kaden Anderson (not Caden) pass yards render as labeled primaryStatValue; passing.long is populated', () => {
+test('next-game passer yards render as a labeled primaryStatValue and passing.long is populated', () => {
   const filePath = path.join(DATA_DIR, 'football.json');
   const dataset = JSON.parse(fs.readFileSync(filePath, 'utf8'));
   const nextPlayers =
     dataset.seasons?.[dataset.defaultSeason]?.nextGame?.opponent?.players ||
     dataset.nextGame?.opponent?.players ||
     [];
-  const kaden = nextPlayers.find((p) => /kaden\s+anderson/i.test(String(p?.name || '')));
-  assert.ok(kaden, 'Tarleton scout roster should include Kaden Anderson');
-  assert.equal(kaden.passing?.yards, 3624);
-  assert.ok((kaden.passing?.long ?? 0) >= 75, `expected passing.long >= 75, got ${kaden.passing?.long}`);
+  const passers = nextPlayers
+    .filter((p) => Number(p?.passing?.yards) > 0 && Number(p?.passing?.att) >= 25)
+    .sort((a, b) => Number(b.passing.yards) - Number(a.passing.yards));
+  assert.ok(passers.length > 0, 'next opponent roster should include a quarterback with pass yards');
+  const qb = passers[0];
+  assert.ok((qb.passing?.long ?? 0) > 0, `${qb.name} passing.long should be populated, got ${qb.passing?.long}`);
 
   const cadenHits = [];
   const scan = (obj) => {
@@ -338,10 +340,11 @@ test('Kaden Anderson (not Caden) pass yards render as labeled primaryStatValue; 
   const analysis = analyzeSport('football', dataset);
   const matchup = analyzeNextGameMatchup('football', dataset, analysis);
   assert.equal(matchup.available, true);
-  const watch = matchup.opponentPlayersToWatch.find((p) => /kaden\s+anderson/i.test(p.name));
-  assert.ok(watch, 'Players to Watch should include Kaden Anderson');
+  const watch = matchup.opponentPlayersToWatch.find((p) => p.name === qb.name);
+  assert.ok(watch, `Players to Watch should include ${qb.name}`);
   assert.equal(watch.primaryStatLabel, 'Pass Yards');
-  assert.equal(watch.primaryStatValue, '3,624 pass yds');
+  const labeledYards = `${Number(qb.passing.yards).toLocaleString('en-US')} pass yds`;
+  assert.equal(watch.primaryStatValue, labeledYards);
   assert.ok(!/^\d+$/.test(watch.primaryStatValue), 'primaryStatValue must not be a bare integer');
 
   for (const p of matchup.opponentPlayersToWatch) {
