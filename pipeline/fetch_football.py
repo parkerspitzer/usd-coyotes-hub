@@ -9,6 +9,7 @@ Combines:
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import json
 import re
 from typing import Any
 
@@ -19,6 +20,7 @@ from pipeline.common import (
     clean_sidearm_player_name,
     compute_record,
     date_diff_days,
+    fetch_espn_team_schedule,
     fetch_json,
     fetch_text,
     format_mmss,
@@ -705,9 +707,17 @@ def fetch_season(
     warnings: list[str] = []
     sources: list[str] = []
 
-    sched_url = f"https://site.api.espn.com/apis/site/v2/sports/{ESPN_PATH}/teams/{ESPN_TEAM_ID}/schedule?season={season}"
-    sources.append(sched_url)
-    sched = fetch_json(sched_url, use_cache=use_cache)
+    # ESPN's untyped schedule follows the current phase. In the postseason that
+    # response is only the next playoff game, which wipes regular-season stats.
+    sched, sched_sources = fetch_espn_team_schedule(
+        ESPN_PATH,
+        ESPN_TEAM_ID,
+        season,
+        use_cache=use_cache,
+    )
+    for sched_url in sched_sources:
+        if sched_url not in sources:
+            sources.append(sched_url)
     events = sched.get("events", [])
     standing = (sched.get("team") or {}).get("standingSummary") if season == DEFAULT_SEASONS[0] else None
 
@@ -1253,6 +1263,41 @@ def fetch_season(
     return season_obj, sources, warnings
 
 
+def _completed_game_count(season_obj: dict[str, Any] | None) -> int:
+    if not season_obj:
+        return 0
+    return sum(1 for game in season_obj.get("games") or [] if game.get("completed"))
+
+
+def _retain_if_schedule_collapsed(season_key: str, fetched: dict[str, Any]) -> tuple[dict[str, Any], bool]:
+    """Keep the on-disk season when a fetch would erase every completed game and player.
+
+    A postseason-only ESPN schedule previously replaced the 2026 season with one
+    unplayed game and an empty roster. If that shape comes back, leave the last
+    good season in place instead of publishing a blank statistics page.
+    """
+    path = PUBLIC_DATA_DIR / "football.json"
+    if not path.exists():
+        return fetched, False
+    try:
+        previous = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return fetched, False
+    old = (previous.get("seasons") or {}).get(season_key)
+    if not isinstance(old, dict):
+        return fetched, False
+    old_players = len(old.get("players") or [])
+    new_players = len(fetched.get("players") or [])
+    if (
+        _completed_game_count(old) > 0
+        and old_players > 0
+        and _completed_game_count(fetched) == 0
+        and new_players == 0
+    ):
+        return old, True
+    return fetched, False
+
+
 def run(seasons: list[str] | None = None, *, use_cache: bool = False) -> dict[str, Any]:
     target_seasons = seasons or DEFAULT_SEASONS
     espn_roster = _fetch_espn_roster(use_cache=use_cache)
@@ -1262,6 +1307,12 @@ def run(seasons: list[str] | None = None, *, use_cache: bool = False) -> dict[st
 
     for s in target_seasons:
         sobj, srcs, warns = fetch_season(s, espn_roster=espn_roster, use_cache=use_cache)
+        sobj, retained = _retain_if_schedule_collapsed(s, sobj)
+        if retained:
+            warns.append(
+                f"Football {s} schedule fetch returned no completed games or players; "
+                "kept the previous season file."
+            )
         seasons_data[s] = sobj
         for u in srcs:
             if u not in all_sources:

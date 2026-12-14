@@ -172,6 +172,98 @@ def fetch_json(
     return json.loads(text)
 
 
+def _espn_event_completed(event: dict[str, Any]) -> bool:
+    comp = (event.get("competitions") or [{}])[0]
+    status = (comp.get("status") or {}).get("type") or {}
+    return bool(status.get("completed"))
+
+
+def merge_espn_schedule_payloads(payloads: list[dict[str, Any]]) -> dict[str, Any]:
+    """Combine ESPN team-schedule responses into one payload.
+
+    The untyped schedule endpoint follows the current season phase. Once a team
+    reaches the postseason, that call returns only postseason events and drops
+    the regular-season games. Callers pass the regular-season response, the
+    postseason response, and the untyped response. Events are deduped by id,
+    and a completed copy replaces an in-progress copy of the same event.
+    """
+    base: dict[str, Any] | None = None
+    for payload in payloads:
+        if not isinstance(payload, dict):
+            continue
+        team = payload.get("team") or {}
+        if base is None:
+            base = payload
+            continue
+        base_team = base.get("team") or {}
+        if team.get("standingSummary") and not base_team.get("standingSummary"):
+            base = payload
+        elif team and not base_team:
+            base = payload
+    if base is None:
+        return {"events": []}
+
+    order: list[str] = []
+    by_id: dict[str, dict[str, Any]] = {}
+    for payload in payloads:
+        if not isinstance(payload, dict):
+            continue
+        for event in payload.get("events") or []:
+            if not isinstance(event, dict):
+                continue
+            eid = str(event.get("id") or "")
+            if not eid:
+                continue
+            current = by_id.get(eid)
+            if current is None:
+                order.append(eid)
+                by_id[eid] = event
+            elif _espn_event_completed(event) and not _espn_event_completed(current):
+                by_id[eid] = event
+
+    merged = dict(base)
+    events = [by_id[eid] for eid in order]
+    events.sort(key=lambda event: str(event.get("date") or ""))
+    merged["events"] = events
+    return merged
+
+
+def fetch_espn_team_schedule(
+    espn_path: str,
+    team_id: str,
+    season: int | str,
+    *,
+    use_cache: bool = False,
+    timeout: int = 20,
+) -> tuple[dict[str, Any], list[str]]:
+    """Fetch an ESPN team schedule covering regular season and postseason.
+
+    Returns ``(payload, source_urls)``. Raises if every request fails.
+    A single season-type failure is ignored when another request succeeds,
+    so a postseason-only default response cannot erase completed games.
+    """
+    base = (
+        f"https://site.api.espn.com/apis/site/v2/sports/{espn_path}/teams/{team_id}/schedule"
+        f"?season={season}"
+    )
+    urls = [f"{base}&seasontype=2", f"{base}&seasontype=3", base]
+    payloads: list[dict[str, Any]] = []
+    sources: list[str] = []
+    errors: list[str] = []
+    for url in urls:
+        try:
+            payloads.append(fetch_json(url, use_cache=use_cache, timeout=timeout, retries=2))
+            sources.append(url)
+        except Exception as exc:
+            errors.append(f"{url}: {exc}")
+    if not payloads:
+        detail = "; ".join(errors) or "no response"
+        raise RuntimeError(
+            f"Failed to fetch ESPN schedule for team {team_id} season {season}: {detail}"
+        )
+    return merge_espn_schedule_payloads(payloads), sources
+
+
 class SidearmTableParser(HTMLParser):
     """Parses HTML <table> elements from Sidearm Sports pages, stripping duplicate responsive labels."""
 
