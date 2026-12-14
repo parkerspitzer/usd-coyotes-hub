@@ -10,7 +10,11 @@ import {
   Target,
   TrendingUp,
 } from 'lucide-react';
+import { formatCentralDate } from '../analytics/centralTime.js';
+import { conferenceStandingText, leagueOpenerText } from '../analytics/contestLabel.js';
 import { analyzeMensBasketball } from '../analytics/index.js';
+import BasketballSeason from '../components/season/BasketballSeason.jsx';
+import { useCharlieData } from '../hooks/useCharlieData.js';
 import BrandMark from '../components/BrandMark.jsx';
 import {
   DivergingBarChart,
@@ -60,14 +64,10 @@ function fmtWinPct(v) {
 
 const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-function fmtDateShort(dateStr) {
-  if (!dateStr) return '—';
-  const match = String(dateStr).match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (!match) return String(dateStr);
-  const m = Number(match[2]) - 1;
-  const d = Number(match[3]);
-  if (m < 0 || m > 11 || !Number.isFinite(d)) return String(dateStr);
-  return `${MONTH_SHORT[m]} ${d}`;
+function fmtDateShort(dateStr, isoDate) {
+  const primary = isoDate && String(isoDate).includes('T') ? isoDate : dateStr;
+  const label = formatCentralDate(primary, dateStr);
+  return label === 'TBD' ? '—' : label;
 }
 
 function shortPlayerLabel(name) {
@@ -864,9 +864,10 @@ export default function MensBasketballView({
   const [scatterMode, setScatterMode] = useState('usageTs'); // 'usageTs' | 'defenseGlass' | 'playmaking' | 'impactMinutes'
   const [playerLens, setPlayerLens] = useState('allAround'); // 'allAround' | 'scoring' | 'playmaking' | 'defenseGlass' | 'per40'
 
-  const resolvedSubTab = ['overview', 'next-game', 'players', 'games-trends'].includes(activeSubTab)
+  const resolvedSubTab = ['overview', 'next-game', 'players', 'games-trends', 'season'].includes(activeSubTab)
     ? activeSubTab
     : 'overview';
+  const { charlie } = useCharlieData();
 
   // Available seasons from dataset (newest first)
   const availableSeasons = useMemo(() => {
@@ -1741,6 +1742,11 @@ export default function MensBasketballView({
         description:
           'Rolling 5-game efficiency trend, game-by-game results log, and upcoming schedule.',
       },
+      {
+        id: 'season',
+        label: 'Season',
+        description: 'Risers and fallers, rebounding record, splits, trend charts, and share cards.',
+      },
     ],
     [nextGameBadge, enrichedPlayers.length, gameLog.length]
   );
@@ -1839,7 +1845,10 @@ export default function MensBasketballView({
                   {baseAllReport?.summary?.conferenceRecord?.label || confRecord.label || '0-0'}
                 </div>
                 <div className="mbb-hero-stat__meta">
-                  {seasonObj?.record?.standing ||
+                  {conferenceStandingText(
+                    seasonObj?.record,
+                    leagueOpenerText(seasonObj?.games, charlie?.mbb?.games, 'Summit')
+                  ) ||
                     (baseAllReport?.summary?.conferenceRecord?.games
                       ? `${fmtWinPct(baseAllReport.summary.conferenceRecord.winPct)} conf`
                       : 'Conference play ahead')}
@@ -2007,8 +2016,20 @@ export default function MensBasketballView({
         sportLabel="Men's Basketball"
       />
 
+      {resolvedSubTab === 'season' && (
+        <BasketballSeason
+          side="men"
+          seasonKey="2026-27"
+          activeSeason={activeSeason}
+          seasonFile={charlie?.mbb}
+          gamelogs={charlie?.mbbLogs}
+          cards={charlie?.cards?.mbb || []}
+          siteGames={seasonObj?.games || []}
+        />
+      )}
+
       {/* Empty Split Notice (e.g., 2026-27 Summit League before conference play begins) */}
-      {!hasGames && resolvedSubTab !== 'next-game' && (
+      {!hasGames && resolvedSubTab !== 'next-game' && resolvedSubTab !== 'season' && (
         <div className="mbb-empty-split" role="status">
           <div>
             <div className="mbb-empty-split__text">

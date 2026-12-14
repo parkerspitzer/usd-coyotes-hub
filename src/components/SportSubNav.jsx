@@ -1,7 +1,7 @@
 import React from 'react';
 import './SportSubNav.css';
 
-export const SPORT_SUBTAB_IDS = ['overview', 'next-game', 'players', 'games-trends'];
+export const SPORT_SUBTAB_IDS = ['overview', 'next-game', 'players', 'games-trends', 'season'];
 
 /**
  * Default 4-tab workspace structure shared across all 5 USD sport views.

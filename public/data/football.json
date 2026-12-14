@@ -2984,7 +2984,7 @@
         {
           "id": "401867883",
           "date": "2026-09-06T00:00Z",
-          "dateDisplay": "2026-09-06",
+          "dateDisplay": "2026-09-05",
           "opponent": {
             "id": "2458",
             "name": "Northern Colorado Bears",
@@ -7508,7 +7508,7 @@
         {
           "id": "401860885",
           "date": "2026-09-20T02:00Z",
-          "dateDisplay": "2026-09-20",
+          "dateDisplay": "2026-09-19",
           "opponent": {
             "id": "68",
             "name": "Boise State Broncos",
@@ -27415,7 +27415,7 @@
         {
           "id": "401934103",
           "date": "2026-12-06T03:00Z",
-          "dateDisplay": "2026-12-06",
+          "dateDisplay": "2026-12-05",
           "opponent": {
             "id": "2464",
             "name": "Northern Arizona Lumberjacks",
@@ -27428,7 +27428,7 @@
           "venue": "The DakotaDome",
           "attendance": 6588,
           "isConference": false,
-          "isPostseason": false,
+          "isPostseason": true,
           "completed": true,
           "result": "W",
           "usdScore": 35,
@@ -29476,7 +29476,7 @@
         {
           "id": "401934113",
           "date": "2026-12-13T00:45Z",
-          "dateDisplay": "2026-12-13",
+          "dateDisplay": "2026-12-12",
           "opponent": {
             "id": "2627",
             "name": "Tarleton State Texans",
@@ -29489,7 +29489,7 @@
           "venue": "Tarleton Memorial Stadium",
           "attendance": 19787,
           "isConference": false,
-          "isPostseason": false,
+          "isPostseason": true,
           "completed": true,
           "result": "W",
           "usdScore": 38,

@@ -45,7 +45,7 @@
         "neutralWins": 1,
         "neutralLosses": 0,
         "neutralTies": 0,
-        "standing": "1st in Summit"
+        "standing": null
       },
       "teamStats": {
         "usd": {
@@ -1306,7 +1306,7 @@
         {
           "id": "401928811",
           "date": "2026-11-05T01:00Z",
-          "dateDisplay": "2026-11-05",
+          "dateDisplay": "2026-11-04",
           "opponent": {
             "id": "94",
             "name": "Northern Kentucky Norse",
@@ -3130,7 +3130,7 @@
         {
           "id": "401924952",
           "date": "2026-11-11T01:00Z",
-          "dateDisplay": "2026-11-11",
+          "dateDisplay": "2026-11-10",
           "opponent": {
             "id": "2277",
             "name": "Houston Christian Huskies",
@@ -4081,7 +4081,7 @@
         {
           "id": "401927363",
           "date": "2026-11-14T00:30Z",
-          "dateDisplay": "2026-11-14",
+          "dateDisplay": "2026-11-13",
           "opponent": {
             "id": "2181",
             "name": "Drake Bulldogs",
@@ -6111,7 +6111,7 @@
         {
           "id": "401926064",
           "date": "2026-11-19T01:30Z",
-          "dateDisplay": "2026-11-19",
+          "dateDisplay": "2026-11-18",
           "opponent": {
             "id": "158",
             "name": "Nebraska Cornhuskers",
@@ -10239,7 +10239,7 @@
         {
           "id": "401925881",
           "date": "2026-12-01T01:00Z",
-          "dateDisplay": "2026-12-01",
+          "dateDisplay": "2026-11-30",
           "opponent": {
             "id": "147",
             "name": "Montana State Bobcats",
@@ -11128,7 +11128,7 @@
         {
           "id": "401922225",
           "date": "2026-12-04T00:00Z",
-          "dateDisplay": "2026-12-04",
+          "dateDisplay": "2026-12-03",
           "opponent": {
             "id": "2454",
             "name": "North Florida Ospreys",
@@ -11925,7 +11925,7 @@
         {
           "id": "401921067",
           "date": "2026-12-06T00:00Z",
-          "dateDisplay": "2026-12-06",
+          "dateDisplay": "2026-12-05",
           "opponent": {
             "id": "2539",
             "name": "San Francisco Dons",
@@ -13030,7 +13030,7 @@
         {
           "id": "401922034",
           "date": "2026-12-09T02:00Z",
-          "dateDisplay": "2026-12-09",
+          "dateDisplay": "2026-12-08",
           "opponent": {
             "id": "149",
             "name": "Montana Grizzlies",
@@ -14903,7 +14903,7 @@
         {
           "id": "401920731",
           "date": "2026-12-30T01:30Z",
-          "dateDisplay": "2026-12-30",
+          "dateDisplay": "2026-12-29",
           "opponent": {
             "id": "2294",
             "name": "Iowa Hawkeyes",
@@ -14969,7 +14969,7 @@
         {
           "id": "401905699",
           "date": "2027-01-08T01:00Z",
-          "dateDisplay": "2027-01-08",
+          "dateDisplay": "2027-01-07",
           "opponent": {
             "id": "198",
             "name": "Oral Roberts Golden Eagles",
@@ -15035,7 +15035,7 @@
         {
           "id": "401905709",
           "date": "2027-01-16T01:00Z",
-          "dateDisplay": "2027-01-16",
+          "dateDisplay": "2027-01-15",
           "opponent": {
             "id": "2571",
             "name": "South Dakota State Jackrabbits",
@@ -15068,7 +15068,7 @@
         {
           "id": "401905711",
           "date": "2027-01-22T01:00Z",
-          "dateDisplay": "2027-01-22",
+          "dateDisplay": "2027-01-21",
           "opponent": {
             "id": "155",
             "name": "North Dakota Fighting Hawks",
@@ -15134,7 +15134,7 @@
         {
           "id": "401905719",
           "date": "2027-01-29T01:00Z",
-          "dateDisplay": "2027-01-29",
+          "dateDisplay": "2027-01-28",
           "opponent": {
             "id": "2437",
             "name": "Omaha Mavericks",
@@ -15167,7 +15167,7 @@
         {
           "id": "401905722",
           "date": "2027-01-31T00:00Z",
-          "dateDisplay": "2027-01-31",
+          "dateDisplay": "2027-01-30",
           "opponent": {
             "id": "2900",
             "name": "St. Thomas Tommies",
@@ -15200,7 +15200,7 @@
         {
           "id": "401905727",
           "date": "2027-02-05T01:00Z",
-          "dateDisplay": "2027-02-05",
+          "dateDisplay": "2027-02-04",
           "opponent": {
             "id": "140",
             "name": "Kansas City Roos",
@@ -15299,7 +15299,7 @@
         {
           "id": "401905740",
           "date": "2027-02-19T01:00Z",
-          "dateDisplay": "2027-02-19",
+          "dateDisplay": "2027-02-18",
           "opponent": {
             "id": "2449",
             "name": "North Dakota State Bison",
@@ -15365,7 +15365,7 @@
         {
           "id": "401905747",
           "date": "2027-02-26T01:00Z",
-          "dateDisplay": "2027-02-26",
+          "dateDisplay": "2027-02-25",
           "opponent": {
             "id": "2900",
             "name": "St. Thomas Tommies",
@@ -22749,7 +22749,7 @@
         {
           "id": "401811101",
           "date": "2025-11-04T01:30Z",
-          "dateDisplay": "2025-11-04",
+          "dateDisplay": "2025-11-03",
           "opponent": {
             "id": "3101",
             "name": "Utah Tech Trailblazers",
@@ -23575,7 +23575,7 @@
         {
           "id": "401811102",
           "date": "2025-11-06T01:00Z",
-          "dateDisplay": "2025-11-06",
+          "dateDisplay": "2025-11-05",
           "opponent": {
             "id": "156",
             "name": "Creighton Bluejays",
@@ -25739,7 +25739,7 @@
         {
           "id": "401811104",
           "date": "2025-11-13T01:00Z",
-          "dateDisplay": "2025-11-13",
+          "dateDisplay": "2025-11-12",
           "opponent": {
             "id": "88",
             "name": "Southern Indiana Screaming Eagles",
@@ -27733,7 +27733,7 @@
         {
           "id": "401811106",
           "date": "2025-11-21T01:00Z",
-          "dateDisplay": "2025-11-21",
+          "dateDisplay": "2025-11-20",
           "opponent": {
             "id": "142",
             "name": "Missouri Tigers",
@@ -30662,7 +30662,7 @@
         {
           "id": "401811109",
           "date": "2025-12-04T01:00Z",
-          "dateDisplay": "2025-12-04",
+          "dateDisplay": "2025-12-03",
           "opponent": {
             "id": "2502",
             "name": "Portland State Vikings",
@@ -31613,7 +31613,7 @@
         {
           "id": "401811110",
           "date": "2025-12-07T01:00Z",
-          "dateDisplay": "2025-12-07",
+          "dateDisplay": "2025-12-06",
           "opponent": {
             "id": "2458",
             "name": "Northern Colorado Bears",
@@ -32547,7 +32547,7 @@
         {
           "id": "401811111",
           "date": "2025-12-10T01:30Z",
-          "dateDisplay": "2025-12-10",
+          "dateDisplay": "2025-12-09",
           "opponent": {
             "id": "2751",
             "name": "Wyoming Cowboys",
@@ -34603,7 +34603,7 @@
         {
           "id": "401811113",
           "date": "2025-12-18T01:00Z",
-          "dateDisplay": "2025-12-18",
+          "dateDisplay": "2025-12-17",
           "opponent": {
             "id": "512",
             "name": "Dakota State Trojans",
@@ -38411,7 +38411,7 @@
         {
           "id": "401818377",
           "date": "2026-01-08T02:00Z",
-          "dateDisplay": "2026-01-08",
+          "dateDisplay": "2026-01-07",
           "opponent": {
             "id": "2900",
             "name": "St. Thomas Tommies",
@@ -40173,7 +40173,7 @@
         {
           "id": "401818388",
           "date": "2026-01-16T01:00Z",
-          "dateDisplay": "2026-01-16",
+          "dateDisplay": "2026-01-15",
           "opponent": {
             "id": "140",
             "name": "Kansas City Roos",
@@ -41905,7 +41905,7 @@
         {
           "id": "401818393",
           "date": "2026-01-22T01:00Z",
-          "dateDisplay": "2026-01-22",
+          "dateDisplay": "2026-01-21",
           "opponent": {
             "id": "2437",
             "name": "Omaha Mavericks",
@@ -43514,7 +43514,7 @@
         {
           "id": "401818404",
           "date": "2026-01-30T01:00Z",
-          "dateDisplay": "2026-01-30",
+          "dateDisplay": "2026-01-29",
           "opponent": {
             "id": "198",
             "name": "Oral Roberts Golden Eagles",
@@ -45259,7 +45259,7 @@
         {
           "id": "401818408",
           "date": "2026-02-05T01:00Z",
-          "dateDisplay": "2026-02-05",
+          "dateDisplay": "2026-02-04",
           "opponent": {
             "id": "140",
             "name": "Kansas City Roos",
@@ -47030,7 +47030,7 @@
         {
           "id": "401818416",
           "date": "2026-02-12T01:00Z",
-          "dateDisplay": "2026-02-12",
+          "dateDisplay": "2026-02-11",
           "opponent": {
             "id": "155",
             "name": "North Dakota Fighting Hawks",
@@ -47909,7 +47909,7 @@
         {
           "id": "401818426",
           "date": "2026-02-20T02:00Z",
-          "dateDisplay": "2026-02-20",
+          "dateDisplay": "2026-02-19",
           "opponent": {
             "id": "2172",
             "name": "Denver Pioneers",
@@ -48860,7 +48860,7 @@
         {
           "id": "401818429",
           "date": "2026-02-22T01:00Z",
-          "dateDisplay": "2026-02-22",
+          "dateDisplay": "2026-02-21",
           "opponent": {
             "id": "198",
             "name": "Oral Roberts Golden Eagles",
@@ -49693,7 +49693,7 @@
         {
           "id": "401818434",
           "date": "2026-02-26T00:00Z",
-          "dateDisplay": "2026-02-26",
+          "dateDisplay": "2026-02-25",
           "opponent": {
             "id": "2437",
             "name": "Omaha Mavericks",
@@ -51291,7 +51291,7 @@
         {
           "id": "401851621",
           "date": "2026-03-07T00:00Z",
-          "dateDisplay": "2026-03-07",
+          "dateDisplay": "2026-03-06",
           "opponent": {
             "id": "2437",
             "name": "Omaha Mavericks",

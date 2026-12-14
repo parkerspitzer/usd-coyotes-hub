@@ -1074,6 +1074,13 @@
   gap: 8px;
 }
 
+.game-feed-row__opp-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+
 .game-feed-row__opp-name {
   min-width: 0;
   overflow: hidden;
@@ -1101,6 +1108,15 @@
   font-size: 0.67rem;
   color: var(--ink-muted);
   letter-spacing: 0.04em;
+}
+
+.game-feed-row__kind {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: normal;
 }
 
 .game-feed-row__score {
@@ -1645,6 +1661,10 @@
 
   .game-feed-row__meta {
     display: none;
+  }
+
+  .game-feed-row__opp-name {
+    white-space: normal;
   }
 }
 

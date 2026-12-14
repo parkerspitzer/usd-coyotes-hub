@@ -71,7 +71,7 @@
       ],
       "record": "7-8",
       "conferenceRecord": "0-0",
-      "standing": "1st in Summit",
+      "standing": null,
       "gamesCount": 32,
       "completedGamesCount": 15,
       "playersCount": 15,
@@ -116,7 +116,7 @@
       ],
       "record": "8-4",
       "conferenceRecord": "0-0",
-      "standing": "1st in Summit",
+      "standing": null,
       "gamesCount": 30,
       "completedGamesCount": 12,
       "playersCount": 12,
@@ -129,7 +129,7 @@
       "nextGame": {
         "mode": "upcoming",
         "modeLabel": "Upcoming Non-Conference Matchup",
-        "dateDisplay": "2026-12-16",
+        "dateDisplay": "2026-12-15",
         "opponent": "Drake Bulldogs",
         "opponentPlayersCount": 14,
         "opponentHeadshotSources": {

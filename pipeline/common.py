@@ -87,6 +87,27 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def ct_calendar_date(iso_value: str) -> str:
+    """Calendar date in America/Chicago.
+
+    Date-only strings are returned unchanged. An instant such as
+    ``2026-12-13T00:45Z`` is the evening of Dec 12 in Vermillion, not Dec 13.
+    """
+    s = (iso_value or "").strip()
+    if not s:
+        return ""
+    if "T" not in s and len(s) >= 10 and s[4] == "-" and s[7] == "-":
+        return s[:10]
+    try:
+        raw = s[:-1] + "+00:00" if s.endswith("Z") else s
+        dt = datetime.fromisoformat(raw)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(ZoneInfo("America/Chicago")).date().isoformat()
+    except Exception:
+        return s[:10]
+
+
 def format_ct_time(iso_utc: str) -> str:
     """Format an ISO UTC timestamp (e.g. '2026-12-13T00:45Z') into Central Time ('6:45 PM CT')."""
     if not iso_utc:
@@ -220,6 +241,11 @@ def merge_espn_schedule_payloads(payloads: list[dict[str, Any]]) -> dict[str, An
                 by_id[eid] = event
             elif _espn_event_completed(event) and not _espn_event_completed(current):
                 by_id[eid] = event
+            post = bool((by_id[eid] or {}).get("_usdPostseason") or event.get("_usdPostseason") or (current or {}).get("_usdPostseason"))
+            if post and not by_id[eid].get("_usdPostseason"):
+                kept = dict(by_id[eid])
+                kept["_usdPostseason"] = True
+                by_id[eid] = kept
 
     merged = dict(base)
     events = [by_id[eid] for eid in order]
@@ -252,7 +278,20 @@ def fetch_espn_team_schedule(
     errors: list[str] = []
     for url in urls:
         try:
-            payloads.append(fetch_json(url, use_cache=use_cache, timeout=timeout, retries=2))
+            payload = fetch_json(url, use_cache=use_cache, timeout=timeout, retries=2)
+            if "seasontype=3" in url and isinstance(payload, dict):
+                stamped = dict(payload)
+                events = []
+                for event in payload.get("events") or []:
+                    if isinstance(event, dict):
+                        row = dict(event)
+                        row["_usdPostseason"] = True
+                        events.append(row)
+                    else:
+                        events.append(event)
+                stamped["events"] = events
+                payload = stamped
+            payloads.append(payload)
             sources.append(url)
         except Exception as exc:
             errors.append(f"{url}: {exc}")
@@ -926,6 +965,10 @@ def compute_record(games: list[dict[str, Any]], standing: str | None = None) -> 
             else:
                 rec["neutralTies"] += 1
     rec["conferencePoints"] = 3 * rec["conferenceWins"] + rec["conferenceTies"]
+    # ESPN publishes "1st in Summit" before any league game. That is not a rank.
+    conf_played = rec["conferenceWins"] + rec["conferenceLosses"] + rec["conferenceTies"]
+    if conf_played == 0:
+        rec["standing"] = None
     return rec
 
 

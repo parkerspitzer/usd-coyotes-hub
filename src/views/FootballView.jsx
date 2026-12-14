@@ -7,7 +7,11 @@ import {
   RefreshCw,
   Shield,
 } from 'lucide-react';
+import { formatCentralDate, formatCentralTime } from '../analytics/centralTime.js';
+import { contestTag } from '../analytics/contestLabel.js';
 import { analyzeFootball } from '../analytics/index.js';
+import FootballSeason from '../components/season/FootballSeason.jsx';
+import { useCharlieData } from '../hooks/useCharlieData.js';
 import BrandMark from '../components/BrandMark.jsx';
 import {
   ScatterPlot,
@@ -103,17 +107,8 @@ function clampPct(v) {
 }
 
 function formatShortDate(dateDisplay, isoDate) {
-  const raw = dateDisplay || (isoDate ? String(isoDate).slice(0, 10) : null);
-  if (!raw) return 'TBD';
-  const parts = String(raw).split('-');
-  if (parts.length !== 3) return raw;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const m = Number(parts[1]) - 1;
-  const d = Number(parts[2]);
-  if (m >= 0 && m < 12 && Number.isFinite(d)) {
-    return `${months[m]} ${d}`;
-  }
-  return raw;
+  const primary = isoDate && String(isoDate).includes('T') ? isoDate : dateDisplay;
+  return formatCentralDate(primary, dateDisplay);
 }
 
 function compactOpponentTag(game) {
@@ -643,6 +638,7 @@ export default function FootballView({
   const [trendMode, setTrendMode] = useState('epa'); // 'epa' | 'ypp'
   const [activeUnit, setActiveUnit] = useState('quarterbacks');
   const [localSubTab, setLocalSubTab] = useState(activeSubTab || 'overview');
+  const { charlie } = useCharlieData();
 
   const currentSubTab = onSubTabChange ? activeSubTab || 'overview' : localSubTab;
   const handleSubTabChange = (nextTab) => {
@@ -1186,12 +1182,19 @@ export default function FootballView({
                 {g.opponentRank && <span className="fb-rank-badge">#{g.opponentRank}</span>}
                 {g.opponentShort || g.opponent}
               </div>
-              {(g.conference || g.isPostseason) && (
-                <div className="row-wrap" style={{ gap: '4px', marginTop: '2px' }}>
-                  {g.conference && <span className="fb-micro-tag">MVFC</span>}
-                  {g.isPostseason && <span className="fb-micro-tag fb-micro-tag--brand">FCS Playoff</span>}
-                </div>
-              )}
+              {(() => {
+                const tag = contestTag(
+                  { ...g, isConference: g.conference, opponent: g.opponent },
+                  'football',
+                  charlie?.football
+                );
+                if (tag === 'NON-CONF') return null;
+                return (
+                  <div className="row-wrap" style={{ gap: '4px', marginTop: '2px' }}>
+                    <span className="fb-micro-tag fb-micro-tag--brand">{tag}</span>
+                  </div>
+                );
+              })()}
             </div>
           </div>
         ),
@@ -1295,7 +1298,7 @@ export default function FootballView({
         },
       },
     ],
-    []
+    [charlie]
   );
 
   // Havoc share math (Front-7 vs Secondary share of havoc plays)
@@ -1375,6 +1378,11 @@ export default function FootballView({
         badge: gameLog.length,
         description:
           'Per-game efficiency plots, rolling 3-game trends, full game results, and upcoming schedule.',
+      },
+      {
+        id: 'season',
+        label: 'Season',
+        description: 'FCS playoff path, next-game matchup, storylines, and share cards.',
       },
     ],
     [nextGameBadge, activeRosterCount, gameLog.length]
@@ -1658,6 +1666,15 @@ export default function FootballView({
         onChange={handleSubTabChange}
         sportLabel="Men's Football"
       />
+
+      {currentSubTab === 'season' && (
+        <FootballSeason
+          activeSeason={activeSeasonKey}
+          football={charlie?.football}
+          cards={charlie?.cards?.football || []}
+          siteGames={data?.seasons?.[activeSeasonKey]?.games || []}
+        />
+      )}
 
       {/* ================================================================
           TAB 1: OVERVIEW
@@ -2524,8 +2541,12 @@ export default function FootballView({
                               <span className={`fb-micro-tag ${game.location === 'home' ? 'fb-micro-tag--brand' : ''}`}>
                                 {locLabel}
                               </span>
-                              {game.isConference && <span className="fb-micro-tag">MVFC</span>}
-                              {game.isPostseason && <span className="fb-micro-tag fb-micro-tag--brand">Playoff</span>}
+                              <span className="fb-micro-tag fb-micro-tag--brand">
+                                {contestTag(game, 'football', charlie?.football)}
+                              </span>
+                              {formatCentralTime(game.date) && (
+                                <span className="fb-micro-tag">{formatCentralTime(game.date)}</span>
+                              )}
                             </div>
                             <div className="fb-upcoming-card__title">
                               {game.location === 'away' ? '@ ' : 'vs '}

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { BookOpen, RefreshCw, Calendar, ChevronDown, Menu, Moon, Sun, X } from 'lucide-react';
+import { formatCentralStamp } from '../analytics/centralTime.js';
 import BrandMark from './BrandMark.jsx';
 import './Navbar.css';
 
@@ -14,14 +15,7 @@ export const SPORT_TABS = [
 
 function formatFreshness(iso) {
   if (!iso) return 'Not synced';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return 'Updated';
-  return d.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  });
+  return formatCentralStamp(iso) || 'Updated';
 }
 
 function SeasonControl({ seasonOptions, activeSeason, onSeasonChange, id }) {

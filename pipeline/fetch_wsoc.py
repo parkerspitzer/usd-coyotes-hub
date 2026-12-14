@@ -25,6 +25,7 @@ from pipeline.common import (
     USD_LOGO,
     clean_sidearm_player_name,
     compute_record,
+    ct_calendar_date,
     date_diff_days,
     fetch_json,
     fetch_text,
@@ -182,7 +183,7 @@ def _fetch_espn_wsoc_schedule(season: str, use_cache: bool = False) -> tuple[lis
                 {
                     "id": str(e.get("id")),
                     "date": e.get("date", ""),
-                    "dateDisplay": (e.get("date", ""))[:10],
+                    "dateDisplay": ct_calendar_date(e.get("date", "")),
                     "oppId": str(ot.get("id") or ""),
                     "oppName": ot.get("displayName") or ot.get("shortDisplayName") or "",
                     "oppShort": ot.get("shortDisplayName") or ot.get("displayName") or "",
