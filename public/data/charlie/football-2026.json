@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "season": "2026",
+    "team": "South Dakota Coyotes football",
+    "asOf": "2026-12-12",
+    "updated_ct": "Sat Dec 12, 2026",
+    "sources": [
+      "https://goyotes.com/sports/football/schedule/2026",
+      "https://goyotes.com/sports/football/stats/2026",
+      "https://goyotes.com/news/2026/12/7/football-preview-south-dakota-treks-south-for-fcs-quarterfinals-at-2-tarleton-state.aspx",
+      "https://goyotes.com/news/2026/12/6/football-yotes-down-10-northern-arizona-to-advance-to-fcs-quarterfinals.aspx",
+      "https://www.ncaa.com/news/football/article/2026-12-05/2026-fcs-football-championship-bracket-schedule-scores-playoffs"
+    ]
+  },
+  "playoff": {
+    "path": [
+      {
+        "id": "r1",
+        "round": "First round",
+        "detail": "Bye (No. 7 seed)",
+        "status": "bye",
+        "opponent": null,
+        "date": null
+      },
+      {
+        "id": "r2",
+        "round": "Second round",
+        "date": "2026-12-05",
+        "detail": "W 35-28 vs No. 10 Northern Arizona",
+        "opponent": "Northern Arizona",
+        "usd": 35,
+        "opp": 28,
+        "result": "W",
+        "status": "final"
+      },
+      {
+        "id": "qf",
+        "round": "Quarterfinal",
+        "date": "2026-12-12",
+        "detail": "W 38-31 (OT) at No. 2 Tarleton State",
+        "opponent": "Tarleton State",
+        "usd": 38,
+        "opp": 31,
+        "ot": true,
+        "result": "W",
+        "status": "final"
+      },
+      {
+        "id": "sf",
+        "round": "Semifinal",
+        "date": "2026-12-19",
+        "time_ct": "3:00 PM CT",
+        "tv": "ABC",
+        "detail": "at No. 3 South Dakota State",
+        "opponent": "South Dakota State",
+        "site": "away",
+        "usdSeed": 7,
+        "opponentSeed": 3,
+        "status": "upcoming"
+      },
+      {
+        "id": "nc",
+        "round": "Championship",
+        "date": "2027-01-11",
+        "detail": "FirstBank Stadium, Nashville",
+        "opponent": null,
+        "status": "pending"
+      }
+    ],
+    "next": {
+      "round": "Semifinal",
+      "date": "2026-12-19",
+      "dow": "Sat",
+      "time_ct": "3:00 PM CT",
+      "tv": "ABC",
+      "usdSeed": 7,
+      "opponent": "South Dakota State",
+      "opponentSeed": 3,
+      "site": "away",
+      "venue": "Dana J. Dykhouse Stadium",
+      "note": "No. 7 South Dakota at No. 3 South Dakota State.",
+      "source": "https://www.ncaa.com/news/football/article/2026-12-05/2026-fcs-football-championship-bracket-schedule-scores-playoffs"
+    },
+    "roundNotes": [
+      {
+        "lead": "Second round",
+        "title": "W 35-28 vs No. 10 Northern Arizona, Dec 5",
+        "detail": "Program win No. 600. 377 USD yards to 354 for NAU. Rushing: 193 yards, four different Coyotes ran for a touchdown. Modrzewski 16-of-23, 184 yards, 1 TD pass, 1 TD run. Neither team turned the ball over. Kael Kolarik 8 tackles. Crew Heier 2 sacks.",
+        "source": "https://goyotes.com/news/2026/12/6/football-yotes-down-10-northern-arizona-to-advance-to-fcs-quarterfinals.aspx"
+      },
+      {
+        "lead": "Quarterfinal",
+        "title": "W 38-31 in overtime at No. 2 Tarleton State, Dec 12",
+        "detail": "Final score from the goyotes.com schedule. Overtime.",
+        "source": "https://goyotes.com/sports/football/schedule/2026"
+      }
+    ]
+  },
+  "storylines": [
+    {
+      "asOf": "2026-12-12",
+      "lead": "Playoffs",
+      "title": "Fourth straight FCS quarterfinal, 2023 through this season, and sixth playoff trip overall",
+      "source": "https://goyotes.com/news/2026/12/7/football-preview-south-dakota-treks-south-for-fcs-quarterfinals-at-2-tarleton-state.aspx"
+    },
+    {
+      "asOf": "2026-12-12",
+      "lead": "Wins",
+      "title": "Fourth straight 10-win season, under three different head coaches",
+      "source": "https://goyotes.com/news/2026/12/6/football-yotes-down-10-northern-arizona-to-advance-to-fcs-quarterfinals.aspx"
+    },
+    {
+      "asOf": "2026-12-12",
+      "lead": "Home",
+      "title": "10 straight DakotaDome wins, the second-longest home streak of USD's FCS era",
+      "source": "https://goyotes.com/sports/football/stats/2026"
+    },
+    {
+      "asOf": "2026-12-12",
+      "lead": "November",
+      "title": "12 straight November wins, dating back to 2023",
+      "source": "https://goyotes.com/sports/football/stats/2026"
+    },
+    {
+      "asOf": "2026-12-12",
+      "lead": "Coach",
+      "title": "First-year head coach Matt Vitzthum is tied for the most wins by a first-year Coyote coach",
+      "detail": "The win total moves with the season file. This note does not freeze an earlier record.",
+      "source": "https://goyotes.com/news/2026/12/6/football-yotes-down-10-northern-arizona-to-advance-to-fcs-quarterfinals.aspx"
+    }
+  ]
+}

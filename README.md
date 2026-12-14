@@ -244,3 +244,4 @@ There is no separate frontend component test suite or Python unit suite in-repo 
 ## Related docs
 
 - [`pipeline/README.md`](pipeline/README.md) — Ingestion sources, headshot policy, sync CLI, and API details
+- [`docs/charlie-data.md`](docs/charlie-data.md) — Nightly season-desk files (`public/data/charlie/`, `public/cards/`) and `npm run validate:charlie`

@@ -15,6 +15,7 @@ from pipeline.common import (
     PUBLIC_DATA_DIR,
     USD_LOGO,
     compute_record,
+    ct_calendar_date,
     fetch_json,
     fetch_text,
     is_conference_opponent,
@@ -355,7 +356,7 @@ def run_basketball_fetch(
             eid = str(e.get("id"))
             comp = (e.get("competitions") or [{}])[0]
             date_iso = e.get("date", "")
-            date_display = date_iso[:10]
+            date_display = ct_calendar_date(date_iso)
             completed = bool(comp.get("status", {}).get("type", {}).get("completed"))
             neutral = bool(comp.get("neutralSite"))
             venue = (comp.get("venue") or {}).get("fullName") or ""
@@ -365,7 +366,7 @@ def run_basketball_fetch(
                 kw in notes_text
                 for kw in ("championship", "tournament", "quarterfinal", "semifinal", "final", "wnit", "wbit", "nit", "ncaa")
             )
-            is_postseason = str(season_type) == "3" or is_tourney_note
+            is_postseason = str(season_type) == "3" or is_tourney_note or bool(e.get("_usdPostseason"))
 
             usd_comp = None
             opp_comp = None

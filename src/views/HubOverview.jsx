@@ -7,7 +7,10 @@ import {
   RefreshCw,
   TrendingUp,
 } from 'lucide-react';
+import { formatCentralDate, formatCentralStamp, formatCentralTime } from '../analytics/centralTime.js';
+import { conferenceStandingText, contestTag, leagueOpenerText } from '../analytics/contestLabel.js';
 import BrandMark from '../components/BrandMark.jsx';
+import { useCharlieData } from '../hooks/useCharlieData.js';
 import StatTerm from '../components/StatTerm.jsx';
 import { DivergingBarChart, Sparkline } from '../components/charts/index.js';
 import './HubOverview.css';
@@ -351,11 +354,9 @@ function deriveSignatureMetric(sportKey, seasonObj, analyticsObj) {
   };
 }
 
-function formatDateShort(dateStr) {
-  if (!dateStr) return 'TBD';
-  const d = new Date(dateStr.includes('T') ? dateStr : `${dateStr}T12:00:00`);
-  if (Number.isNaN(d.getTime())) return dateStr.slice(5, 10);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+function formatDateShort(dateStr, isoDate) {
+  const primary = isoDate && String(isoDate).includes('T') ? isoDate : dateStr;
+  return formatCentralDate(primary, dateStr);
 }
 
 function SmallOppLogo({ abbr }) {
@@ -461,6 +462,7 @@ export default function HubOverview({
   loading,
 }) {
   const [feedSport, setFeedSport] = useState('all');
+  const { charlie } = useCharlieData();
 
   const programCards = useMemo(() => {
     return Object.keys(PROGRAM_META).map((key) => {
@@ -493,6 +495,14 @@ export default function HubOverview({
         lastUpdated: ds?.lastUpdated || meta?.sports?.[key]?.lastUpdated,
         margins,
         signature: deriveSignatureMetric(key, seasonObj, analyticsObj),
+        standingNote: conferenceStandingText(rec, (() => {
+          const played =
+            Number(rec.conferenceWins || 0) +
+            Number(rec.conferenceLosses || 0) +
+            Number(rec.conferenceTies || 0);
+          if (played > 0) return null;
+          return leagueOpenerText(games, null, key === 'football' ? 'MVFC' : 'Summit');
+        })()),
       };
     });
   }, [datasets, selectedSeasons, analyticsBySport, meta]);
@@ -732,7 +742,10 @@ export default function HubOverview({
                       </span>
                     </div>
                     <span className="hub-next-card__date">
-                      {game.dateDisplay || (game.date ? formatDateShort(game.date) : 'Rematch')}
+                      {game.date || game.dateDisplay
+                        ? formatDateShort(game.date, game.dateDisplay)
+                        : 'Rematch'}
+                      {formatCentralTime(game.date) ? ` · ${formatCentralTime(game.date)}` : ''}
                     </span>
                   </div>
 
@@ -806,8 +819,7 @@ export default function HubOverview({
             </h2>
           </div>
           <span className="section-header__desc">
-            Select any sport to view its organized 4-tab workspace covering Overview, Next Game,
-            Players, and Games &amp; Trends.
+            Select any sport for its workspace. Football and both basketball teams also have a Season desk.
           </span>
         </div>
 
@@ -825,7 +837,7 @@ export default function HubOverview({
                   <div className="hub-program-card__record-main">{formatRecord(p.record)}</div>
                   <div className="hub-program-card__record-conf">
                     Conf {formatConfRecord(p.record)}
-                    {p.record?.standing ? ` · ${p.record.standing}` : ''}
+                    {p.standingNote ? ` · ${p.standingNote}` : ''}
                   </div>
                 </div>
               </div>
@@ -932,22 +944,25 @@ export default function HubOverview({
                   onClick={() => onSelectGame && onSelectGame(game, game._sport)}
                 >
                   <span className="game-feed-row__date">
-                    {formatDateShort(game.dateDisplay || game.date)}
+                    {formatDateShort(game.date, game.dateDisplay)}
                   </span>
                   <span className={`result-badge result-badge--${game.result || 'U'}`}>
                     {game.result || '—'}
                   </span>
                   <span className="game-feed-row__opp">
                     <span className="game-feed-row__code">{game._sportCode}</span>
-                    <span className="game-feed-row__opp-name">
-                      {game.location === 'away' ? '@ ' : 'vs '}
-                      {game.opponent?.rank ? `#${game.opponent.rank} ` : ''}
-                      {game.opponent?.name || game.opponent?.shortName || 'Opponent'}
+                    <span className="game-feed-row__opp-body">
+                      <span className="game-feed-row__opp-name">
+                        {game.location === 'away' ? '@ ' : 'vs '}
+                        {game.opponent?.rank ? `#${game.opponent.rank} ` : ''}
+                        {game.opponent?.name || game.opponent?.shortName || 'Opponent'}
+                      </span>
+                      <span className="game-feed-row__kind">
+                        {contestTag(game, game._sport, charlie?.football)}
+                      </span>
                     </span>
                   </span>
-                  <span className="game-feed-row__meta">
-                    {game.isConference ? 'CONF' : game.location?.toUpperCase()}
-                  </span>
+                  <span className="game-feed-row__meta" />
                   <span className="game-feed-row__score">
                     {game.usdScore ?? '—'}–{game.oppScore ?? '—'}
                   </span>
@@ -1008,18 +1023,22 @@ export default function HubOverview({
                   onClick={() => onSelectGame && onSelectGame(game, game._sport)}
                 >
                   <span className="game-feed-row__date">
-                    {formatDateShort(game.dateDisplay || game.date)}
+                    {formatDateShort(game.date, game.dateDisplay)}
                   </span>
                   <span className="game-feed-row__code">{game._sportCode}</span>
                   <span className="game-feed-row__opp">
-                    <span className="game-feed-row__opp-name">
-                      {game.location === 'away' ? '@ ' : 'vs '}
-                      {game.opponent?.name || game.opponent?.shortName || 'Opponent'}
+                    <span className="game-feed-row__opp-body">
+                      <span className="game-feed-row__opp-name">
+                        {game.location === 'away' ? '@ ' : 'vs '}
+                        {game.opponent?.name || game.opponent?.shortName || 'Opponent'}
+                      </span>
+                      <span className="game-feed-row__kind">
+                        {formatCentralTime(game.date) ? `${formatCentralTime(game.date)} · ` : ''}
+                        {contestTag(game, game._sport, charlie?.football)}
+                      </span>
                     </span>
                   </span>
-                  <span className="game-feed-row__meta">
-                    {game.isConference ? 'CONF' : 'NON-CONF'}
-                  </span>
+                  <span className="game-feed-row__meta" />
                   <span className="kicker">{game.location?.toUpperCase()}</span>
                 </button>
               ))
@@ -1038,13 +1057,7 @@ export default function HubOverview({
             <div className="kicker">Verified Stats Pipeline · ESPN &amp; GoYotes Sidearm</div>
             <div className="hub-freshness__stamp">
               {meta?.generatedAt
-                ? `Snapshot generated ${new Date(meta.generatedAt).toLocaleString('en-US', {
-                    month: 'short',
-                    day: 'numeric',
-                    year: 'numeric',
-                    hour: 'numeric',
-                    minute: '2-digit',
-                  })}`
+                ? `Snapshot generated ${formatCentralStamp(meta.generatedAt) || meta.generatedAt}`
                 : 'Season snapshot'}
             </div>
           </div>

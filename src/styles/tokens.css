@@ -1,18 +1,20 @@
 /* ==========================================================================
    USD Coyotes Analytics — Official Native Brand Design Tokens
    University of South Dakota Athletics · Vermillion, S.D.
-   Palette: Coyote Red (#AD0000) · Obsidian (#0B0B0D) · Pure White · Pewter
+   Palette: Coyote Red (#D21533) · Black · White · Gray (#B4B6B8) · Warm Gray (#71655F)
    ========================================================================== */
 
 :root {
   /* Official USD Coyotes Brand Core */
-  --coyote-red: #ad0000;
-  --coyote-red-text: #ad0000;
-  --coyote-crimson: #c8102e;
-  --coyote-red-deep: #82000b;
+  --coyote-red: #d21533;
+  --coyote-red-text: #a10722;
+  --coyote-crimson: #d21533;
+  --coyote-red-deep: #a10722;
+  --coyote-gray: #b4b6b8;
+  --coyote-warm-gray: #71655f;
   --coyote-vermillion: #82000b;
   --coyote-red-tint: #fdf4f5;
-  --coyote-crimson-soft: rgba(173, 0, 0, 0.06);
+  --coyote-crimson-soft: rgba(210, 21, 51, 0.08);
   --coyote-crimson-tint: #fdf4f5;
 
   /* Architectural Canvas & Surfaces */
@@ -61,7 +63,7 @@
   --tone-positive-bg: #ecf6f1;
   --tone-caution: #9a6300;
   --tone-caution-bg: #fdf5e6;
-  --tone-negative: #ad0000;
+  --tone-negative: #d21533;
   --tone-negative-bg: #fcecef;
   --tone-steel: #4d4d4f;
   --tone-steel-solid: #4d4d4f;
@@ -75,7 +77,7 @@
   --chart-caution: #9a6300;
   --chart-caution-soft: #c48a1a;
   --chart-caution-bg: #fdf5e6;
-  --chart-negative: #ad0000;
+  --chart-negative: #d21533;
   --chart-negative-strong: #82000b;
   --chart-negative-soft: #d44552;
   --chart-negative-bg: #fcecef;
@@ -84,23 +86,23 @@
   --chart-neutral-muted: #b4b4b4;
   --chart-baseline: #8a909b;
   --chart-positive-rgb: 20, 108, 67;
-  --chart-negative-rgb: 173, 0, 0;
+  --chart-negative-rgb: 210, 21, 51;
   --chart-caution-rgb: 154, 99, 0;
   --chart-neutral-rgb: 110, 115, 123;
 
   /* Unified USD Coyotes Sport Theme Tokens */
-  --sport-accent: #ad0000;
+  --sport-accent: #d21533;
   --sport-accent-deep: #82000b;
   --sport-accent-secondary: #4d4d4f;
   --sport-accent-tertiary: #6e737b;
-  --sport-accent-soft: rgba(173, 0, 0, 0.06);
+  --sport-accent-soft: rgba(210, 21, 51, 0.08);
   --sport-canvas: #f5f6f8;
   --sport-hero-bg: #0b0b0d;
   --sport-hero-ink: #ffffff;
-  --sport-rule: #ad0000;
+  --sport-rule: #d21533;
 
   /* Chart Series Tokens (brand identity — not W/L polarity) */
-  --chart-series-1: #ad0000;
+  --chart-series-1: #d21533;
   --chart-series-2: #14161a;
   --chart-series-3: #6e737b;
   --chart-series-4: #b4b4b4;
@@ -212,7 +214,7 @@
   color-scheme: dark;
 
   /* Brand Red: deep crimson for solid fills/buttons, luminous crimson for text on dark */
-  --coyote-red: #c8102e;
+  --coyote-red: #d21533;
   --coyote-red-text: #ff6b78;
   --coyote-crimson: #e0203b;
   --coyote-red-deep: #9e0b22;

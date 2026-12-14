@@ -1,0 +1,104 @@
+{
+  "football": [
+    {
+      "id": "gameday-matchup",
+      "title": "Gameday matchup",
+      "file": "/cards/football/gameday-matchup-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "alt": "Share card for the South Dakota football gameday matchup"
+    },
+    {
+      "id": "quarterfinal-result",
+      "title": "Quarterfinal result",
+      "file": "/cards/football/quarterfinal-result-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "alt": "Share card for the FCS quarterfinal result"
+    },
+    {
+      "id": "season-in-numbers",
+      "title": "Season in numbers",
+      "file": "/cards/football/season-in-numbers-1080x1350.png",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Share card of South Dakota football season numbers"
+    },
+    {
+      "id": "qb-spotlight",
+      "title": "Quarterback spotlight",
+      "file": "/cards/football/qb-spotlight-modrzewski-1080x1350.png",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Share card for quarterback Austyn Modrzewski"
+    }
+  ],
+  "mbb": [
+    {
+      "id": "latest-result",
+      "title": "Latest result",
+      "file": "/cards/mbb/latest-result-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "alt": "Share card for the latest men's basketball result"
+    },
+    {
+      "id": "next-game",
+      "title": "Next game",
+      "file": "/cards/mbb/next-game-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "alt": "Share card for the next men's basketball game"
+    },
+    {
+      "id": "season-so-far",
+      "title": "Season so far",
+      "file": "/cards/mbb/season-so-far-1080x1350.png",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Share card for the men's basketball season so far"
+    },
+    {
+      "id": "risers-fallers",
+      "title": "Risers and fallers",
+      "file": "/cards/mbb/risers-fallers-1080x1350.png",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Share card of men's basketball risers and fallers"
+    }
+  ],
+  "wbb": [
+    {
+      "id": "latest-result",
+      "title": "Latest result",
+      "file": "/cards/wbb/latest-result-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "alt": "Share card for the latest women's basketball result"
+    },
+    {
+      "id": "next-game",
+      "title": "Next game",
+      "file": "/cards/wbb/next-game-1600x900.png",
+      "width": 1600,
+      "height": 900,
+      "alt": "Share card for the next women's basketball game"
+    },
+    {
+      "id": "season-so-far",
+      "title": "Season so far",
+      "file": "/cards/wbb/season-so-far-1080x1350.png",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Share card for the women's basketball season so far"
+    },
+    {
+      "id": "risers-fallers",
+      "title": "Risers and fallers",
+      "file": "/cards/wbb/risers-fallers-1080x1350.png",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Share card of women's basketball risers and fallers"
+    }
+  ]
+}

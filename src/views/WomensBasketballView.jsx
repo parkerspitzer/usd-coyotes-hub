@@ -11,7 +11,11 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { formatCentralDate } from '../analytics/centralTime.js';
+import { conferenceStandingText, leagueOpenerText } from '../analytics/contestLabel.js';
 import { analyzeWomensBasketball } from '../analytics/index.js';
+import BasketballSeason from '../components/season/BasketballSeason.jsx';
+import { useCharlieData } from '../hooks/useCharlieData.js';
 import BrandMark from '../components/BrandMark.jsx';
 import {
   HeatmapGrid,
@@ -199,18 +203,10 @@ function fmtPct(v, decimals = 1) {
   return `${Number(v).toFixed(decimals)}%`;
 }
 
-function fmtDateShort(dateStr) {
-  if (!dateStr) return '—';
-  const clean = String(dateStr).slice(0, 10);
-  const parts = clean.split('-');
-  if (parts.length === 3) {
-    const mIdx = Number(parts[1]) - 1;
-    const day = Number(parts[2]);
-    if (mIdx >= 0 && mIdx < 12 && Number.isFinite(day)) {
-      return `${MONTHS[mIdx]} ${day}`;
-    }
-  }
-  return clean;
+function fmtDateShort(dateStr, isoDate) {
+  const primary = isoDate && String(isoDate).includes('T') ? isoDate : dateStr;
+  const label = formatCentralDate(primary, dateStr);
+  return label === 'TBD' ? '—' : label;
 }
 
 function locationPrefix(loc) {
@@ -788,9 +784,10 @@ export default function WomensBasketballView({
   const [trendMode, setTrendMode] = useState('efficiency'); // 'efficiency' | 'disruption'
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
 
-  const resolvedSubTab = ['overview', 'next-game', 'players', 'games-trends'].includes(activeSubTab)
+  const resolvedSubTab = ['overview', 'next-game', 'players', 'games-trends', 'season'].includes(activeSubTab)
     ? activeSubTab
     : 'overview';
+  const { charlie } = useCharlieData();
 
   const activeSeason = useMemo(() => {
     if (season) return season;
@@ -1789,6 +1786,11 @@ export default function WomensBasketballView({
         description:
           'Rolling efficiency and defense trend, game log with quarter splits, and upcoming schedule.',
       },
+      {
+        id: 'season',
+        label: 'Season',
+        description: 'Risers and fallers, defense splits, trend charts, and share cards.',
+      },
     ];
   }, [nextGameBadge, enrichedPlayers.length, activeReport]);
 
@@ -1955,7 +1957,13 @@ export default function WomensBasketballView({
                   </span>
                   <div className="wbb-masthead__kicker-row">
                     <span className="tag tag--obsidian">{activeReport.label || activeSeason}</span>
-                    {meta?.standing && <span className="tag tag--steel">{meta.standing}</span>}
+                    {(() => {
+                      const note = conferenceStandingText(
+                        data?.seasons?.[activeSeason]?.record,
+                        leagueOpenerText(data?.seasons?.[activeSeason]?.games, charlie?.wbb?.games, 'Summit')
+                      );
+                      return note ? <span className="tag tag--steel">{note}</span> : null;
+                    })()}
                     {split !== 'all' && (
                       <span className="tag tag--brand">
                         {SPLIT_OPTIONS.find((o) => o.key === split)?.label}
@@ -2232,8 +2240,20 @@ export default function WomensBasketballView({
         sportLabel="Women's Basketball"
       />
 
+      {resolvedSubTab === 'season' && (
+        <BasketballSeason
+          side="women"
+          seasonKey="2026-27"
+          activeSeason={activeSeason}
+          seasonFile={charlie?.wbb}
+          gamelogs={charlie?.wbbLogs}
+          cards={charlie?.cards?.wbb || []}
+          siteGames={data?.seasons?.[activeSeason]?.games || []}
+        />
+      )}
+
       {/* Helpful notice when a split has 0 completed games (e.g. Summit League early in 2026-27) */}
-      {completedCount === 0 && resolvedSubTab !== 'next-game' && (
+      {completedCount === 0 && resolvedSubTab !== 'next-game' && resolvedSubTab !== 'season' && (
         <div className="wbb-empty-split" role="status">
           <div>
             <strong>

@@ -19,6 +19,7 @@ from pipeline.common import (
     USD_LOGO,
     clean_sidearm_player_name,
     compute_record,
+    ct_calendar_date,
     date_diff_days,
     fetch_espn_team_schedule,
     fetch_json,
@@ -763,12 +764,12 @@ def fetch_season(
         eid = str(e.get("id"))
         comp = (e.get("competitions") or [{}])[0]
         date_iso = e.get("date", "")
-        date_display = date_iso[:10]
+        date_display = ct_calendar_date(date_iso)
         completed = bool(comp.get("status", {}).get("type", {}).get("completed"))
         neutral = bool(comp.get("neutralSite"))
         venue = (comp.get("venue") or {}).get("fullName") or ""
         season_type = (e.get("seasonType") or {}).get("type")
-        is_postseason = str(season_type) == "3"
+        is_postseason = str(season_type) == "3" or bool(e.get("_usdPostseason"))
 
         usd_comp = None
         opp_comp = None
@@ -1170,6 +1171,9 @@ def fetch_season(
                     for k in ("rushTD", "passTD"):
                         if gy_side.get(k) is not None and (side_stats.get(k) is None or side_stats.get(k) == 0):
                             side_stats[k] = gy_side[k]
+
+        if is_postseason:
+            is_conf = False
 
         game_details: dict[str, Any] | None = None
         if completed:
