@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T05:34:23Z",
+  "generatedAt": "2026-12-14T13:07:47Z",
   "school": "University of South Dakota",
   "mascot": "Coyotes",
   "sports": {
@@ -12,42 +12,51 @@
         "2026",
         "2025"
       ],
-      "record": "0-0",
-      "conferenceRecord": "0-0",
+      "record": "11-3",
+      "conferenceRecord": "6-2",
       "standing": "2nd in MVFC",
-      "gamesCount": 1,
-      "completedGamesCount": 0,
-      "playersCount": 0,
-      "playersWithHeadshot": 0,
+      "gamesCount": 15,
+      "completedGamesCount": 14,
+      "playersCount": 56,
+      "playersWithHeadshot": 55,
       "headshotSources": {
-        "schoolSite": 0,
+        "schoolSite": 55,
         "espnFallback": 0,
-        "missing": 0
+        "missing": 1
       },
       "nextGame": {
         "mode": "upcoming",
         "modeLabel": "Upcoming FCS Playoff Matchup",
         "dateDisplay": "2026-12-19",
         "opponent": "South Dakota State Jackrabbits",
-        "opponentPlayersCount": 0,
+        "opponentPlayersCount": 35,
         "opponentHeadshotSources": {
-          "schoolSite": 0,
+          "schoolSite": 35,
           "espnFallback": 0,
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-14T05:33:26Z",
+      "lastUpdated": "2026-12-14T13:07:44Z",
       "sources": [
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=2",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=3",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026",
         "https://goyotes.com/sports/football/stats/2026",
         "https://goyotes.com/sports/football/roster/2026",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2025&seasontype=2",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2025&seasontype=3",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2025",
         "https://goyotes.com/sports/football/stats/2025",
         "https://goyotes.com/sports/football/roster/2025",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/schedule?season=2026&seasontype=2",
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/schedule?season=2026&seasontype=3",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/schedule?season=2026",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/roster",
-        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/statistics?season=2026"
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/statistics?season=2026",
+        "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/5085784/statistics?lang=en&region=us",
+        "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/5151506/statistics?lang=en&region=us",
+        "https://gojacks.com/sports/football/roster/2026"
       ],
       "notes": []
     },
