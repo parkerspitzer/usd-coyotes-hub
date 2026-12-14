@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T05:12:38Z",
+  "generatedAt": "2026-12-14T02:26:23Z",
   "school": "University of South Dakota",
   "mascot": "Coyotes",
   "sports": {
@@ -12,31 +12,31 @@
         "2026",
         "2025"
       ],
-      "record": "11-3",
-      "conferenceRecord": "6-2",
+      "record": "0-0",
+      "conferenceRecord": "0-0",
       "standing": "2nd in MVFC",
-      "gamesCount": 14,
-      "completedGamesCount": 14,
-      "playersCount": 56,
-      "playersWithHeadshot": 55,
+      "gamesCount": 1,
+      "completedGamesCount": 0,
+      "playersCount": 0,
+      "playersWithHeadshot": 0,
       "headshotSources": {
-        "schoolSite": 55,
+        "schoolSite": 0,
         "espnFallback": 0,
-        "missing": 1
+        "missing": 0
       },
       "nextGame": {
-        "mode": "rival_benchmark",
-        "modeLabel": "Summit League Rival Rematch Benchmark",
-        "dateDisplay": "2026-10-31",
+        "mode": "upcoming",
+        "modeLabel": "Upcoming FCS Playoff Matchup",
+        "dateDisplay": "2026-12-19",
         "opponent": "South Dakota State Jackrabbits",
-        "opponentPlayersCount": 35,
+        "opponentPlayersCount": 0,
         "opponentHeadshotSources": {
-          "schoolSite": 35,
+          "schoolSite": 0,
           "espnFallback": 0,
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-13T05:11:46Z",
+      "lastUpdated": "2026-12-14T02:25:21Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026",
         "https://goyotes.com/sports/football/stats/2026",
@@ -47,10 +47,7 @@
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/schedule?season=2026",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/roster",
-        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/statistics?season=2026",
-        "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/5085784/statistics?lang=en&region=us",
-        "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/athletes/5151506/statistics?lang=en&region=us",
-        "https://gojacks.com/sports/football/roster/2026"
+        "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/2571/statistics?season=2026"
       ],
       "notes": []
     },
@@ -87,7 +84,7 @@
           "missing": 1
         }
       },
-      "lastUpdated": "2026-12-13T05:11:51Z",
+      "lastUpdated": "2026-12-14T02:25:25Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/mens-basketball/roster/2026-27",
@@ -132,7 +129,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-13T05:11:54Z",
+      "lastUpdated": "2026-12-14T02:25:30Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/womens-basketball/roster/2026-27",
@@ -178,7 +175,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-13T05:12:20Z",
+      "lastUpdated": "2026-12-14T02:25:55Z",
       "sources": [
         "https://goyotes.com/sports/womens-volleyball/stats/2026",
         "https://goyotes.com/sports/womens-volleyball/roster/2026",
@@ -228,7 +225,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-13T05:12:36Z",
+      "lastUpdated": "2026-12-14T02:26:15Z",
       "sources": [
         "https://goyotes.com/sports/womens-soccer/stats/2026",
         "https://goyotes.com/sports/womens-soccer/roster/2026",
