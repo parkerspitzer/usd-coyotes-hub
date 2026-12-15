@@ -13,7 +13,7 @@
     "alternateColor": "#0B0B0D",
     "logo": null
   },
-  "lastUpdated": "2026-12-14T05:34:20Z",
+  "lastUpdated": "2026-12-15T08:29:01Z",
   "sources": [
     "https://goyotes.com/sports/womens-soccer/stats/2026",
     "https://goyotes.com/sports/womens-soccer/roster/2026",
@@ -24,6 +24,8 @@
     "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20633/schedule?season=2025",
     "https://goyotes.com/sports/womens-soccer/schedule/2025",
     "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20634",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20634/schedule?season=2026&seasontype=2",
+    "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20634/schedule?season=2026&seasontype=3",
     "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.ncaa.w.1/teams/20634/schedule?season=2026",
     "https://gojacks.com/sports/womens-soccer/roster/2026",
     "https://gojacks.com/sports/womens-soccer/stats/2026"
@@ -24308,13 +24310,19 @@
           "lineScores": {
             "periods": [
               "1H",
-              "2H"
+              "2H",
+              "OT1",
+              "OT2"
             ],
             "usd": [
+              0,
+              0,
               0,
               0
             ],
             "opp": [
+              0,
+              0,
               0,
               0
             ]

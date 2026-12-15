@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-14T05:34:03Z",
+  "lastUpdated": "2026-12-15T08:28:45Z",
   "sources": [
     "https://goyotes.com/sports/womens-volleyball/stats/2026",
     "https://goyotes.com/sports/womens-volleyball/roster/2026",
@@ -23,6 +23,8 @@
     "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/233/schedule?season=2025",
     "https://goyotes.com/sports/womens-volleyball/schedule/2025",
     "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/2571",
+    "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/2571/schedule?season=2026&seasontype=2",
+    "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/2571/schedule?season=2026&seasontype=3",
     "https://site.api.espn.com/apis/site/v2/sports/volleyball/womens-college-volleyball/teams/2571/schedule?season=2026",
     "https://gojacks.com/sports/womens-volleyball/roster/2026",
     "https://gojacks.com/sports/womens-volleyball/stats/2026"
@@ -4647,7 +4649,7 @@
         {
           "id": "goyotes-wvb-9604",
           "date": "2026-09-05T00:00:00Z",
-          "dateDisplay": "2026-09-04",
+          "dateDisplay": "2026-09-05",
           "opponent": {
             "id": "",
             "name": "UNI",
@@ -41568,7 +41570,7 @@
         {
           "id": "goyotes-wvb-9075",
           "date": "2025-09-12T00:00:00Z",
-          "dateDisplay": "2025-09-11",
+          "dateDisplay": "2025-09-12",
           "opponent": {
             "id": "",
             "name": "FGCU",
