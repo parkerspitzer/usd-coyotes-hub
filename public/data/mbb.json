@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-16T04:59:17Z",
+  "lastUpdated": "2026-12-16T20:13:42Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
     "https://goyotes.com/sports/mens-basketball/roster/2026-27",
@@ -21991,8 +21991,8 @@
           "modeLabel": "Upcoming Non-Conference Matchup",
           "odds": null,
           "espnPredictor": {
-            "usdWinPct": 76.6,
-            "oppWinPct": 23.4
+            "usdWinPct": 76.8,
+            "oppWinPct": 23.2
           }
         },
         "opponent": {
@@ -63710,8 +63710,8 @@
       "modeLabel": "Upcoming Non-Conference Matchup",
       "odds": null,
       "espnPredictor": {
-        "usdWinPct": 76.6,
-        "oppWinPct": 23.4
+        "usdWinPct": 76.8,
+        "oppWinPct": 23.2
       }
     },
     "opponent": {

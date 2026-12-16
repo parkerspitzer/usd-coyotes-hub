@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-16T04:59:25Z",
+  "lastUpdated": "2026-12-16T20:13:45Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
     "https://goyotes.com/sports/womens-basketball/roster/2026-27",
@@ -18882,8 +18882,8 @@
           "modeLabel": "Upcoming Non-Conference Matchup",
           "odds": null,
           "espnPredictor": {
-            "usdWinPct": 56.1,
-            "oppWinPct": 43.9
+            "usdWinPct": 57.9,
+            "oppWinPct": 42.1
           }
         },
         "opponent": {
@@ -19360,7 +19360,7 @@
               "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5243586.png",
               "gp": 8,
               "gs": 0,
-              "min": 53.0,
+              "min": 54.0,
               "pts": 9,
               "fgm": 2,
               "fga": 13,
@@ -19462,7 +19462,7 @@
               "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174774.png",
               "gp": 3,
               "gs": 0,
-              "min": 15.0,
+              "min": 16.0,
               "pts": 3,
               "fgm": 1,
               "fga": 4,
@@ -67929,8 +67929,8 @@
       "modeLabel": "Upcoming Non-Conference Matchup",
       "odds": null,
       "espnPredictor": {
-        "usdWinPct": 56.1,
-        "oppWinPct": 43.9
+        "usdWinPct": 57.9,
+        "oppWinPct": 42.1
       }
     },
     "opponent": {
@@ -68407,7 +68407,7 @@
           "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5243586.png",
           "gp": 8,
           "gs": 0,
-          "min": 53.0,
+          "min": 54.0,
           "pts": 9,
           "fgm": 2,
           "fga": 13,
@@ -68509,7 +68509,7 @@
           "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5174774.png",
           "gp": 3,
           "gs": 0,
-          "min": 15.0,
+          "min": 16.0,
           "pts": 3,
           "fgm": 1,
           "fga": 4,
