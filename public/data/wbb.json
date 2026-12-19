@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-18T16:40:59Z",
+  "lastUpdated": "2026-12-19T15:46:07Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
     "https://goyotes.com/sports/womens-basketball/roster/2026-27",
@@ -18882,8 +18882,8 @@
           "modeLabel": "Upcoming Non-Conference Matchup",
           "odds": null,
           "espnPredictor": {
-            "usdWinPct": 58.2,
-            "oppWinPct": 41.8
+            "usdWinPct": 57.9,
+            "oppWinPct": 42.1
           }
         },
         "opponent": {
@@ -67929,8 +67929,8 @@
       "modeLabel": "Upcoming Non-Conference Matchup",
       "odds": null,
       "espnPredictor": {
-        "usdWinPct": 58.2,
-        "oppWinPct": 41.8
+        "usdWinPct": 57.9,
+        "oppWinPct": 42.1
       }
     },
     "opponent": {

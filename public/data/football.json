@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-18T16:40:48Z",
+  "lastUpdated": "2026-12-19T15:45:55Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=2",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=3",
@@ -47494,8 +47494,8 @@
           "mode": "upcoming",
           "modeLabel": "Upcoming FCS Playoff Matchup",
           "odds": {
-            "details": "SDST -11.5",
-            "spread": -11.5,
+            "details": "SDST -12.5",
+            "spread": -12.5,
             "overUnder": 55.5
           },
           "espnPredictor": null
@@ -82850,8 +82850,8 @@
       "mode": "upcoming",
       "modeLabel": "Upcoming FCS Playoff Matchup",
       "odds": {
-        "details": "SDST -11.5",
-        "spread": -11.5,
+        "details": "SDST -12.5",
+        "spread": -12.5,
         "overUnder": 55.5
       },
       "espnPredictor": null
