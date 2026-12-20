@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:46:55Z",
+  "generatedAt": "2026-12-20T16:02:36Z",
   "school": "University of South Dakota",
   "mascot": "Coyotes",
   "sports": {
@@ -12,11 +12,11 @@
         "2026",
         "2025"
       ],
-      "record": "11-3",
+      "record": "11-4",
       "conferenceRecord": "6-2",
       "standing": "2nd in MVFC",
       "gamesCount": 15,
-      "completedGamesCount": 14,
+      "completedGamesCount": 15,
       "playersCount": 56,
       "playersWithHeadshot": 56,
       "headshotSources": {
@@ -25,8 +25,8 @@
         "missing": 0
       },
       "nextGame": {
-        "mode": "upcoming",
-        "modeLabel": "Upcoming FCS Playoff Matchup",
+        "mode": "rival_benchmark",
+        "modeLabel": "Summit League Rival Rematch Benchmark",
         "dateDisplay": "2026-12-19",
         "opponent": "South Dakota State Jackrabbits",
         "opponentPlayersCount": 35,
@@ -36,7 +36,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-19T15:45:55Z",
+      "lastUpdated": "2026-12-20T16:01:44Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=2",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=3",
@@ -69,11 +69,11 @@
         "2026-27",
         "2025-26"
       ],
-      "record": "7-8",
+      "record": "8-8",
       "conferenceRecord": "0-0",
       "standing": null,
       "gamesCount": 32,
-      "completedGamesCount": 15,
+      "completedGamesCount": 16,
       "playersCount": 15,
       "playersWithHeadshot": 15,
       "headshotSources": {
@@ -84,26 +84,26 @@
       "nextGame": {
         "mode": "upcoming",
         "modeLabel": "Upcoming Non-Conference Matchup",
-        "dateDisplay": "2026-12-19",
-        "opponent": "Chicago State Cougars",
-        "opponentPlayersCount": 16,
+        "dateDisplay": "2026-12-29",
+        "opponent": "Iowa Hawkeyes",
+        "opponentPlayersCount": 14,
         "opponentHeadshotSources": {
           "schoolSite": 0,
-          "espnFallback": 15,
-          "missing": 1
+          "espnFallback": 14,
+          "missing": 0
         }
       },
-      "lastUpdated": "2026-12-19T15:46:03Z",
+      "lastUpdated": "2026-12-20T16:01:48Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/mens-basketball/roster/2026-27",
         "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2026",
         "https://goyotes.com/sports/mens-basketball/roster/2025-26",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130/schedule?season=2027&seasontype=2",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130/schedule?season=2027&seasontype=3",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130/schedule?season=2027",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2130/roster"
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2294",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2294/schedule?season=2027&seasontype=2",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2294/schedule?season=2027&seasontype=3",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2294/schedule?season=2027",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2294/roster"
       ],
       "notes": []
     },
@@ -116,11 +116,11 @@
         "2026-27",
         "2025-26"
       ],
-      "record": "8-5",
+      "record": "8-6",
       "conferenceRecord": "0-0",
       "standing": null,
       "gamesCount": 30,
-      "completedGamesCount": 13,
+      "completedGamesCount": 14,
       "playersCount": 12,
       "playersWithHeadshot": 12,
       "headshotSources": {
@@ -131,26 +131,26 @@
       "nextGame": {
         "mode": "upcoming",
         "modeLabel": "Upcoming Non-Conference Matchup",
-        "dateDisplay": "2026-12-19",
-        "opponent": "Montana Lady Griz",
-        "opponentPlayersCount": 14,
+        "dateDisplay": "2026-12-22",
+        "opponent": "Bellevue Bruins",
+        "opponentPlayersCount": 0,
         "opponentHeadshotSources": {
           "schoolSite": 0,
-          "espnFallback": 14,
+          "espnFallback": 0,
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-19T15:46:07Z",
+      "lastUpdated": "2026-12-20T16:01:51Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/womens-basketball/roster/2026-27",
         "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2026",
         "https://goyotes.com/sports/womens-basketball/roster/2025-26",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/149",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/149/schedule?season=2027&seasontype=2",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/149/schedule?season=2027&seasontype=3",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/149/schedule?season=2027",
-        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/149/roster"
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/111200",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/111200/schedule?season=2027&seasontype=2",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/111200/schedule?season=2027&seasontype=3",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/111200/schedule?season=2027",
+        "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/111200/roster"
       ],
       "notes": []
     },
@@ -187,7 +187,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-19T15:46:33Z",
+      "lastUpdated": "2026-12-20T16:02:14Z",
       "sources": [
         "https://goyotes.com/sports/womens-volleyball/stats/2026",
         "https://goyotes.com/sports/womens-volleyball/roster/2026",
@@ -239,7 +239,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-19T15:46:52Z",
+      "lastUpdated": "2026-12-20T16:02:32Z",
       "sources": [
         "https://goyotes.com/sports/womens-soccer/stats/2026",
         "https://goyotes.com/sports/womens-soccer/roster/2026",
