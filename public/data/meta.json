@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T17:35:32Z",
+  "generatedAt": "2026-12-26T16:50:15Z",
   "school": "University of South Dakota",
   "mascot": "Coyotes",
   "sports": {
@@ -36,7 +36,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-25T17:34:39Z",
+      "lastUpdated": "2026-12-26T16:49:13Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=2",
         "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=3",
@@ -93,7 +93,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-25T17:34:45Z",
+      "lastUpdated": "2026-12-26T16:49:20Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/mens-basketball/roster/2026-27",
@@ -140,7 +140,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-25T17:34:49Z",
+      "lastUpdated": "2026-12-26T16:49:28Z",
       "sources": [
         "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
         "https://goyotes.com/sports/womens-basketball/roster/2026-27",
@@ -187,7 +187,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-25T17:35:13Z",
+      "lastUpdated": "2026-12-26T16:49:54Z",
       "sources": [
         "https://goyotes.com/sports/womens-volleyball/stats/2026",
         "https://goyotes.com/sports/womens-volleyball/roster/2026",
@@ -239,7 +239,7 @@
           "missing": 0
         }
       },
-      "lastUpdated": "2026-12-25T17:35:29Z",
+      "lastUpdated": "2026-12-26T16:50:11Z",
       "sources": [
         "https://goyotes.com/sports/womens-soccer/stats/2026",
         "https://goyotes.com/sports/womens-soccer/roster/2026",
