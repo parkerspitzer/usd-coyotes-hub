@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-26T16:49:13Z",
+  "lastUpdated": "2026-12-27T17:19:25Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=2",
     "https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/233/schedule?season=2026&seasontype=3",
@@ -21928,11 +21928,11 @@
               "usdScore": 21,
               "oppScore": 31,
               "defense": {
-                "tackles": 6.0,
+                "tackles": 5.0,
                 "solo": 3,
-                "ast": 3,
+                "ast": 2,
                 "sacks": 1.0,
-                "tfl": 2.0,
+                "tfl": 1.5,
                 "pbu": 0,
                 "qbh": 0
               }
@@ -22128,11 +22128,11 @@
               "usdScore": 21,
               "oppScore": 31,
               "defense": {
-                "tackles": 2.0,
+                "tackles": 3.0,
                 "solo": 2,
-                "ast": 0,
+                "ast": 1,
                 "sacks": 0.0,
-                "tfl": 0.0,
+                "tfl": 0.5,
                 "pbu": 0,
                 "qbh": 0
               }
@@ -50376,10 +50376,10 @@
           "teamStats": {
             "gamesWithStats": 15,
             "points": 606,
-            "firstDowns": 375,
+            "firstDowns": 374,
             "plays": 1037,
-            "totalYards": 7183,
-            "passYards": 3283,
+            "totalYards": 7178,
+            "passYards": 3278,
             "passComp": 232,
             "passAtt": 407,
             "passTD": 24,
@@ -50394,7 +50394,7 @@
             "turnovers": 9,
             "fumblesLost": 5,
             "defInt": 7,
-            "passesDefended": 74,
+            "passesDefended": 76,
             "qbHurries": 35,
             "penalties": 94,
             "penaltyYards": 865,
@@ -50403,12 +50403,12 @@
             "tfl": 85.0,
             "avgPossessionDisplay": "32:02",
             "ppg": 40.4,
-            "yardsPerGame": 478.9,
-            "passYardsPerGame": 218.9,
+            "yardsPerGame": 478.5,
+            "passYardsPerGame": 218.5,
             "rushYardsPerGame": 260.0,
-            "yardsPerPlay": 6.93,
+            "yardsPerPlay": 6.92,
             "yardsPerRush": 6.19,
-            "yardsPerPass": 8.07,
+            "yardsPerPass": 8.05,
             "completionPct": 0.57,
             "thirdDownPct": 0.4531,
             "fourthDownPct": 0.8,
@@ -50441,10 +50441,10 @@
             "qbHurries": 21,
             "penalties": 73,
             "penaltyYards": 618,
-            "possessionSeconds": 25079,
+            "possessionSeconds": 25171,
             "sacks": 14.0,
             "tfl": 38.0,
-            "avgPossessionDisplay": "27:52",
+            "avgPossessionDisplay": "27:58",
             "ppg": 17.0,
             "yardsPerGame": 306.2,
             "passYardsPerGame": 203.3,
@@ -50548,7 +50548,7 @@
               "passing": {
                 "comp": 181,
                 "att": 320,
-                "yards": 2602,
+                "yards": 2597,
                 "td": 18,
                 "int": 3,
                 "long": 89
@@ -50639,10 +50639,10 @@
                 "long": 0
               },
               "defense": {
-                "tackles": 110.0,
-                "solo": 48,
+                "tackles": 111.0,
+                "solo": 49,
                 "ast": 62,
-                "tfl": 6.5,
+                "tfl": 7.0,
                 "sacks": 0.0,
                 "int": 0,
                 "pbu": 4,
@@ -50785,10 +50785,10 @@
                 "long": 0
               },
               "defense": {
-                "tackles": 81.0,
+                "tackles": 80.0,
                 "solo": 36,
-                "ast": 45,
-                "tfl": 9.5,
+                "ast": 44,
+                "tfl": 9.0,
                 "sacks": 4.0,
                 "int": 1,
                 "pbu": 0,
@@ -50858,8 +50858,8 @@
                 "long": 0
               },
               "defense": {
-                "tackles": 78.0,
-                "solo": 43,
+                "tackles": 77.0,
+                "solo": 42,
                 "ast": 35,
                 "tfl": 6.5,
                 "sacks": 0.0,
@@ -50908,7 +50908,7 @@
               "height": "6' 2\"",
               "weight": "190 lbs",
               "headshot": "https://gojacks.com/images/2026/8/18/JOHNSONdontay2026.jpg?width=300&quality=90",
-              "gp": 13,
+              "gp": 12,
               "gs": 0,
               "passing": {
                 "comp": 0,
@@ -50931,8 +50931,8 @@
                 "long": 0
               },
               "defense": {
-                "tackles": 71.0,
-                "solo": 42,
+                "tackles": 70.0,
+                "solo": 41,
                 "ast": 29,
                 "tfl": 0.5,
                 "sacks": 0.0,
@@ -51661,13 +51661,13 @@
                 "long": 0
               },
               "defense": {
-                "tackles": 31.0,
+                "tackles": 32.0,
                 "solo": 21,
-                "ast": 10,
-                "tfl": 0.0,
+                "ast": 11,
+                "tfl": 0.5,
                 "sacks": 0.0,
                 "int": 2,
-                "pbu": 10,
+                "pbu": 11,
                 "ff": 0,
                 "fr": 0,
                 "qbh": 0,
@@ -51740,7 +51740,7 @@
                 "tfl": 0.0,
                 "sacks": 0.0,
                 "int": 1,
-                "pbu": 9,
+                "pbu": 10,
                 "ff": 0,
                 "fr": 0,
                 "qbh": 0,
@@ -51773,6 +51773,79 @@
               "hometown": "Clearwater, Fla.",
               "highSchool": "Clearwater Academy International",
               "previousSchool": "Clearwater Academy International"
+            },
+            {
+              "id": "5112709",
+              "name": "Bryce Johnson",
+              "jersey": "33",
+              "position": "LB",
+              "side": "DEF",
+              "year": "SR",
+              "height": "6' 3\"",
+              "weight": "220 lbs",
+              "headshot": "https://gojacks.com/images/2026/8/18/JOHNSONbryce2026.jpg?width=300&quality=90",
+              "gp": 11,
+              "gs": 0,
+              "passing": {
+                "comp": 0,
+                "att": 0,
+                "yards": 0,
+                "td": 0,
+                "int": 0,
+                "long": 0
+              },
+              "rushing": {
+                "att": 0,
+                "yards": 0,
+                "td": 0,
+                "long": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "yards": 0,
+                "td": 0,
+                "long": 0
+              },
+              "defense": {
+                "tackles": 28.0,
+                "solo": 11,
+                "ast": 17,
+                "tfl": 1.0,
+                "sacks": 0.0,
+                "int": 0,
+                "pbu": 0,
+                "ff": 0,
+                "fr": 0,
+                "qbh": 0,
+                "td": 0
+              },
+              "kicking": {
+                "fgm": 0,
+                "fga": 0,
+                "fgLong": 0,
+                "xpm": 0,
+                "xpa": 0,
+                "pts": 0
+              },
+              "punting": {
+                "punts": 0,
+                "yards": 0,
+                "avg": 0.0,
+                "in20": 0,
+                "tb": 0,
+                "long": 0
+              },
+              "returns": {
+                "kr": 0,
+                "krYards": 0,
+                "krTd": 0,
+                "pr": 0,
+                "prYards": 0,
+                "prTd": 0
+              },
+              "hometown": "Parker, Colo.",
+              "highSchool": "Lutheran H.S.",
+              "previousSchool": "Lutheran H.S."
             },
             {
               "id": "5227822",
@@ -51848,79 +51921,6 @@
               "previousSchool": "Kimball H.S."
             },
             {
-              "id": "5112709",
-              "name": "Bryce Johnson",
-              "jersey": "33",
-              "position": "LB",
-              "side": "DEF",
-              "year": "SR",
-              "height": "6' 3\"",
-              "weight": "220 lbs",
-              "headshot": "https://gojacks.com/images/2026/8/18/JOHNSONbryce2026.jpg?width=300&quality=90",
-              "gp": 11,
-              "gs": 0,
-              "passing": {
-                "comp": 0,
-                "att": 0,
-                "yards": 0,
-                "td": 0,
-                "int": 0,
-                "long": 0
-              },
-              "rushing": {
-                "att": 0,
-                "yards": 0,
-                "td": 0,
-                "long": 0
-              },
-              "receiving": {
-                "rec": 0,
-                "yards": 0,
-                "td": 0,
-                "long": 0
-              },
-              "defense": {
-                "tackles": 27.0,
-                "solo": 10,
-                "ast": 17,
-                "tfl": 1.0,
-                "sacks": 0.0,
-                "int": 0,
-                "pbu": 0,
-                "ff": 0,
-                "fr": 0,
-                "qbh": 0,
-                "td": 0
-              },
-              "kicking": {
-                "fgm": 0,
-                "fga": 0,
-                "fgLong": 0,
-                "xpm": 0,
-                "xpa": 0,
-                "pts": 0
-              },
-              "punting": {
-                "punts": 0,
-                "yards": 0,
-                "avg": 0.0,
-                "in20": 0,
-                "tb": 0,
-                "long": 0
-              },
-              "returns": {
-                "kr": 0,
-                "krYards": 0,
-                "krTd": 0,
-                "pr": 0,
-                "prYards": 0,
-                "prTd": 0
-              },
-              "hometown": "Parker, Colo.",
-              "highSchool": "Lutheran H.S.",
-              "previousSchool": "Lutheran H.S."
-            },
-            {
               "id": "5301777",
               "name": "Myles Green",
               "jersey": "21",
@@ -51959,7 +51959,7 @@
                 "tfl": 1.0,
                 "sacks": 0.0,
                 "int": 1,
-                "pbu": 1,
+                "pbu": 0,
                 "ff": 0,
                 "fr": 1,
                 "qbh": 0,
@@ -52222,7 +52222,7 @@
               "height": "6' 4\"",
               "weight": "255 lbs",
               "headshot": "https://gojacks.com/images/2026/8/18/KIRSCHENMANreis2026.jpg?width=300&quality=90",
-              "gp": 14,
+              "gp": 13,
               "gs": 0,
               "passing": {
                 "comp": 0,
@@ -52246,10 +52246,10 @@
               },
               "defense": {
                 "tackles": 24.0,
-                "solo": 12,
-                "ast": 12,
-                "tfl": 10.0,
-                "sacks": 6.0,
+                "solo": 13,
+                "ast": 11,
+                "tfl": 10.5,
+                "sacks": 7.0,
                 "int": 0,
                 "pbu": 1,
                 "ff": 0,
@@ -52470,7 +52470,7 @@
                 "tfl": 0.0,
                 "sacks": 0.0,
                 "int": 0,
-                "pbu": 3,
+                "pbu": 4,
                 "ff": 0,
                 "fr": 0,
                 "qbh": 0,
@@ -52651,6 +52651,79 @@
               "previousSchool": "Howard H.S."
             },
             {
+              "id": "5440003",
+              "name": "Bergan Tetzlaff",
+              "jersey": "36",
+              "position": "DEF",
+              "side": "DEF",
+              "year": "Fr.",
+              "height": "6' 5''",
+              "weight": "270",
+              "headshot": "https://gojacks.com/images/2026/8/18/TETZLAFFbergan2026.jpg?width=300&quality=90",
+              "gp": 9,
+              "gs": 0,
+              "passing": {
+                "comp": 0,
+                "att": 0,
+                "yards": 0,
+                "td": 0,
+                "int": 0,
+                "long": 0
+              },
+              "rushing": {
+                "att": 0,
+                "yards": 0,
+                "td": 0,
+                "long": 0
+              },
+              "receiving": {
+                "rec": 0,
+                "yards": 0,
+                "td": 0,
+                "long": 0
+              },
+              "defense": {
+                "tackles": 20.0,
+                "solo": 10,
+                "ast": 10,
+                "tfl": 4.5,
+                "sacks": 4.0,
+                "int": 0,
+                "pbu": 2,
+                "ff": 0,
+                "fr": 1,
+                "qbh": 0,
+                "td": 0
+              },
+              "kicking": {
+                "fgm": 0,
+                "fga": 0,
+                "fgLong": 0,
+                "xpm": 0,
+                "xpa": 0,
+                "pts": 0
+              },
+              "punting": {
+                "punts": 0,
+                "yards": 0,
+                "avg": 0.0,
+                "in20": 0,
+                "tb": 0,
+                "long": 0
+              },
+              "returns": {
+                "kr": 0,
+                "krYards": 0,
+                "krTd": 0,
+                "pr": 0,
+                "prYards": 0,
+                "prTd": 0
+              },
+              "hometown": "Brookings, S.D.",
+              "highSchool": "Brookings H.S.",
+              "previousSchool": "Brookings H.S."
+            },
+            {
               "id": "5083545",
               "name": "Coleman Kuntz",
               "jersey": "82",
@@ -52795,79 +52868,6 @@
               "hometown": "Northboro, Iowa",
               "highSchool": "Clarinda H.S.",
               "previousSchool": "Clarinda H.S."
-            },
-            {
-              "id": "5440003",
-              "name": "Bergan Tetzlaff",
-              "jersey": "36",
-              "position": "DEF",
-              "side": "DEF",
-              "year": "Fr.",
-              "height": "6' 5''",
-              "weight": "270",
-              "headshot": "https://gojacks.com/images/2026/8/18/TETZLAFFbergan2026.jpg?width=300&quality=90",
-              "gp": 9,
-              "gs": 0,
-              "passing": {
-                "comp": 0,
-                "att": 0,
-                "yards": 0,
-                "td": 0,
-                "int": 0,
-                "long": 0
-              },
-              "rushing": {
-                "att": 0,
-                "yards": 0,
-                "td": 0,
-                "long": 0
-              },
-              "receiving": {
-                "rec": 0,
-                "yards": 0,
-                "td": 0,
-                "long": 0
-              },
-              "defense": {
-                "tackles": 19.0,
-                "solo": 10,
-                "ast": 9,
-                "tfl": 4.5,
-                "sacks": 4.0,
-                "int": 0,
-                "pbu": 2,
-                "ff": 0,
-                "fr": 1,
-                "qbh": 0,
-                "td": 0
-              },
-              "kicking": {
-                "fgm": 0,
-                "fga": 0,
-                "fgLong": 0,
-                "xpm": 0,
-                "xpa": 0,
-                "pts": 0
-              },
-              "punting": {
-                "punts": 0,
-                "yards": 0,
-                "avg": 0.0,
-                "in20": 0,
-                "tb": 0,
-                "long": 0
-              },
-              "returns": {
-                "kr": 0,
-                "krYards": 0,
-                "krTd": 0,
-                "pr": 0,
-                "prYards": 0,
-                "prTd": 0
-              },
-              "hometown": "Brookings, S.D.",
-              "highSchool": "Brookings H.S.",
-              "previousSchool": "Brookings H.S."
             },
             {
               "id": "5301798",
@@ -85740,10 +85740,10 @@
       "teamStats": {
         "gamesWithStats": 15,
         "points": 606,
-        "firstDowns": 375,
+        "firstDowns": 374,
         "plays": 1037,
-        "totalYards": 7183,
-        "passYards": 3283,
+        "totalYards": 7178,
+        "passYards": 3278,
         "passComp": 232,
         "passAtt": 407,
         "passTD": 24,
@@ -85758,7 +85758,7 @@
         "turnovers": 9,
         "fumblesLost": 5,
         "defInt": 7,
-        "passesDefended": 74,
+        "passesDefended": 76,
         "qbHurries": 35,
         "penalties": 94,
         "penaltyYards": 865,
@@ -85767,12 +85767,12 @@
         "tfl": 85.0,
         "avgPossessionDisplay": "32:02",
         "ppg": 40.4,
-        "yardsPerGame": 478.9,
-        "passYardsPerGame": 218.9,
+        "yardsPerGame": 478.5,
+        "passYardsPerGame": 218.5,
         "rushYardsPerGame": 260.0,
-        "yardsPerPlay": 6.93,
+        "yardsPerPlay": 6.92,
         "yardsPerRush": 6.19,
-        "yardsPerPass": 8.07,
+        "yardsPerPass": 8.05,
         "completionPct": 0.57,
         "thirdDownPct": 0.4531,
         "fourthDownPct": 0.8,
@@ -85805,10 +85805,10 @@
         "qbHurries": 21,
         "penalties": 73,
         "penaltyYards": 618,
-        "possessionSeconds": 25079,
+        "possessionSeconds": 25171,
         "sacks": 14.0,
         "tfl": 38.0,
-        "avgPossessionDisplay": "27:52",
+        "avgPossessionDisplay": "27:58",
         "ppg": 17.0,
         "yardsPerGame": 306.2,
         "passYardsPerGame": 203.3,
@@ -85912,7 +85912,7 @@
           "passing": {
             "comp": 181,
             "att": 320,
-            "yards": 2602,
+            "yards": 2597,
             "td": 18,
             "int": 3,
             "long": 89
@@ -86003,10 +86003,10 @@
             "long": 0
           },
           "defense": {
-            "tackles": 110.0,
-            "solo": 48,
+            "tackles": 111.0,
+            "solo": 49,
             "ast": 62,
-            "tfl": 6.5,
+            "tfl": 7.0,
             "sacks": 0.0,
             "int": 0,
             "pbu": 4,
@@ -86149,10 +86149,10 @@
             "long": 0
           },
           "defense": {
-            "tackles": 81.0,
+            "tackles": 80.0,
             "solo": 36,
-            "ast": 45,
-            "tfl": 9.5,
+            "ast": 44,
+            "tfl": 9.0,
             "sacks": 4.0,
             "int": 1,
             "pbu": 0,
@@ -86222,8 +86222,8 @@
             "long": 0
           },
           "defense": {
-            "tackles": 78.0,
-            "solo": 43,
+            "tackles": 77.0,
+            "solo": 42,
             "ast": 35,
             "tfl": 6.5,
             "sacks": 0.0,
@@ -86272,7 +86272,7 @@
           "height": "6' 2\"",
           "weight": "190 lbs",
           "headshot": "https://gojacks.com/images/2026/8/18/JOHNSONdontay2026.jpg?width=300&quality=90",
-          "gp": 13,
+          "gp": 12,
           "gs": 0,
           "passing": {
             "comp": 0,
@@ -86295,8 +86295,8 @@
             "long": 0
           },
           "defense": {
-            "tackles": 71.0,
-            "solo": 42,
+            "tackles": 70.0,
+            "solo": 41,
             "ast": 29,
             "tfl": 0.5,
             "sacks": 0.0,
@@ -87025,13 +87025,13 @@
             "long": 0
           },
           "defense": {
-            "tackles": 31.0,
+            "tackles": 32.0,
             "solo": 21,
-            "ast": 10,
-            "tfl": 0.0,
+            "ast": 11,
+            "tfl": 0.5,
             "sacks": 0.0,
             "int": 2,
-            "pbu": 10,
+            "pbu": 11,
             "ff": 0,
             "fr": 0,
             "qbh": 0,
@@ -87104,7 +87104,7 @@
             "tfl": 0.0,
             "sacks": 0.0,
             "int": 1,
-            "pbu": 9,
+            "pbu": 10,
             "ff": 0,
             "fr": 0,
             "qbh": 0,
@@ -87137,6 +87137,79 @@
           "hometown": "Clearwater, Fla.",
           "highSchool": "Clearwater Academy International",
           "previousSchool": "Clearwater Academy International"
+        },
+        {
+          "id": "5112709",
+          "name": "Bryce Johnson",
+          "jersey": "33",
+          "position": "LB",
+          "side": "DEF",
+          "year": "SR",
+          "height": "6' 3\"",
+          "weight": "220 lbs",
+          "headshot": "https://gojacks.com/images/2026/8/18/JOHNSONbryce2026.jpg?width=300&quality=90",
+          "gp": 11,
+          "gs": 0,
+          "passing": {
+            "comp": 0,
+            "att": 0,
+            "yards": 0,
+            "td": 0,
+            "int": 0,
+            "long": 0
+          },
+          "rushing": {
+            "att": 0,
+            "yards": 0,
+            "td": 0,
+            "long": 0
+          },
+          "receiving": {
+            "rec": 0,
+            "yards": 0,
+            "td": 0,
+            "long": 0
+          },
+          "defense": {
+            "tackles": 28.0,
+            "solo": 11,
+            "ast": 17,
+            "tfl": 1.0,
+            "sacks": 0.0,
+            "int": 0,
+            "pbu": 0,
+            "ff": 0,
+            "fr": 0,
+            "qbh": 0,
+            "td": 0
+          },
+          "kicking": {
+            "fgm": 0,
+            "fga": 0,
+            "fgLong": 0,
+            "xpm": 0,
+            "xpa": 0,
+            "pts": 0
+          },
+          "punting": {
+            "punts": 0,
+            "yards": 0,
+            "avg": 0.0,
+            "in20": 0,
+            "tb": 0,
+            "long": 0
+          },
+          "returns": {
+            "kr": 0,
+            "krYards": 0,
+            "krTd": 0,
+            "pr": 0,
+            "prYards": 0,
+            "prTd": 0
+          },
+          "hometown": "Parker, Colo.",
+          "highSchool": "Lutheran H.S.",
+          "previousSchool": "Lutheran H.S."
         },
         {
           "id": "5227822",
@@ -87212,79 +87285,6 @@
           "previousSchool": "Kimball H.S."
         },
         {
-          "id": "5112709",
-          "name": "Bryce Johnson",
-          "jersey": "33",
-          "position": "LB",
-          "side": "DEF",
-          "year": "SR",
-          "height": "6' 3\"",
-          "weight": "220 lbs",
-          "headshot": "https://gojacks.com/images/2026/8/18/JOHNSONbryce2026.jpg?width=300&quality=90",
-          "gp": 11,
-          "gs": 0,
-          "passing": {
-            "comp": 0,
-            "att": 0,
-            "yards": 0,
-            "td": 0,
-            "int": 0,
-            "long": 0
-          },
-          "rushing": {
-            "att": 0,
-            "yards": 0,
-            "td": 0,
-            "long": 0
-          },
-          "receiving": {
-            "rec": 0,
-            "yards": 0,
-            "td": 0,
-            "long": 0
-          },
-          "defense": {
-            "tackles": 27.0,
-            "solo": 10,
-            "ast": 17,
-            "tfl": 1.0,
-            "sacks": 0.0,
-            "int": 0,
-            "pbu": 0,
-            "ff": 0,
-            "fr": 0,
-            "qbh": 0,
-            "td": 0
-          },
-          "kicking": {
-            "fgm": 0,
-            "fga": 0,
-            "fgLong": 0,
-            "xpm": 0,
-            "xpa": 0,
-            "pts": 0
-          },
-          "punting": {
-            "punts": 0,
-            "yards": 0,
-            "avg": 0.0,
-            "in20": 0,
-            "tb": 0,
-            "long": 0
-          },
-          "returns": {
-            "kr": 0,
-            "krYards": 0,
-            "krTd": 0,
-            "pr": 0,
-            "prYards": 0,
-            "prTd": 0
-          },
-          "hometown": "Parker, Colo.",
-          "highSchool": "Lutheran H.S.",
-          "previousSchool": "Lutheran H.S."
-        },
-        {
           "id": "5301777",
           "name": "Myles Green",
           "jersey": "21",
@@ -87323,7 +87323,7 @@
             "tfl": 1.0,
             "sacks": 0.0,
             "int": 1,
-            "pbu": 1,
+            "pbu": 0,
             "ff": 0,
             "fr": 1,
             "qbh": 0,
@@ -87586,7 +87586,7 @@
           "height": "6' 4\"",
           "weight": "255 lbs",
           "headshot": "https://gojacks.com/images/2026/8/18/KIRSCHENMANreis2026.jpg?width=300&quality=90",
-          "gp": 14,
+          "gp": 13,
           "gs": 0,
           "passing": {
             "comp": 0,
@@ -87610,10 +87610,10 @@
           },
           "defense": {
             "tackles": 24.0,
-            "solo": 12,
-            "ast": 12,
-            "tfl": 10.0,
-            "sacks": 6.0,
+            "solo": 13,
+            "ast": 11,
+            "tfl": 10.5,
+            "sacks": 7.0,
             "int": 0,
             "pbu": 1,
             "ff": 0,
@@ -87834,7 +87834,7 @@
             "tfl": 0.0,
             "sacks": 0.0,
             "int": 0,
-            "pbu": 3,
+            "pbu": 4,
             "ff": 0,
             "fr": 0,
             "qbh": 0,
@@ -88015,6 +88015,79 @@
           "previousSchool": "Howard H.S."
         },
         {
+          "id": "5440003",
+          "name": "Bergan Tetzlaff",
+          "jersey": "36",
+          "position": "DEF",
+          "side": "DEF",
+          "year": "Fr.",
+          "height": "6' 5''",
+          "weight": "270",
+          "headshot": "https://gojacks.com/images/2026/8/18/TETZLAFFbergan2026.jpg?width=300&quality=90",
+          "gp": 9,
+          "gs": 0,
+          "passing": {
+            "comp": 0,
+            "att": 0,
+            "yards": 0,
+            "td": 0,
+            "int": 0,
+            "long": 0
+          },
+          "rushing": {
+            "att": 0,
+            "yards": 0,
+            "td": 0,
+            "long": 0
+          },
+          "receiving": {
+            "rec": 0,
+            "yards": 0,
+            "td": 0,
+            "long": 0
+          },
+          "defense": {
+            "tackles": 20.0,
+            "solo": 10,
+            "ast": 10,
+            "tfl": 4.5,
+            "sacks": 4.0,
+            "int": 0,
+            "pbu": 2,
+            "ff": 0,
+            "fr": 1,
+            "qbh": 0,
+            "td": 0
+          },
+          "kicking": {
+            "fgm": 0,
+            "fga": 0,
+            "fgLong": 0,
+            "xpm": 0,
+            "xpa": 0,
+            "pts": 0
+          },
+          "punting": {
+            "punts": 0,
+            "yards": 0,
+            "avg": 0.0,
+            "in20": 0,
+            "tb": 0,
+            "long": 0
+          },
+          "returns": {
+            "kr": 0,
+            "krYards": 0,
+            "krTd": 0,
+            "pr": 0,
+            "prYards": 0,
+            "prTd": 0
+          },
+          "hometown": "Brookings, S.D.",
+          "highSchool": "Brookings H.S.",
+          "previousSchool": "Brookings H.S."
+        },
+        {
           "id": "5083545",
           "name": "Coleman Kuntz",
           "jersey": "82",
@@ -88159,79 +88232,6 @@
           "hometown": "Northboro, Iowa",
           "highSchool": "Clarinda H.S.",
           "previousSchool": "Clarinda H.S."
-        },
-        {
-          "id": "5440003",
-          "name": "Bergan Tetzlaff",
-          "jersey": "36",
-          "position": "DEF",
-          "side": "DEF",
-          "year": "Fr.",
-          "height": "6' 5''",
-          "weight": "270",
-          "headshot": "https://gojacks.com/images/2026/8/18/TETZLAFFbergan2026.jpg?width=300&quality=90",
-          "gp": 9,
-          "gs": 0,
-          "passing": {
-            "comp": 0,
-            "att": 0,
-            "yards": 0,
-            "td": 0,
-            "int": 0,
-            "long": 0
-          },
-          "rushing": {
-            "att": 0,
-            "yards": 0,
-            "td": 0,
-            "long": 0
-          },
-          "receiving": {
-            "rec": 0,
-            "yards": 0,
-            "td": 0,
-            "long": 0
-          },
-          "defense": {
-            "tackles": 19.0,
-            "solo": 10,
-            "ast": 9,
-            "tfl": 4.5,
-            "sacks": 4.0,
-            "int": 0,
-            "pbu": 2,
-            "ff": 0,
-            "fr": 1,
-            "qbh": 0,
-            "td": 0
-          },
-          "kicking": {
-            "fgm": 0,
-            "fga": 0,
-            "fgLong": 0,
-            "xpm": 0,
-            "xpa": 0,
-            "pts": 0
-          },
-          "punting": {
-            "punts": 0,
-            "yards": 0,
-            "avg": 0.0,
-            "in20": 0,
-            "tb": 0,
-            "long": 0
-          },
-          "returns": {
-            "kr": 0,
-            "krYards": 0,
-            "krTd": 0,
-            "pr": 0,
-            "prYards": 0,
-            "prTd": 0
-          },
-          "hometown": "Brookings, S.D.",
-          "highSchool": "Brookings H.S.",
-          "previousSchool": "Brookings H.S."
         },
         {
           "id": "5301798",
