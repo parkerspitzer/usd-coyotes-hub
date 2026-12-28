@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-27T17:19:30Z",
+  "lastUpdated": "2026-12-28T21:26:22Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/233/schedule?season=2027",
     "https://goyotes.com/sports/mens-basketball/roster/2026-27",
@@ -23277,7 +23277,11 @@
           "isPostseason": false,
           "mode": "upcoming",
           "modeLabel": "Upcoming Non-Conference Matchup",
-          "odds": null,
+          "odds": {
+            "details": "IOWA -23.5",
+            "spread": -23.5,
+            "overUnder": 135.5
+          },
           "espnPredictor": {
             "usdWinPct": 1.8,
             "oppWinPct": 98.2
@@ -64928,7 +64932,11 @@
       "isPostseason": false,
       "mode": "upcoming",
       "modeLabel": "Upcoming Non-Conference Matchup",
-      "odds": null,
+      "odds": {
+        "details": "IOWA -23.5",
+        "spread": -23.5,
+        "overUnder": 135.5
+      },
       "espnPredictor": {
         "usdWinPct": 1.8,
         "oppWinPct": 98.2
