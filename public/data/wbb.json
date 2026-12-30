@@ -12,7 +12,7 @@
     "alternateColor": "#FFFFFF",
     "logo": null
   },
-  "lastUpdated": "2026-12-29T18:41:06Z",
+  "lastUpdated": "2026-12-30T23:00:33Z",
   "sources": [
     "https://site.api.espn.com/apis/site/v2/sports/basketball/womens-college-basketball/teams/233/schedule?season=2027",
     "https://goyotes.com/sports/womens-basketball/roster/2026-27",
@@ -38994,7 +38994,7 @@
             {
               "id": "5178278",
               "playerId": "5178278",
-              "name": "Savannah McGowan",
+              "name": "Savannah Hokanson",
               "jersey": "52",
               "position": "F",
               "headshot": "https://a.espncdn.com/i/headshots/womens-college-basketball/players/full/5178278.png",
